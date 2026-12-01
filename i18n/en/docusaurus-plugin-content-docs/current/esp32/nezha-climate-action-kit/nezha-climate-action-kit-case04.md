@@ -6,6 +6,12 @@ sidebar_position: 5
 
 # Case 04: IoT Urban Microclimate Dashboard
 
+:::note
+Connect the kit temperature/humidity sensor as well and display and log it with relative onboard light readings to SmartIoT. Port, blocks and upload fields require verification. Continue local display offline; never hard-code Wi-Fi passwords or keys.
+
+Build images, wiring, exact blocks and a tested project are pending physical verification. See [board setup](../nezha-for-esp32-board.md).
+:::
+
 ## Project Introduction
 
 How can environmental changes at different school locations be viewed from another device? This project uploads light, sound, and orientation-related data collected by **Nezha ESP32** to the SmartIoT platform over a wireless network. Students connect local displays with remote graphs and learn the complete process of data collection, transmission, and presentation.
@@ -19,6 +25,7 @@ Students build, program, and test a model, then use their observations and recor
 
 | Item | Quantity | Purpose |
 | --- | ---: | --- |
+| Temperature and humidity sensor | 1 | Measure temperature and humidity |
 | Climate Action Kit | 1 set | Build the IoT Urban Microclimate Dashboard model |
 | Nezha ESP32 | 1 | Run the program, read data, and display information |
 | SmartIoT account with a configured project or device | As arranged by the teacher | Receive readings and display them on a dashboard |
@@ -76,6 +83,7 @@ Turn off the power, then connect the modules as shown below:
 
 | Module | Connection | Function |
 | --- | --- | --- |
+| Temperature and humidity sensor | Compatible port to be verified | Temperature and humidity |
 | Onboard light sensor, microphone, and orientation sensor | Onboard; field support to be confirmed | Collect environmental and orientation data |
 | Wi-Fi | Network settings provided by the teacher | Communicate with the platform |
 | SmartIoT data fields | Field mapping and authentication to be confirmed for the actual project | Store and display uploaded values |
@@ -142,10 +150,10 @@ Repeat the following tasks in the `forever` loop:
 | --- | ---: | --- | --- |
 | Local sampling interval | To be verified on the device | May differ from the upload interval | Set according to observation needs |
 | Upload interval | To be verified on the device | Start with a lower frequency in class | Follow the platform's rate limits |
-| Fields and units | To be verified on the device | Illuminance and noise values are rough estimates based on the component datasheet | Match each platform field and unit explicitly |
+| Fields and units | To be verified on the device | Relative light and sound readings are uncalibrated | Match each platform field and unit explicitly |
 
 :::note
-The controller collects data periodically, maps it to the configured platform fields, and sends it. The platform displays records by reception time. Illuminance (lx) and noise (dB) values are rough estimates based on the component datasheet and are suitable for observing trends and setting thresholds; specify the chosen axis and output meaning for orientation fields. Follow the actual SmartIoT tutorial and current extension library for account creation, connection methods, authentication parameters, and transmission rate limits.
+Record relative light and sound readings without calibrated units. Map verified fields to SmartIoT; check the current library and platform instructions for authentication and upload intervals.
 :::
 
 ## Test and Troubleshoot

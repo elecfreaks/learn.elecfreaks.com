@@ -6,6 +6,12 @@ sidebar_position: 6
 
 # Case 05: Automatic Cooling Fan
 
+:::note
+Use hysteresis as the main rule: start at an adjustable upper temperature threshold and stop at a lower threshold; retain the previous state between them. Verify thresholds and connections on hardware. The fan circulates air and does not guarantee lower ambient temperature.
+
+Build images, wiring, exact blocks and a tested project are pending physical verification. See [board setup](../nezha-for-esp32-board.md).
+:::
+
 ## Project Introduction
 
 Can a fan run automatically when needed in hot weather? This project reads ambient temperature with a temperature and humidity sensor. **Nezha ESP32** determines whether the reading exceeds a threshold and switches the fan on or off. By adjusting the threshold and comparing operating states, students learn the automatic control process of sensing, deciding, and acting.
@@ -120,7 +126,7 @@ Repeat the following tasks in the `forever` loop:
 
 #### Read and Decide
 
-- Read temperature; start the fan above the threshold and stop it otherwise.
+- Read temperature; start at the upper threshold, stop at the lower threshold and retain the previous state between them.
 
 #### Display Status
 

@@ -6,6 +6,12 @@ sidebar_position: 9
 
 # Case 08: Flood Warning Gate
 
+:::note
+At the teaching threshold close the simulated road and warn; reopen after water recedes or a button confirmation. Verify the selected rule and motor limits. This model is not flood protection equipment.
+
+Build images, wiring, exact blocks and a tested project are pending physical verification. See [board setup](../nezha-for-esp32-board.md).
+:::
+
 ## Project Introduction
 
 Low-lying roads may flood after heavy rain. How can a model warn people? This project uses a water level sensor to detect water conditions. When the reading exceeds a warning threshold, **Nezha ESP32** raises a warning barrier and issues on-screen and audible reminders. In this classroom experiment, students connect a sensor threshold with a warning message and a mechanical response.

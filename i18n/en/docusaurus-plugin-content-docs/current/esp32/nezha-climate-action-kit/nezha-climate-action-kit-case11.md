@@ -6,6 +6,12 @@ sidebar_position: 12
 
 # Case 11: Urban Heat Island Explorer
 
+:::note
+The target vehicle uses two drive motors plus temperature/humidity and UV sensors. Stop and allow readings to settle; record place, time, temperature, humidity and relative UV, optionally light or an upload. Verify ports, power and blocks. A single short measurement cannot prove an urban heat island.
+
+Build images, wiring, exact blocks and a tested project are pending physical verification. See [board setup](../nezha-for-esp32-board.md).
+:::
+
 ## Project Introduction
 
 Are ambient temperatures the same in sunlight, under trees, and beside buildings? This project builds a mobile environmental exploration vehicle carrying a temperature and humidity sensor and using the light sensor of **Nezha ESP32**. It stops at several locations to sample data. Students record locations and measurement conditions, compare nearby air conditions in different parts of the school, and begin exploring questions related to heat islands.
@@ -19,6 +25,7 @@ Students build, program, and test a model, then use their observations and recor
 
 | Item | Quantity | Purpose |
 | --- | ---: | --- |
+| UV sensor and closed-loop drive motors | 1 sensor, 2 motors | Sample relative UV at stops; drive the vehicle |
 | Climate Action Kit | 1 set | Build the Urban Heat Island Explorer model |
 | Nezha ESP32 | 1 | Run the program, read data, and display information |
 | Kit temperature and humidity sensor | As required by the build | Measure the air near the sensor at each stop |
@@ -36,7 +43,7 @@ Students build, program, and test a model, then use their observations and recor
 After completing this project, students will be able to:
 
 1. Move the vehicle safely and stop at designated sampling locations.
-2. Record temperature, humidity, and illuminance values roughly estimated from the component datasheet, then compare multiple locations.
+2. Record temperature, humidity, and relative UV and light readings, then compare multiple locations.
 3. Distinguish local environmental differences from conclusions about urban-scale heat islands.
 4. Use test results to improve the design through a cycle of designing, programming, testing, and improving.
 
@@ -77,8 +84,9 @@ Turn off the power, then connect the modules as shown below:
 
 | Module | Connection | Function |
 | --- | --- | --- |
+| UV sensor and two drive motors | Ports and power to be verified | Relative UV and movement |
 | Temperature and humidity sensor | Compatible connection to be confirmed | Collect ambient temperature and humidity |
-| Onboard light sensor | Onboard | Collect estimated illuminance (lx) |
+| Onboard light sensor | Onboard | Collect relative light reading |
 | Vehicle drive motors | Connections, quantity, and directions depend on the actual chassis | Move and stop the vehicle |
 
 :::tip
@@ -110,7 +118,7 @@ Suggested controller screen layout:
 | Screen row | Display content |
 | ---: | --- |
 | Row 1 | Environmental data |
-| Row 2 | Temperature, humidity, and estimated illuminance (lx) |
+| Row 2 | Temperature, humidity, and relative light reading |
 | Row 3 | Operating status |
 | Row 4 | Location ID / Sampling status |
 
@@ -131,7 +139,7 @@ Repeat the following tasks in the `forever` loop:
 
 #### Record and Display
 
-- Record location ID, time, temperature, humidity, and estimated illuminance; optionally upload to the platform.
+- Record location ID, time, temperature, humidity, and relative UV and light; optionally upload to the platform.
 
 #### Next Location
 
@@ -146,7 +154,7 @@ Repeat the following tasks in the `forever` loop:
 | Sampling strategy | To be verified on the device | Minimize the time difference between measurements at different locations | Repeat measurements at the same position and height |
 
 :::note
-The vehicle provides movement while the sensors collect data. The temperature and humidity probe needs time to adjust to its surroundings, so stop and wait for readings to stabilize before recording. Illuminance is roughly estimated from the component datasheet; heat sources on the vehicle, sunlight, and sampling time affect comparisons. Temperature and humidity measurements describe the air near the sensor, not the ground surface temperature.
+The vehicle provides movement while the sensors collect data. The temperature and humidity probe needs time to adjust to its surroundings, so stop and wait for readings to stabilize before recording. Relative light and UV readings are uncalibrated; heat sources on the vehicle, sunlight, and sampling time affect comparisons. Temperature and humidity measurements describe the air near the sensor, not the ground surface temperature.
 :::
 
 :::caution

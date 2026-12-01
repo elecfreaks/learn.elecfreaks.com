@@ -6,9 +6,15 @@ sidebar_position: 3
 
 # Case 02: Urban Noise Monitor
 
+:::note
+Record relative sound intensity only, not personal speech. Uncalibrated readings are not sound-pressure measurements.
+
+Build images, wiring, exact blocks and a tested project are pending physical verification. See [board setup](../nezha-for-esp32-board.md).
+:::
+
 ## Project Introduction
 
-Conversations, footsteps, and vehicle sounds around a school change over time. This project uses the onboard microphone of **Nezha ESP32** to read sound levels and estimate noise in dB from the component datasheet, display sound status on screen, and provide a reminder when a threshold is exceeded. By collecting and comparing data and adjusting thresholds, students learn about sound sensing and conditional logic.
+The onboard microphone provides relative sound readings for comparison and threshold prompts. Do not record personal speech; the readings are not calibrated sound pressure measurements.
 
 Students build, program, and test a model, then use their observations and recorded data to explain how it works. The project connects classroom science with engineering design and invites students to suggest improvements for their school or community.
 
@@ -109,7 +115,7 @@ Suggested controller screen layout:
 | Screen row | Display content |
 | ---: | --- |
 | Row 1 | Sound value |
-| Row 2 | Estimated noise level (dB) |
+| Row 2 | relative sound reading |
 | Row 3 | Operating status |
 | Row 4 | Normal / Please speak softly |
 
@@ -136,7 +142,7 @@ Repeat the following tasks in the `forever` loop:
 | Reminder interval | To be verified on the device | Add a cooldown for audible reminders to reduce self-triggering | Adjust based on classroom results |
 
 :::note
-The microphone detects sound changes. The program reads the sound-level value provided by the current programming environment, estimates it in dB from the component datasheet, and compares it with a threshold. It displays a reminder above the threshold and a normal status otherwise. The dual microphones are used to collect sound intensity; the estimate is suitable for classroom observation, comparison, and threshold setting.
+The onboard microphone provides relative sound readings for comparison and threshold prompts. Do not record personal speech; the readings are not calibrated sound pressure measurements.
 :::
 
 ## Test and Troubleshoot
@@ -204,7 +210,7 @@ Vibrating objects can produce sound. The microphone converts sound changes into 
 
 ### Why Can the Estimated Noise Level Change?
 
-The dB value in this project is a rough estimate based on the component datasheet. Sound-source distance and direction, reflections, and background noise all affect the result, so compare readings under similar conditions and set thresholds for the actual environment.
+The onboard microphone provides relative sound readings for comparison and threshold prompts. Do not record personal speech; the readings are not calibrated sound pressure measurements.
 
 ### What Is Feedback Interference?
 

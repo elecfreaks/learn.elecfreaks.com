@@ -6,6 +6,12 @@ sidebar_position: 7
 
 # Case 06: Smart Shade Station
 
+:::note
+Use onboard light to control the shade, moving only on state changes. Verify safe extended and retracted endpoints. This is not the UV classification dial.
+
+Build images, wiring, exact blocks and a tested project are pending physical verification. See [board setup](../nezha-for-esp32-board.md).
+:::
+
 ## Project Introduction
 
 Can a shade in a public rest area extend automatically as light conditions change? This project uses the onboard light sensor of **Nezha ESP32** to detect ambient brightness and controls a motor to extend or retract a shade. Students combine sensor-based decisions with mechanical movement to explore the design of an automatic shading model.
@@ -34,7 +40,7 @@ Students build, program, and test a model, then use their observations and recor
 
 After completing this project, students will be able to:
 
-1. Set extension and retraction conditions using illuminance values roughly estimated from the component datasheet.
+1. Set extension and retraction conditions using relative light readings.
 2. Identify the motor type and its corresponding control method.
 3. Adjust mechanical travel so the shade moves within a safe range.
 4. Use test results to improve the design through a cycle of designing, programming, testing, and improving.
@@ -106,7 +112,7 @@ Suggested controller screen layout:
 | Screen row | Display content |
 | ---: | --- |
 | Row 1 | Light value |
-| Row 2 | Estimated illuminance (lx) |
+| Row 2 | relative light reading |
 | Row 3 | Operating status |
 | Row 4 | Shade extended / retracted |
 
@@ -133,12 +139,12 @@ Repeat the following tasks in the `forever` loop:
 
 | Parameter | Example value | Meaning | Adjustment guidance |
 | --- | ---: | --- | --- |
-| Light threshold | To be verified on the device | Illuminance is roughly estimated from the component datasheet | Determine from classroom light and dark measurements |
+| Light threshold | To be verified on the device | Use uncalibrated relative readings | Determine from classroom light and dark measurements |
 | Extended / retracted endpoints | To be verified on the device | Do not specify fixed angles before the actual program is available | Calibrate using the physical mechanism |
 | Movement speed | To be verified on the device | Avoid stalling and pinching | Start testing at low speed |
 
 :::note
-The program compares the illuminance value (lx), roughly estimated from the component datasheet, with a threshold and converts the result into a target state. The motor moves only when the target state changes, avoiding repeated driving in the loop. Angle, encoder, limit-switch, or timed control must be selected according to the actual motor and mechanism; control methods for different motor types must not be mixed.
+Compare relative light readings with a classroom threshold; move the motor only on state changes and verify safe travel limits.
 :::
 
 :::caution

@@ -6,6 +6,12 @@ sidebar_position: 10
 
 # Case 09: Urban Weather Trend Logger
 
+:::note
+The target configuration also includes temperature/humidity and UV sensors. Record pressure, temperature, humidity and relative UV over time; connect in stages if needed and check ports and bus addresses. Do not call unverified UV readings UV Index; pressure changes do not provide a reliable weather forecast.
+
+Build images, wiring, exact blocks and a tested project are pending physical verification. See [board setup](../nezha-for-esp32-board.md).
+:::
+
 ## Project Introduction
 
 How does air pressure change before and after weather changes? This project samples an air pressure sensor at regular intervals and uploads data to the SmartIoT platform to form a graph. By recording continuously at the same location and observing actual weather, students learn to compare readings over time and support their explanations with evidence.
@@ -19,6 +25,7 @@ Students build, program, and test a model, then use their observations and recor
 
 | Item | Quantity | Purpose |
 | --- | ---: | --- |
+| Temperature/humidity and UV sensors | 1 each | Record temperature, humidity and relative UV alongside pressure |
 | Climate Action Kit | 1 set | Build the Urban Weather Trend Logger model |
 | Nezha ESP32 | 1 | Run the program, read data, and display information |
 | Kit air pressure sensor | As required by the build | Measure local air pressure |
@@ -77,6 +84,7 @@ Turn off the power, then connect the modules as shown below:
 
 | Module | Connection | Function |
 | --- | --- | --- |
+| Temperature/humidity and UV sensors | Compatible ports and bus addresses to be verified | Additional time-series readings |
 | Air pressure sensor | Connect according to module requirements; connection to be confirmed | Read atmospheric pressure |
 | Wi-Fi / SmartIoT | Fields, authentication, and upload frequency to be configured | Upload and display a time series |
 

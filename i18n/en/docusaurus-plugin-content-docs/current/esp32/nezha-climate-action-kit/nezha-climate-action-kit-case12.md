@@ -1,10 +1,16 @@
 ---
 title: Urban Climate Safety Station
-sidebar_label: "Case 12: Urban Climate Safety Station"
-sidebar_position: 13
+sidebar_label: "Case 16: Urban Climate Safety Station"
+sidebar_position: 17
 ---
 
-# Case 12: Urban Climate Safety Station
+# Case 16: Urban Climate Safety Station
+
+:::note
+Case 16 also includes relative UV readings. Demonstrate in stages according to ports, motor count, bus addresses, power and library support; verify local display, warnings, responses and SmartIoT upload individually.
+
+Build images, wiring, exact blocks and a tested project are pending physical verification. See [board setup](../nezha-for-esp32-board.md).
+:::
 
 ## Project Introduction
 
@@ -19,6 +25,7 @@ Students build, program, and test a model, then use their observations and recor
 
 | Item | Quantity | Purpose |
 | --- | ---: | --- |
+| UV sensor | 1 | Add relative UV monitoring when the interface and library are verified |
 | Climate Action Kit | 1 set | Build the Urban Climate Safety Station model |
 | Nezha ESP32 | 1 | Run the program, read data, and display information |
 | Temperature and humidity, water level, air pressure, and RFID modules with compatible cards | As required by the tested design | Collect environmental readings and identify classroom cards |
@@ -80,6 +87,7 @@ Turn off the power, then connect the modules as shown below:
 
 | Module | Connection | Function |
 | --- | --- | --- |
+| UV sensor | Compatible port to be verified | Relative UV monitoring |
 | Onboard light and orientation sensors | Onboard; output fields to be confirmed | Light and tilt status |
 | Temperature and humidity, water level, air pressure, and RFID | Assign compatible connections individually; verify bus addresses and power supply | Multiple input sources |
 | Fan, shade, and warning mechanism | Connection count, loads, and motor control methods to be confirmed | Multiple outputs |
@@ -145,13 +153,13 @@ Repeat the following tasks in the `forever` loop:
 
 | Parameter | Example value | Meaning | Adjustment guidance |
 | --- | ---: | --- | --- |
-| Temperature, illuminance, water-level, and orientation thresholds | To be verified on the device | Illuminance is roughly estimated from the component datasheet; recalibrate after mechanical or mounting changes | Start from verified subprojects and measure again |
+| Temperature, illuminance, water-level, and orientation thresholds | To be verified on the device | Use uncalibrated relative light readings; recalibrate after mechanical or mounting changes | Start from verified subprojects and measure again |
 | Actuator priorities | To be verified on the device | Define rules for the final model and program | Warnings take priority over ordinary interactions, as a suggested approach |
 | Sampling, movement, and upload intervals | To be verified on the device | Stay within module and platform support | Set separately |
 | Motor targets and power configuration | To be verified on the device | Do not specify fixed ports or angles before verification | Confirm using the actual complete system |
 
 :::note
-The system first samples data, then updates each subtask's state, and finally applies coordinated outputs. Temperature controls the fan; illuminance (lx), roughly estimated from the component datasheet, controls shading; water level and orientation provide warnings; RFID supports interaction counting; and air pressure supports trend records. Before full integration, verify port count, bus addresses, library support, and power capacity. If resources are insufficient, build in stages or split the system into cooperating stations; do not assume all hardware can connect simultaneously.
+Use relative light readings for shading, and integrate the other inputs and outputs only after checking interfaces, power and library support.
 :::
 
 :::caution

@@ -6,6 +6,12 @@ sidebar_position: 11
 
 # Case 10: Smart Low-Carbon Bus Stop
 
+:::note
+The target configuration uses temperature/humidity, onboard light, RFID, one shade motor and an independent fan. Check ports, power and safe travel first; thresholds, angles, program and build images await hardware verification. Count another card event only after removal.
+
+Build images, wiring, exact blocks and a tested project are pending physical verification. See [board setup](../nezha-for-esp32-board.md).
+:::
+
 ## Project Introduction
 
 Urban bus stops are important facilities for green travel, but hot or very sunny conditions can make waiting uncomfortable. This project integrates temperature sensing, light sensing, automatic cooling, automatic shading, and RFID low-carbon travel check-ins into a building-block bus stop model.
@@ -69,7 +75,7 @@ Follow the building instructions to build the bus stop base, sign, movable shade
 
 Check the following as you build:
 
-- The shade moves smoothly between `0°` and `180°` without interfering with other blocks;
+- The shade moves smoothly within the hardware-verified safe range without interfering with other blocks;
 - There is enough clearance around the fan blades for safe rotation;
 - The temperature and humidity sensor is ventilated and not completely covered by the controller or blocks;
 - The RFID sensing surface faces upward so cards can be presented and removed easily;
@@ -84,10 +90,10 @@ Turn off the power, then connect the modules as shown below:
 
 | Module | Connection | Function |
 | --- | --- | --- |
-| Temperature and humidity sensor | J1 | Read ambient temperature |
-| Fan module | J2 | Provide airflow when the temperature reaches the threshold |
-| Smart motor | M1 | Extend or retract the shade |
-| RFID sensor | IIC | Detect RFID cards |
+| Temperature and humidity sensor | Compatible port to be verified | Read ambient temperature |
+| Fan module | Compatible output to be verified | Provide airflow when the temperature reaches the threshold |
+| Smart motor | Motor port to be verified | Extend or retract the shade |
+| RFID sensor | Compatible port and bus to be verified | Detect RFID cards |
 
 :::tip
 The RFID sensor uses the IIC interface. Align connectors correctly, and do not connect or disconnect modules while the device is powered on.
@@ -109,7 +115,7 @@ At startup, the program performs the following actions:
 
 1. Hide the screen's title bar to leave more space for data.
 2. Set the variable `Low-Carbon Trip Count` to `0`.
-3. Display `Temp:`, `Lux:`, and `Low-Carbon Count` on rows 1, 3, and 5 respectively.
+3. Display `Temp:`, `Light:`, and `Low-Carbon Count` on rows 1, 3, and 5.
 
 Suggested controller screen layout:
 
@@ -117,8 +123,8 @@ Suggested controller screen layout:
 | ---: | --- |
 | Row 1 | `Temp:` |
 | Row 2 | Current temperature |
-| Row 3 | `Lux:` |
-| Row 4 | Current estimated illuminance |
+| Row 3 | `Light:` |
+| Row 4 | Current relative light reading |
 | Row 5 | `Low-Carbon Count` |
 | Row 6 | Total simulated travel check-ins |
 
@@ -131,22 +137,21 @@ The system continuously performs three tasks in the `forever` loop.
 
 #### Temperature-Controlled Fan
 
-- Read temperature from the temperature and humidity sensor on J1;
-- When temperature is **greater than or equal to 26°C**, turn on the fan on J2;
+- Read temperature from the temperature and humidity sensor;
+- When temperature is **greater than or equal to 26°C**, turn on the fan;
 - When temperature is below 26°C, turn off the fan;
 - Display the current temperature on screen row 2.
 
 #### Light-Controlled Shade
 
-- Read the controller's onboard light sensor and roughly estimate illuminance from the component datasheet;
-- When the estimated illuminance is **greater than or equal to 5000 lx**, rotate the M1 motor clockwise at 30% speed to the absolute angle `180°` to extend the shade;
-- When the estimated illuminance is below 5000 lx, rotate the M1 motor counterclockwise at 30% speed to the absolute angle `0°` to retract the shade;
-- Display the current estimated illuminance on screen row 4.
+- Read relative onboard light and compare it with a classroom threshold.
+- Move the shade motor only when the target state changes. Determine safe extended and retracted positions on the actual mechanism before enabling it.
+- Display the reading and shade state.
 
 #### Record Low-Carbon Trips with RFID
 
 - When the RFID sensor detects a card, increment `Low-Carbon Trip Count` by `1`;
-- Wait `500 ms` to reduce duplicate counts from one card presentation;
+- Accept another scan only after the card has been removed;
 - Display the total count on screen row 6.
 
 ### 3. Key Parameters
@@ -154,18 +159,18 @@ The system continuously performs three tasks in the `forever` loop.
 | Parameter | Example value | Meaning | Adjustment guidance |
 | --- | ---: | --- | --- |
 | Temperature threshold | 26°C | Start the fan when this temperature is reached | Adjust within 25–30°C according to classroom temperature |
-| Illuminance threshold | 5000 lx | Extend the shade when this estimated value is reached | Observe local readings before choosing a suitable threshold |
+| Relative light threshold | 5000 | Extend the shade when this relative reading is reached | Observe local readings before choosing a suitable threshold |
 | Motor speed | 30% | Shade movement speed | Excessive speed may shake the structure |
-| Extension angle | 180° | Shade's extended position | Calibrate according to the actual structure |
-| Retraction angle | 0° | Shade's initial position | Confirm the mechanical zero position before powering on |
-| Card scan wait time | 500 ms | Simply reduces the likelihood of duplicate counts | Remove the card promptly after scanning |
+| Extension angle | To be verified | Shade's extended position | Calibrate according to the actual structure |
+| Retraction angle | To be verified | Shade's initial position | Confirm the mechanical zero position before powering on |
+| Card event reset | After removal | Prevent repeated counts | Verify card-state detection |
 
 :::note
-The illuminance value is a rough estimate from the controller light sensor's component datasheet and is displayed in lx. Keep the example screen label `Lux:`. Record readings in dim and bright conditions before choosing a threshold; light-source type, distance, and sensor orientation affect the estimate.
+Use relative light readings for comparison; calibration is required before reporting physical illuminance.
 :::
 
 :::caution
-The current program only waits 500 ms after detecting a card. If the card remains in the scanning area, the count may continue to increase. During testing, remove the card immediately after scanning. An advanced task can add duplicate-prevention logic that allows another count only after card removal.
+A card held in place must not be counted again. Verify card-removal detection on hardware.
 :::
 
 ## Test and Troubleshoot
@@ -178,17 +183,17 @@ After completing the program, test it in the following order:
 4. **Card scan test**: Bring an RFID card near the scanning area, then remove it immediately. Check whether the total increases by 1.
 5. **Integrated test**: Change temperature and light while scanning a card, and confirm that all three functions operate independently and continuously.
 
-If extension and retraction directions are reversed, swap the motor directions in the program or adjust `0°` and `180°` according to the model's actual zero position.
+If extension and retraction directions are reversed, swap the motor directions in the program or adjust the verified endpoints according to the model's actual zero position.
 
 ## Project Demonstration
 
 When running, the Smart Low-Carbon Bus Stop responds automatically to environmental changes:
 
 - At or above 26°C, the fan starts to demonstrate ventilation in the waiting area.
-- At or above an estimated illuminance of 5000 lx, the motor extends the shade.
+- At or above a relative light reading of 5000, the motor extends the shade.
 - Below the respective thresholds, the fan stops and the shade retracts.
-- A brief RFID scan increases the check-in count; a card held in place may still be counted again in this basic program.
-- The screen displays temperature, estimated illuminance, and the check-in count.
+- A brief RFID scan increases the check-in count; a held card must not be counted again until it is removed.
+- The screen displays temperature, relative light reading, and the check-in count.
 
 <!-- Image placeholder: project in operation or animated demonstration -->
 <!-- Suggested filename: ./images/smart-low-carbon-bus-stop-demo.gif -->

@@ -6,6 +6,12 @@ sidebar_position: 8
 
 # Case 07: Low-Carbon Travel Check-In Station
 
+:::note
+Use different RFID cards to simulate walking, cycling and bus trips and count classroom points. Accept another event only after card removal. Points are not measured carbon savings; verify the motor and interface separately if using the original gate.
+
+Build images, wiring, exact blocks and a tested project are pending physical verification. See [board setup](../nezha-for-esp32-board.md).
+:::
+
 ## Project Introduction
 
 How can walking, cycling, and public transport be incorporated into school activities? This project uses RFID cards to represent travel modes. **Nezha ESP32** reads card information, displays results, counts valid check-ins, and operates a model gate. Students learn to recognize card information, store a count in a variable, and trigger an action once for each new card presentation.

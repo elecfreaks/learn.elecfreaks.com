@@ -6,6 +6,12 @@ sidebar_position: 2
 
 # Case 01: Urban Light Monitor
 
+:::note
+Compare relative readings in shade and bright areas with consistent sensor orientation and conditions; do not report calibrated illuminance without calibration.
+
+Build images, wiring, exact blocks and a tested project are pending physical verification. See [board setup](../nezha-for-esp32-board.md).
+:::
+
 ## Project Introduction
 
 Why do a classroom window area and a corridor have different brightness levels? Do different locations give the same light readings at the same time? This project uses the onboard light sensor of **Nezha ESP32** to measure ambient light and display the readings on screen. By taking and recording measurements at fixed locations, students compare light conditions in different areas and learn to describe their surroundings using data.
@@ -29,7 +35,7 @@ Students build, program, and test a model, then use their observations and recor
 
 ## Learning Objectives
 
-**Estimated illuminance:** a value in lx, estimated from the component datasheet. It is useful for comparing brightness and setting classroom thresholds; light-source type, distance, angle, and sensor placement affect the estimate.
+Use relative light readings for comparison; calibration is required before reporting physical illuminance.
 
 After completing this project, students will be able to:
 
@@ -105,7 +111,7 @@ Suggested controller screen layout:
 | Screen row | Display content |
 | ---: | --- |
 | Row 1 | Light reading |
-| Row 2 | Estimated illuminance (lx) |
+| Row 2 | relative light reading |
 | Row 3 | Operating status |
 | Row 4 | Brightness level |
 
@@ -132,7 +138,7 @@ Repeat the following tasks in the `forever` loop:
 | Number of measurements | To be verified on the device | Keep height and orientation consistent | At least 3 measurements per location |
 
 :::note
-The light sensor converts changes in ambient brightness into readable data. The program repeatedly reads the value, stores it in a variable, and updates the screen for continuous observation. Illuminance is estimated from the component datasheet and displayed in lx. It is suitable for comparing brightness changes and setting classroom thresholds; light-source type, distance, angle, and sensor placement affect the estimate.
+Use relative light readings for comparison; calibration is required before reporting physical illuminance.
 :::
 
 ## Test and Troubleshoot
@@ -200,7 +206,7 @@ Light source position, obstructions, and sensor orientation all affect readings.
 
 ### How Does Estimated Illuminance Differ from Standard Illuminance?
 
-The illuminance value in this project is a rough estimate based on the component datasheet and is displayed in lx, making it useful for comparing brightness and setting thresholds. Standard illuminance measurement normally uses a specially calibrated lux meter, so the two are intended for different accuracy requirements.
+Use relative light readings for comparison; calibration is required before reporting physical illuminance.
 
 ### Why Repeat Measurements?
 

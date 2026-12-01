@@ -6,6 +6,12 @@ sidebar_position: 4
 
 # Case 03: Tilt-Alert Weather Tower
 
+:::note
+Compare static tilt only if firmware provides usable orientation or tilt data; angular velocity alone cannot determine static tilt. This model is not a building safety device.
+
+Build images, wiring, exact blocks and a tested project are pending physical verification. See [board setup](../nezha-for-esp32-board.md).
+:::
+
 ## Project Introduction
 
 How can tilt be detected promptly when a small weather tower is bumped or its base becomes unstable? This project builds a weather tower model and uses the onboard orientation sensor of **Nezha ESP32** to detect orientation changes. When tilt in the selected direction exceeds a threshold, the screen shows a warning, optionally accompanied by sound. By adjusting the base and alarm conditions, students learn about orientation sensing and model stability.

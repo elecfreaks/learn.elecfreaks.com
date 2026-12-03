@@ -137,6 +137,8 @@ sidebar_label: 巡线识别
     等待 50 毫秒
 -->
 
+![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/sensor/planet-x-sensors/ai-lens-pro/ai-lens-pro-linefollowing-02.png)
+
 **程序说明：** 程序持续读取黑线方向。黑线偏左时，小车通过增大右轮速度向左调整；黑线偏右时，增大左轮速度向右调整；黑线基本居中时保持直行。尝试将阈值从 5° 调整为 8°，观察小车转向次数和巡线表现的变化。
 
 **注意：** 基础版只使用黑线的倾斜方向。如果黑线虽然竖直、但整体偏离了画面中心，小车可能无法及时纠正位置。
@@ -217,6 +219,8 @@ S=\frac{3\times80}{320}+\frac{15}{45}\approx1.08
 
     等待 50 毫秒
 -->
+
+![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/sensor/planet-x-sensors/ai-lens-pro/ai-lens-pro-linefollowing-03.png)
 
 **程序说明：** 当黑线距离画面中心较远或倾斜角度较大时，S 的绝对值增大，小车执行更明显的转向；接近路线中心时，左右轮速度逐渐接近，使行驶更加平稳。相比基础版，进阶版可以同时考虑路线的位置和方向。
 

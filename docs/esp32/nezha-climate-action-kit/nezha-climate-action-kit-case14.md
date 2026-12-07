@@ -55,7 +55,7 @@ sidebar_position: 15
 
 ## 软件准备
 
-参考 [Nezha For ESP32 Board 连接与编程说明](../nezha-for-esp32-board.md)，使用当前官方 MicroBlocks 连接及库导入流程。本案例的具体积木和程序尚未完成实机验证。
+参考 [Nezha For ESP32 Board 连接与编程说明](../nezha-for-esp32-board/index.md)，使用当前官方 MicroBlocks 连接及库导入流程。本案例的具体积木和程序尚未完成实机验证。
 
 ## 程序设计
 

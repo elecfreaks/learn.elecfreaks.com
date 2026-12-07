@@ -10,7 +10,7 @@ sidebar_position: 17
 :::note
 Case 16 also includes relative UV readings. Demonstrate in stages according to ports, motor count, bus addresses, power and library support; verify local display, warnings, responses and SmartIoT upload individually.
 
-Build images, wiring, exact blocks and a tested project are pending physical verification. See [board setup](../nezha-for-esp32-board.md).
+Build images, wiring, exact blocks and a tested project are pending physical verification. See [board setup](../nezha-for-esp32-board/index.md).
 :::
 
 ## Project Introduction

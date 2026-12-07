@@ -9,7 +9,7 @@ sidebar_position: 8
 :::note
 Use different RFID cards to simulate walking, cycling and bus trips and count classroom points. Accept another event only after card removal. Points are not measured carbon savings; verify the motor and interface separately if using the original gate.
 
-Build images, wiring, exact blocks and a tested project are pending physical verification. See [board setup](../nezha-for-esp32-board.md).
+Build images, wiring, exact blocks and a tested project are pending physical verification. See [board setup](../nezha-for-esp32-board/index.md).
 :::
 
 ## Project Introduction

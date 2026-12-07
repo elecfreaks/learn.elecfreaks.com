@@ -9,7 +9,7 @@ sidebar_position: 10
 :::note
 The target configuration also includes temperature/humidity and UV sensors. Record pressure, temperature, humidity and relative UV over time; connect in stages if needed and check ports and bus addresses. Do not call unverified UV readings UV Index; pressure changes do not provide a reliable weather forecast.
 
-Build images, wiring, exact blocks and a tested project are pending physical verification. See [board setup](../nezha-for-esp32-board.md).
+Build images, wiring, exact blocks and a tested project are pending physical verification. See [board setup](../nezha-for-esp32-board/index.md).
 :::
 
 ## Project Introduction

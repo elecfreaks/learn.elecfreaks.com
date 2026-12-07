@@ -15,22 +15,22 @@ Younger learners can explore observation and recognition feedback with teacher g
 
 | Lesson | Stage | Project | Core skills |
 | --- | --- | --- | --- |
-| 1 | Observation | [Camera Observation Diary](./camera.md) | Framing, photography, and changing one factor at a time |
-| 2 | Observation | [Image Observation Exhibition](./photo-album.md) | Checking photos, recording conditions, and explaining observations |
-| 3 | Recognition and feedback | [Expression Mirror](./facial-expression-recognition.md) | Frame refresh, Boolean conditions, and branching |
-| 4 | Recognition and feedback | [Desktop Object Inspector](./object-recognition.md) | Categories, central target names, and counts |
-| 5 | Recognition and feedback | [Text Command Display](./optical-character-recognition.md) | Reading strings, exact matching, and failure handling |
-| 6 | Data and states | [Target Position Indicator](./object-tracking.md) | Target selection, coordinate ranges, and target loss |
-| 7 | Data and states | [Model Classification Assistant](./self-learning-classification.md) | Category IDs, samples, confidence, and testing |
-| 8 | Data and states | [Raised-Hand Counter](./pose-recognition.md) | Counting, state changes, and consecutive confirmation |
-| 9 | Data and states | [Rhythm Flasher](./rhythm-detection.md) | Numeric conversion, timing, and task states |
-| 10 | Motion control | [Traffic Card Command Car](./card-recognition.md) | Discrete instructions, Nezha2 combined wheel control, and stop branches |
-| 11 | Motion control | [Gesture Command Car](./gesture-recognition.md) | Learning gestures, reusing combined wheel blocks, and stopping on command loss |
-| 12 | Motion control | [Face-Tracking Pan-Tilt Camera](./face-detection.md) | Two-axis errors, stepped speeds, and travel limits |
-| 13 | Motion control | [Color Sorting Station](./color-recognition.md) | Fixed-angle actions, task locking, and returning to start |
-| 14 | Motion control | [Vision Line-Following Robot](./line-following.md) | Combining position and angle, steering values, and tuning |
-| 15 | Integrated tasks | [Ball Search and Pickup Car](./ball-recognition.md) | Nezha ESP32 state machine, approach calibration, and gripping |
-| 16 | Integrated tasks | [Wireless Observation Archive](./remote-file-management.md) | LAN access, file checks, and project archiving |
+| 1 | Observation | [Camera Observation Diary](./examples/camera.md) | Framing, photography, and changing one factor at a time |
+| 2 | Observation | [Image Observation Exhibition](./examples/photo-album.md) | Checking photos, recording conditions, and explaining observations |
+| 3 | Recognition and feedback | [Expression Mirror](./examples/facial-expression-recognition.md) | Frame refresh, Boolean conditions, and branching |
+| 4 | Recognition and feedback | [Desktop Object Inspector](./examples/object-recognition.md) | Categories, central target names, and counts |
+| 5 | Recognition and feedback | [Text Command Display](./examples/optical-character-recognition.md) | Reading strings, exact matching, and failure handling |
+| 6 | Data and states | [Target Position Indicator](./examples/object-tracking.md) | Target selection, coordinate ranges, and target loss |
+| 7 | Data and states | [Model Classification Assistant](./examples/self-learning-classification.md) | Category IDs, samples, confidence, and testing |
+| 8 | Data and states | [Raised-Hand Counter](./examples/pose-recognition.md) | Counting, state changes, and consecutive confirmation |
+| 9 | Data and states | [Rhythm Flasher](./examples/rhythm-detection.md) | Numeric conversion, timing, and task states |
+| 10 | Motion control | [Traffic Card Command Car](./examples/card-recognition.md) | Discrete instructions, Nezha2 combined wheel control, and stop branches |
+| 11 | Motion control | [Gesture Command Car](./examples/gesture-recognition.md) | Learning gestures, reusing combined wheel blocks, and stopping on command loss |
+| 12 | Motion control | [Face-Tracking Pan-Tilt Camera](./examples/face-detection.md) | Two-axis errors, stepped speeds, and travel limits |
+| 13 | Motion control | [Color Sorting Station](./examples/color-recognition.md) | Fixed-angle actions, task locking, and returning to start |
+| 14 | Motion control | [Vision Line-Following Robot](./examples/line-following.md) | Combining position and angle, steering values, and tuning |
+| 15 | Integrated tasks | [Ball Search and Pickup Car](./examples/ball-recognition.md) | Nezha ESP32 state machine, approach calibration, and gripping |
+| 16 | Integrated tasks | [Wireless Observation Archive](./examples/remote-file-management.md) | LAN access, file checks, and project archiving |
 
 Each project's Learning Connections section identifies prior work, a transfer task, and the next lesson. Keep the same observation photos, program fragments, and parameter records so later projects build on earlier results.
 

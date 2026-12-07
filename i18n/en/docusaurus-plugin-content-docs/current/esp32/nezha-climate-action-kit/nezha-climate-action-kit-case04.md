@@ -9,7 +9,7 @@ sidebar_position: 5
 :::note
 Connect the kit temperature/humidity sensor as well and display and log it with relative onboard light readings to SmartIoT. Port, blocks and upload fields require verification. Continue local display offline; never hard-code Wi-Fi passwords or keys.
 
-Build images, wiring, exact blocks and a tested project are pending physical verification. See [board setup](../nezha-for-esp32-board.md).
+Build images, wiring, exact blocks and a tested project are pending physical verification. See [board setup](../nezha-for-esp32-board/index.md).
 :::
 
 ## Project Introduction

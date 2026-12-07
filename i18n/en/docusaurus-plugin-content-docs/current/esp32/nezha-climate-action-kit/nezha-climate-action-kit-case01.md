@@ -9,7 +9,7 @@ sidebar_position: 2
 :::note
 Compare relative readings in shade and bright areas with consistent sensor orientation and conditions; do not report calibrated illuminance without calibration.
 
-Build images, wiring, exact blocks and a tested project are pending physical verification. See [board setup](../nezha-for-esp32-board.md).
+Build images, wiring, exact blocks and a tested project are pending physical verification. See [board setup](../nezha-for-esp32-board/index.md).
 :::
 
 ## Project Introduction

@@ -60,7 +60,7 @@ sidebar_position: 13
 
 ## 软件准备
 
-参考 [Nezha For ESP32 Board 连接与编程说明](../nezha-for-esp32-board.md)，使用正式 MicroBlocks 平台和对应扩展。具体接口名与官方模块资料见[案例 12 程序参考](./index.mdx#case-12-code)。
+参考 [Nezha For ESP32 Board 连接与编程说明](../nezha-for-esp32-board/index.md)，使用正式 MicroBlocks 平台和对应扩展。具体接口名与官方模块资料见[案例 12 程序参考](./index.mdx#case-12-code)。
 
 ## 程序设计
 

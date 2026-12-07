@@ -9,7 +9,7 @@ sidebar_position: 7
 :::note
 Use onboard light to control the shade, moving only on state changes. Verify safe extended and retracted endpoints. This is not the UV classification dial.
 
-Build images, wiring, exact blocks and a tested project are pending physical verification. See [board setup](../nezha-for-esp32-board.md).
+Build images, wiring, exact blocks and a tested project are pending physical verification. See [board setup](../nezha-for-esp32-board/index.md).
 :::
 
 ## Project Introduction

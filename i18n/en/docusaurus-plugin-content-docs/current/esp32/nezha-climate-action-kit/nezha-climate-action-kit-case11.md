@@ -9,7 +9,7 @@ sidebar_position: 12
 :::note
 The target vehicle uses two drive motors plus temperature/humidity and UV sensors. Stop and allow readings to settle; record place, time, temperature, humidity and relative UV, optionally light or an upload. Verify ports, power and blocks. A single short measurement cannot prove an urban heat island.
 
-Build images, wiring, exact blocks and a tested project are pending physical verification. See [board setup](../nezha-for-esp32-board.md).
+Build images, wiring, exact blocks and a tested project are pending physical verification. See [board setup](../nezha-for-esp32-board/index.md).
 :::
 
 ## Project Introduction

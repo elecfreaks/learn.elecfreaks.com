@@ -9,7 +9,7 @@ sidebar_position: 11
 :::note
 The target configuration uses temperature/humidity, onboard light, RFID, one shade motor and an independent fan. Check ports, power and safe travel first; thresholds, angles, program and build images await hardware verification. Count another card event only after removal.
 
-Build images, wiring, exact blocks and a tested project are pending physical verification. See [board setup](../nezha-for-esp32-board.md).
+Build images, wiring, exact blocks and a tested project are pending physical verification. See [board setup](../nezha-for-esp32-board/index.md).
 :::
 
 ## Project Introduction

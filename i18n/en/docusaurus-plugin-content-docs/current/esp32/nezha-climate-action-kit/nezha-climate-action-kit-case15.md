@@ -58,7 +58,7 @@ Disconnect power before wiring. Confirm the actual port, supply, library and saf
 
 ## Software Setup
 
-Follow the [Nezha For ESP32 Board setup](../nezha-for-esp32-board.md) for the current official MicroBlocks connection and library instructions. The exact blocks and project for this design still need verification.
+Follow the [Nezha For ESP32 Board setup](../nezha-for-esp32-board/index.md) for the current official MicroBlocks connection and library instructions. The exact blocks and project for this design still need verification.
 
 ## Programming
 

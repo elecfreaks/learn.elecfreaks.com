@@ -9,7 +9,7 @@ sidebar_position: 6
 :::note
 Use hysteresis as the main rule: start at an adjustable upper temperature threshold and stop at a lower threshold; retain the previous state between them. Verify thresholds and connections on hardware. The fan circulates air and does not guarantee lower ambient temperature.
 
-Build images, wiring, exact blocks and a tested project are pending physical verification. See [board setup](../nezha-for-esp32-board.md).
+Build images, wiring, exact blocks and a tested project are pending physical verification. See [board setup](../nezha-for-esp32-board/index.md).
 :::
 
 ## Project Introduction

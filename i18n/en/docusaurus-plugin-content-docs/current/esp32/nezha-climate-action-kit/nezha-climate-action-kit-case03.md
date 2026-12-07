@@ -9,7 +9,7 @@ sidebar_position: 4
 :::note
 Compare static tilt only if firmware provides usable orientation or tilt data; angular velocity alone cannot determine static tilt. This model is not a building safety device.
 
-Build images, wiring, exact blocks and a tested project are pending physical verification. See [board setup](../nezha-for-esp32-board.md).
+Build images, wiring, exact blocks and a tested project are pending physical verification. See [board setup](../nezha-for-esp32-board/index.md).
 :::
 
 ## Project Introduction

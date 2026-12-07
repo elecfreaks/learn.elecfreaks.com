@@ -9,7 +9,7 @@ sidebar_position: 3
 :::note
 Record relative sound intensity only, not personal speech. Uncalibrated readings are not sound-pressure measurements.
 
-Build images, wiring, exact blocks and a tested project are pending physical verification. See [board setup](../nezha-for-esp32-board.md).
+Build images, wiring, exact blocks and a tested project are pending physical verification. See [board setup](../nezha-for-esp32-board/index.md).
 :::
 
 ## Project Introduction

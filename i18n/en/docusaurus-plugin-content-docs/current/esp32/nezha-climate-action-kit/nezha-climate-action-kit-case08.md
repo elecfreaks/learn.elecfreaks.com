@@ -9,7 +9,7 @@ sidebar_position: 9
 :::note
 At the teaching threshold close the simulated road and warn; reopen after water recedes or a button confirmation. Verify the selected rule and motor limits. This model is not flood protection equipment.
 
-Build images, wiring, exact blocks and a tested project are pending physical verification. See [board setup](../nezha-for-esp32-board.md).
+Build images, wiring, exact blocks and a tested project are pending physical verification. See [board setup](../nezha-for-esp32-board/index.md).
 :::
 
 ## Project Introduction

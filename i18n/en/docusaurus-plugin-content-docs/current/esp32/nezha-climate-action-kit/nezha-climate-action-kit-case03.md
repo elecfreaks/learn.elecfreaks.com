@@ -50,7 +50,7 @@ Show a block tower with a narrow base and ask students to predict which directio
 
 In this lesson, we will act as urban environment designers, build the Tilt-Alert Weather Tower, and test our design through real observations.
 
-**Project connection:** Extend the threshold decisions from [Case 02](./nezha-climate-action-kit-case02.md) by comparing a reading with an upright reference. Reuse the tilt warning in [the final safety station](./nezha-climate-action-kit-case12.md).
+**Project connection:** Extend the threshold decisions from [Case 02](./nezha-climate-action-kit-case02.md) by comparing a reading with an upright reference. Reuse the tilt warning in [the final safety station](./nezha-climate-action-kit-case16.md).
 
 ## Explore and Discuss
 
@@ -92,6 +92,8 @@ Onboard functions require no external wiring. For external modules, confirm comp
 <!-- Suggested filename: ./images/tilt-safety-weather-tower-wiring.png -->
 
 ## Program Design
+
+See [Case 03 block and library references](./index.mdx#case-03-code) for the corresponding interfaces and source references.
 
 Plan the program in two parts: setup steps that run once at startup, and a main loop that repeats while the model is running.
 

@@ -33,35 +33,58 @@ Climate Action Kit｜城市气候守护套装是一款面向 K12 编程教育、
 
 ### L1 — 感知城市
 
-- [01 城市光照观察器](./nezha-climate-action-kit-case01.md) — 比较相对光照 (1/5)
-- [02 城市噪音观察器](./nezha-climate-action-kit-case02.md) — 比较相对声音强度 (1/5)
-- [03 倾斜安全气象塔](./nezha-climate-action-kit-case03.md) — 模型倾斜提示 (2/5)
-- [04 IoT 城市微环境看板](./nezha-climate-action-kit-case04.md) — 温湿度与光照记录 (2/5)
+- [案例一：城市光照观察器](./nezha-climate-action-kit-case01.md) — 比较相对光照 (1/5)
+- [案例二：城市噪音观察器](./nezha-climate-action-kit-case02.md) — 比较相对声音强度 (1/5)
+- [案例三：倾斜安全气象塔](./nezha-climate-action-kit-case03.md) — 模型倾斜提示 (2/5)
+- [案例四：IoT 城市微环境看板](./nezha-climate-action-kit-case04.md) — 温湿度与光照记录 (2/5)
 
 ### L2 — 智能响应
 
-- [05 自动降温风扇](./nezha-climate-action-kit-case05.md) — 温度控制风扇 (2/5)
-- [06 智能遮阳站](./nezha-climate-action-kit-case06.md) — 光照控制遮阳棚 (3/5)
-- [07 低碳出行打卡站](./nezha-climate-action-kit-case07.md) — 刷卡模拟绿色出行 (2/5)
-- [08 积水警戒闸门](./nezha-climate-action-kit-case08.md) — 水位警示与模拟封路 (3/5)
-- [12 城市智能节能路灯](./nezha-climate-action-kit-case12-streetlight.md) — 光照与刷卡切换照明状态 (2/5)
-- [13 紫外线健康守护站](./nezha-climate-action-kit-case13.md) — 相对紫外线分级与指针 (3/5)
+- [案例五：自动降温风扇](./nezha-climate-action-kit-case05.md) — 温度控制风扇 (2/5)
+- [案例六：智能遮阳站](./nezha-climate-action-kit-case06.md) — 光照控制遮阳棚 (3/5)
+- [案例七：低碳出行打卡站](./nezha-climate-action-kit-case07.md) — 刷卡模拟绿色出行 (2/5)
+- [案例八：积水警戒闸门](./nezha-climate-action-kit-case08.md) — 水位警示与模拟封路 (3/5)
+- [案例十二：城市智能节能路灯](./nezha-climate-action-kit-case12.md) — 光照与刷卡切换照明状态 (2/5)
+- [案例十三：紫外线健康守护站](./nezha-climate-action-kit-case13.md) — 相对紫外线分级与指针 (3/5)
 
 ### L3 — 智慧城市
 
-- [09 城市天气趋势记录器](./nezha-climate-action-kit-case09.md) — 记录气压、温湿度和紫外线变化 (3/5)
-- [10 智慧低碳候车站](./nezha-climate-action-kit-case10.md) — 遮阳、通风与打卡 (4/5)
-- [11 城市热岛探测车](./nezha-climate-action-kit-case11.md) — 停稳后分点采样 (4/5)
-- [14 智慧绿色建筑](./nezha-climate-action-kit-case14.md) — 分级开窗与通风 (4/5)
-- [15 城市雨水回收站](./nezha-climate-action-kit-case15.md) — 水位与虚拟用水分配 (4/5)
+- [案例九：城市天气趋势记录器](./nezha-climate-action-kit-case09.md) — 记录气压、温湿度和紫外线变化 (3/5)
+- [案例十：智慧低碳候车站](./nezha-climate-action-kit-case10.md) — 遮阳、通风与打卡 (4/5)
+- [案例十一：城市热岛探测车](./nezha-climate-action-kit-case11.md) — 停稳后分点采样 (4/5)
+- [案例十四：智慧绿色建筑](./nezha-climate-action-kit-case14.md) — 分级开窗与通风 (4/5)
+- [案例十五：城市雨水回收站](./nezha-climate-action-kit-case15.md) — 水位与虚拟用水分配 (4/5)
 
 ### L4 — 气候行动
 
-- [16 城市气候安全站](./nezha-climate-action-kit-case12.md) — 综合监测与响应 (5/5)
+- [案例十六：城市气候安全站](./nezha-climate-action-kit-case16.md) — 综合监测与响应 (5/5)
 
+---
 
+## 案例程序与积木库参考
 
+以下接口名根据本机 `D:\LWS\ESP32\SofawareLibrary\Planet X` 中的 `.ubl` 文件核对。`.ubl` 描述 MicroBlocks 可用积木，不是案例程序；仓库当前没有这 16 个案例的 `.ubp` 工程，因此本表提供可核对的积木接口和官方模块资料，不表示程序已经通过实机测试。所有案例的接线、端口、供电和积木组合仍须按实物逐项验证。
 
+开始编程前请先阅读 [Nezha For ESP32 Board 连接与编程说明](../nezha-for-esp32-board.md)，并从正式 MicroBlocks 平台导入当前适用的库。
+
+| 案例 | 本机库中可核对的积木接口 | 库文件 / 官方模块资料 |
+| --- | --- | --- |
+| <a id="case-01-code"></a>01 城市光照观察器 | `Nezha light level(unit lux)` | `Nezha ESP32.ubl` |
+| <a id="case-02-code"></a>02 城市噪音观察器 | `Nezha loudness (dB)` | `Nezha ESP32.ubl` |
+| <a id="case-03-code"></a>03 倾斜安全气象塔 | `gyroscope _ angle (degrees)`（仅在固件输出可用于倾斜判断的姿态角时使用） | `Nezha ESP32.ubl` |
+| <a id="case-04-code"></a>04 IoT 城市微环境看板 | `temperature and humidity sensor _ _ value`、`Nezha light level(unit lux)`、`set data to send SmartIoT Data 1 ... Data 8`、`Upload data to SmartIoT` | `Planet X Input.ubl`、`Nezha ESP32.ubl`、`Planet X Wireless.ubl`；[温湿度传感器资料](https://wiki.elecfreaks.com/microbit/planetx-series/sensors/Plant_X_EF05004) |
+| <a id="case-05-code"></a>05 自动降温风扇 | `temperature and humidity sensor _ _ value`、`fan _ turn _ : speed _ %` | `Planet X Input.ubl`、`Planet X Output.ubl`；[温湿度传感器资料](https://wiki.elecfreaks.com/microbit/planetx-series/sensors/Plant_X_EF05004)、[风扇模块资料](https://wiki.elecfreaks.com/microbit/planetx-series/sensors/Plant_X_EF05014) |
+| <a id="case-06-code"></a>06 智能遮阳站 | `Nezha light level(unit lux)`、`turn motor _ speed _ % direction _ to absolute angle _ : _` | `Nezha ESP32.ubl`、`Nezha ESP32 Motor.ubl` |
+| <a id="case-07-code"></a>07 低碳出行打卡站 | `RFID sensor detects card?`、`RFID sensor read data from card` | `Planet X Input.ubl`；[RFID 模块资料](https://wiki.elecfreaks.com/microbit/planetx-series/sensors/Plant_X_EF05047) |
+| <a id="case-08-code"></a>08 积水警戒闸门 | `water level sensor _ speed _ value (0-100)`、`turn motor _ speed _ % direction _ to absolute angle _ : _` | `Planet X Input.ubl`、`Nezha ESP32 Motor.ubl`；[水位传感器资料](https://wiki.elecfreaks.com/microbit/planetx-series/sensors/Plant_X_EF05023) |
+| <a id="case-09-code"></a>09 城市天气趋势记录器 | `BME280 sensor _ value`、`UV sensor _ level (0-15)`、`Upload data to SmartIoT` | `Planet X Input.ubl`、`Planet X Wireless.ubl`；[BME280 资料](https://wiki.elecfreaks.com/microbit/planetx-series/sensors/Plant_X_EF05022)、[UV 传感器资料](https://wiki.elecfreaks.com/microbit/planetx-series/sensors/Plant_X_EF05021) |
+| <a id="case-10-code"></a>10 智慧低碳候车站 | 温湿度、板载光敏、RFID、风扇与电机的接口见案例 04–08 对应模块 | `Planet X Input.ubl`、`Planet X Output.ubl`、`Nezha ESP32 Motor.ubl` |
+| <a id="case-11-code"></a>11 城市热岛探测车 | `temperature and humidity sensor _ _ value`、`UV sensor _ level (0-15)`、`drive robot at _ % speed _ with _ acceleration for _ _ : _`、`stop robot` | `Planet X Input.ubl`、`Nezha ESP32 Motor.ubl`；[温湿度资料](https://wiki.elecfreaks.com/microbit/planetx-series/sensors/Plant_X_EF05004)、[UV 资料](https://wiki.elecfreaks.com/microbit/planetx-series/sensors/Plant_X_EF05021) |
+| <a id="case-12-code"></a>12 城市智能节能路灯 | `Nezha light level(unit lux)`、RFID 卡片检测/读取、`set all RGB LEDs to _` | `Nezha ESP32.ubl`、`Planet X Input.ubl`；[RFID 模块资料](https://wiki.elecfreaks.com/microbit/planetx-series/sensors/Plant_X_EF05047) |
+| <a id="case-13-code"></a>13 紫外线健康守护站 | `UV sensor _ level (0-15)`、`turn motor _ speed _ % direction _ to absolute angle _ : _` | `Planet X Input.ubl`、`Nezha ESP32 Motor.ubl`；[UV 传感器资料](https://wiki.elecfreaks.com/microbit/planetx-series/sensors/Plant_X_EF05021) |
+| <a id="case-14-code"></a>14 智慧绿色建筑 | 温湿度读取、`fan _ turn _ : speed _ %`、电机绝对角度控制 | `Planet X Input.ubl`、`Planet X Output.ubl`、`Nezha ESP32 Motor.ubl` |
+| <a id="case-15-code"></a>15 城市雨水回收站 | `water level sensor _ speed _ value (0-100)`、RFID 卡片检测/读取、电机绝对角度控制 | `Planet X Input.ubl`、`Nezha ESP32 Motor.ubl`；[水位资料](https://wiki.elecfreaks.com/microbit/planetx-series/sensors/Plant_X_EF05023)、[RFID 资料](https://wiki.elecfreaks.com/microbit/planetx-series/sensors/Plant_X_EF05047) |
+| <a id="case-16-code"></a>16 城市气候安全站 | 上述板载、温湿度、水位、UV、BME280、RFID、风扇、电机与 SmartIoT 接口；整合前须逐项确认兼容性 | `Nezha ESP32.ubl`、`Nezha ESP32 Motor.ubl`、`Planet X Input.ubl`、`Planet X Output.ubl`、`Planet X Wireless.ubl` |
 
 ---
 
@@ -83,8 +106,8 @@ Climate Action Kit｜城市气候守护套装是一款面向 K12 编程教育、
 |3|水位传感器|1|检测积水、水箱水位或排水状态|
 |4|RFID 传感器与 RFID 自定义卡片|1 套|识别卡片信息，用于模拟绿色出行打卡、身份认证和气候行动任务触发|
 |5|气压传感器|1|记录气压变化，用于天气趋势观察|
-|6|风扇模块|1|由 GPIO 口直接驱动，用于模拟降温、换气和空气流动|
-|7|电机|2|驱动遮阳棚、闸门、排水泵模型或移动小车|
+|6|风扇模块|1|通过兼容输出接口控制，用于模拟空气流动；具体接口与驱动方式按模块和固件确认|
+|7|电机|2|可用于经验证的遮阳机构、警戒闸门或移动小车模型|
 |8|积木结构件|若干|搭建城市气候安全站及其他案例模型|
 |9|RJ11 连接线|2 根短线、3 根中线、3 根长线|连接哪吒 ESP32 多功能主控盒、传感器与执行器|
 
@@ -125,7 +148,7 @@ Climate Action Kit｜城市气候守护套装是一款面向 K12 编程教育、
 |---|---|---|
 |温度过高|温湿度传感器|风扇模块启动，模拟降温|
 |光照过强|板载光敏传感器|电机带动遮阳棚展开|
-|水位升高|水位传感器|电机升起警戒闸门或启动排水泵模型|
+|水位升高|水位传感器|显示水位警示或驱动模拟警戒闸门|
 |识别到绿色出行卡|RFID 传感器与自定义卡片|电机开启通行闸门，屏幕显示并累计低碳出行次数|
 |噪音过高|板载双降噪麦克风|屏幕提示，扬声器提醒|
 |气象塔倾斜|板载陀螺仪|屏幕提示结构异常，扬声器报警|
@@ -158,6 +181,14 @@ Climate Action Kit｜城市气候守护套装是一款面向 K12 编程教育、
 - 城市天气趋势记录器；
 
 - 城市热岛探测车；
+
+- 城市智能节能路灯；
+
+- 紫外线健康守护站；
+
+- 智慧绿色建筑；
+
+- 城市雨水回收站；
 
 - 城市气候安全站。
 
@@ -201,7 +232,7 @@ Climate Action Kit｜城市气候守护套装是一款面向 K12 编程教育、
 
 **风扇模块**
 
-风扇模块可由 GPIO 口直接驱动，用于模拟城市降温、通风和空气流动。学生可以根据温度或不同实验条件控制风扇启动和停止。
+风扇模块通过兼容输出接口控制，用于模拟通风和空气流动；具体接口与驱动方式应按模块资料和固件确认。学生可以根据温度或其他实验条件控制风扇启停。
 
 **RFID 传感器与自定义卡片**
 
@@ -232,7 +263,7 @@ RFID 传感器可读取自定义卡片的识别信息，用于模拟绿色出行
 |知识领域|学习内容|
 |---|---|
 |科学|温度、湿度、光照、水位、声音、姿态、气压、城市热岛与低碳出行|
-|编程|条件判断、变量、循环、传感器读取、RFID 卡片识别与计数、GPIO 风扇控制、电机控制、数据上传|
+|编程|条件判断、变量、循环、传感器读取、RFID 卡片识别与计数、风扇模块控制、电机控制、数据上传|
 |工程|积木结构搭建、机械开合、活动遮阳棚、绿色通行闸门、风扇通风、排水结构、移动探测结构|
 |数学|阈值设定、数据记录、数据比较、图表分析、趋势观察|
 |IoT|数据采集、实时上传、数据看板、打卡记录、远程观察|

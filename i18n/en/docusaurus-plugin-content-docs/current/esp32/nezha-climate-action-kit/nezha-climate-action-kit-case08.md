@@ -96,6 +96,8 @@ Onboard functions require no external wiring. For external modules, confirm comp
 
 ## Program Design
 
+See [Case 08 block and library references](./index.mdx#case-08-code) for the corresponding interfaces and source references.
+
 Plan the program in two parts: setup steps that run once at startup, and a main loop that repeats while the model is running.
 
 ### 1. Set Up at Startup

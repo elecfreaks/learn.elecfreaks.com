@@ -14,7 +14,7 @@ Build images, wiring, exact blocks and a tested project are pending physical ver
 
 ## Project Introduction
 
-How can environmental changes at different school locations be viewed from another device? This project uploads light, sound, and orientation-related data collected by **Nezha ESP32** to the SmartIoT platform over a wireless network. Students connect local displays with remote graphs and learn the complete process of data collection, transmission, and presentation.
+How can environmental changes at different school locations be viewed from another device? This project reads temperature and humidity from the kit sensor and relative light from **Nezha For ESP32 Board**, then uploads the values to SmartIoT over Wi-Fi. Students connect a local display with remote graphs and learn the process of data collection, transmission, and presentation.
 
 Students build, program, and test a model, then use their observations and recorded data to explain how it works. The project connects classroom science with engineering design and invites students to suggest improvements for their school or community.
 
@@ -52,7 +52,7 @@ Present this task: if a classroom monitor is placed by the window, can the teach
 
 In this lesson, we will act as urban environment designers, build the IoT Urban Microclimate Dashboard, and test our design through real observations.
 
-**Project connection:** Bring together the light, sound, and orientation readings from Cases [01](./nezha-climate-action-kit-case01.md), [02](./nezha-climate-action-kit-case02.md), and [03](./nezha-climate-action-kit-case03.md). Reuse this upload process in [the weather logger](./nezha-climate-action-kit-case09.md).
+**Project connection:** Build on the relative-light observations in [Case 01](./nezha-climate-action-kit-case01.md) and reuse the upload workflow in [the weather logger](./nezha-climate-action-kit-case09.md).
 
 ## Explore and Discuss
 
@@ -84,7 +84,7 @@ Turn off the power, then connect the modules as shown below:
 | Module | Connection | Function |
 | --- | --- | --- |
 | Temperature and humidity sensor | Compatible port to be verified | Temperature and humidity |
-| Onboard light sensor, microphone, and orientation sensor | Onboard; field support to be confirmed | Collect environmental and orientation data |
+| Onboard light sensor | Onboard | Collect relative light readings |
 | Wi-Fi | Network settings provided by the teacher | Communicate with the platform |
 | SmartIoT data fields | Field mapping and authentication to be confirmed for the actual project | Store and display uploaded values |
 
@@ -96,6 +96,8 @@ Onboard functions require no external wiring. For external modules, confirm comp
 <!-- Suggested filename: ./images/iot-urban-microenvironment-dashboard-wiring.png -->
 
 ## Program Design
+
+See [Case 04 block and library references](./index.mdx#case-04-code) for the corresponding interfaces and source references.
 
 Plan the program in two parts: setup steps that run once at startup, and a main loop that repeats while the model is running.
 

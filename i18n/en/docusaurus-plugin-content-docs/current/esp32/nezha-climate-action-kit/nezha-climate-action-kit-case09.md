@@ -53,7 +53,7 @@ Ask students to record today's cloud cover, rainfall, and wind, then ask: can on
 
 In this lesson, we will act as urban environment designers, build the Urban Weather Trend Logger, and test our design through real observations.
 
-**Project connection:** Reuse the upload process from [Case 04](./nezha-climate-action-kit-case04.md), then study how readings change over time. You can add these records to [the final safety station](./nezha-climate-action-kit-case12.md).
+**Project connection:** Reuse the upload process from [Case 04](./nezha-climate-action-kit-case04.md), then study how readings change over time. You can add these records to [the final safety station](./nezha-climate-action-kit-case16.md).
 
 ## Explore and Discuss
 
@@ -96,6 +96,8 @@ Onboard functions require no external wiring. For external modules, confirm comp
 <!-- Suggested filename: ./images/weather-trend-recorder-wiring.png -->
 
 ## Program Design
+
+See [Case 09 block and library references](./index.mdx#case-09-code) for the corresponding interfaces and source references.
 
 Plan the program in two parts: setup steps that run once at startup, and a main loop that repeats while the model is running.
 

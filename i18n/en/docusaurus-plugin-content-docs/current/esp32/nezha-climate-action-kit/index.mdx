@@ -42,7 +42,7 @@ Students experience the full project-based learning process: identifying problem
 - [06 Smart Shade Station](./nezha-climate-action-kit-case06.md) — Light-controlled shade (3/5)
 - [07 Low-Carbon Travel Check-In Station](./nezha-climate-action-kit-case07.md) — Simulate green travel check-ins (2/5)
 - [08 Flood Warning Gate](./nezha-climate-action-kit-case08.md) — Water-level warning barrier (3/5)
-- [12 Smart Energy-Saving Streetlight](./nezha-climate-action-kit-case12-streetlight.md) — Light and card events control simulated lighting (2/5)
+- [12 Smart Energy-Saving Streetlight](./nezha-climate-action-kit-case12.md) — Light and card events control simulated lighting (2/5)
 - [13 UV Protection Station](./nezha-climate-action-kit-case13.md) — Relative UV levels and a pointer (3/5)
 
 ### Level 3 — Smart City Solutions
@@ -55,8 +55,35 @@ Students experience the full project-based learning process: identifying problem
 
 ### Level 4 — Climate Action
 
-- [16 Urban Climate Safety Station](./nezha-climate-action-kit-case12.md) — Integrated monitoring and responses (5/5)
+- [16 Urban Climate Safety Station](./nezha-climate-action-kit-case16.md) — Integrated monitoring and responses (5/5)
 
+
+---
+
+## Project Code and MicroBlocks Library References
+
+The interface names below were checked against the local `.ubl` files in `D:\LWS\ESP32\SofawareLibrary\Planet X`. A `.ubl` file defines MicroBlocks library blocks; it is not a runnable project. No `.ubp` projects for these 16 cases are currently in the repository, so this table links to verified block definitions and official module references. It does not claim that a program has been tested on hardware. Check ports, power, wiring, and block combinations with the actual kit before use.
+
+Start with the [Nezha For ESP32 Board setup guide](../nezha-for-esp32-board.md) and import the applicable libraries into the official MicroBlocks platform.
+
+| Case | Block interfaces found in the local libraries | Library / official module reference |
+| --- | --- | --- |
+| <a id="case-01-code"></a>01 Urban Light Monitor | `Nezha light level(unit lux)` | `Nezha ESP32.ubl` |
+| <a id="case-02-code"></a>02 Urban Noise Monitor | `Nezha loudness (dB)` | `Nezha ESP32.ubl` |
+| <a id="case-03-code"></a>03 Tilt-Alert Weather Tower | `gyroscope _ angle (degrees)` (use only if the firmware output is suitable for tilt decisions) | `Nezha ESP32.ubl` |
+| <a id="case-04-code"></a>04 IoT Urban Microclimate Dashboard | `temperature and humidity sensor _ _ value`, `Nezha light level(unit lux)`, `set data to send SmartIoT Data 1 ... Data 8`, `Upload data to SmartIoT` | `Planet X Input.ubl`, `Nezha ESP32.ubl`, `Planet X Wireless.ubl`; [temperature and humidity sensor](https://wiki.elecfreaks.com/microbit/planetx-series/sensors/Plant_X_EF05004) |
+| <a id="case-05-code"></a>05 Automatic Cooling Fan | `temperature and humidity sensor _ _ value`, `fan _ turn _ : speed _ %` | `Planet X Input.ubl`, `Planet X Output.ubl`; [temperature and humidity sensor](https://wiki.elecfreaks.com/microbit/planetx-series/sensors/Plant_X_EF05004), [fan module](https://wiki.elecfreaks.com/microbit/planetx-series/sensors/Plant_X_EF05014) |
+| <a id="case-06-code"></a>06 Smart Shade Station | `Nezha light level(unit lux)`, `turn motor _ speed _ % direction _ to absolute angle _ : _` | `Nezha ESP32.ubl`, `Nezha ESP32 Motor.ubl` |
+| <a id="case-07-code"></a>07 Low-Carbon Travel Check-In Station | `RFID sensor detects card?`, `RFID sensor read data from card` | `Planet X Input.ubl`; [RFID module](https://wiki.elecfreaks.com/microbit/planetx-series/sensors/Plant_X_EF05047) |
+| <a id="case-08-code"></a>08 Flood Warning Gate | `water level sensor _ speed _ value (0-100)`, `turn motor _ speed _ % direction _ to absolute angle _ : _` | `Planet X Input.ubl`, `Nezha ESP32 Motor.ubl`; [water level sensor](https://wiki.elecfreaks.com/microbit/planetx-series/sensors/Plant_X_EF05023) |
+| <a id="case-09-code"></a>09 Urban Weather Trend Logger | `BME280 sensor _ value`, `UV sensor _ level (0-15)`, `Upload data to SmartIoT` | `Planet X Input.ubl`, `Planet X Wireless.ubl`; [BME280](https://wiki.elecfreaks.com/microbit/planetx-series/sensors/Plant_X_EF05022), [UV sensor](https://wiki.elecfreaks.com/microbit/planetx-series/sensors/Plant_X_EF05021) |
+| <a id="case-10-code"></a>10 Smart Low-Carbon Bus Stop | Temperature/humidity, onboard light, RFID, fan, and motor interfaces are listed in the relevant references for Cases 04–08 | `Planet X Input.ubl`, `Planet X Output.ubl`, `Nezha ESP32 Motor.ubl` |
+| <a id="case-11-code"></a>11 Urban Heat Island Explorer | `temperature and humidity sensor _ _ value`, `UV sensor _ level (0-15)`, `drive robot at _ % speed _ with _ acceleration for _ _ : _`, `stop robot` | `Planet X Input.ubl`, `Nezha ESP32 Motor.ubl`; [temperature and humidity sensor](https://wiki.elecfreaks.com/microbit/planetx-series/sensors/Plant_X_EF05004), [UV sensor](https://wiki.elecfreaks.com/microbit/planetx-series/sensors/Plant_X_EF05021) |
+| <a id="case-12-code"></a>12 Smart Energy-Saving Streetlight | `Nezha light level(unit lux)`, RFID detect/read blocks, `set all RGB LEDs to _` | `Nezha ESP32.ubl`, `Planet X Input.ubl`; [RFID module](https://wiki.elecfreaks.com/microbit/planetx-series/sensors/Plant_X_EF05047) |
+| <a id="case-13-code"></a>13 UV Protection Station | `UV sensor _ level (0-15)`, `turn motor _ speed _ % direction _ to absolute angle _ : _` | `Planet X Input.ubl`, `Nezha ESP32 Motor.ubl`; [UV sensor](https://wiki.elecfreaks.com/microbit/planetx-series/sensors/Plant_X_EF05021) |
+| <a id="case-14-code"></a>14 Smart Green Building | Temperature/humidity reading, `fan _ turn _ : speed _ %`, absolute motor-angle control | `Planet X Input.ubl`, `Planet X Output.ubl`, `Nezha ESP32 Motor.ubl` |
+| <a id="case-15-code"></a>15 Urban Rainwater Harvesting Station | `water level sensor _ speed _ value (0-100)`, RFID detect/read blocks, absolute motor-angle control | `Planet X Input.ubl`, `Nezha ESP32 Motor.ubl`; [water level sensor](https://wiki.elecfreaks.com/microbit/planetx-series/sensors/Plant_X_EF05023), [RFID module](https://wiki.elecfreaks.com/microbit/planetx-series/sensors/Plant_X_EF05047) |
+| <a id="case-16-code"></a>16 Urban Climate Safety Station | The onboard, temperature/humidity, water level, UV, BME280, RFID, fan, motor, and SmartIoT interfaces above; verify compatibility before integration | `Nezha ESP32.ubl`, `Nezha ESP32 Motor.ubl`, `Planet X Input.ubl`, `Planet X Output.ubl`, `Planet X Wireless.ubl` |
 
 
 ---
@@ -76,8 +103,8 @@ From streets, bus stops, and rooftops to classrooms, community gardens, and low-
 |3|Water level sensor|1|Detect flooding, tank water levels, or drainage conditions|
 |4|RFID sensor and custom RFID cards|1 set|Identify cards to simulate green travel check-ins, identity verification, and climate action task triggers|
 |5|Air pressure sensor|1|Record air pressure changes to observe weather trends|
-|6|Fan module|1|Driven directly by a GPIO pin to simulate cooling, ventilation, and airflow|
-|7|Motor|2|Drive shades, gates, drainage pump models, or mobile vehicles|
+|6|Fan module|1|Controlled through a compatible output interface to simulate airflow; confirm the interface and drive method for the module and firmware|
+|7|Motor|2|May drive verified shade mechanisms, warning gates, or mobile models|
 |8|Building-block components|Assorted|Build the Urban Climate Safety Station and other project models|
 |9|RJ11 cables|2 short, 3 medium, and 3 long|Connect the Nezha ESP32 multifunctional controller, sensors, and actuators|
 
@@ -114,7 +141,7 @@ The kit emphasizes actions triggered by data. Students can do more than read sen
 |---|---|---|
 |Temperature is too high|Temperature and humidity sensor|The fan module starts to simulate cooling|
 |Light is too intense|Onboard light sensor|A motor extends the shade|
-|Water level rises|Water level sensor|A motor raises the warning gate or starts the drainage pump model|
+|Water level rises|Water level sensor|Display a water-level warning or move a simulated warning gate|
 |A green travel card is detected|RFID sensor and custom cards|A motor opens the access gate, while the screen displays and counts low-carbon trips|
 |Noise is too loud|Onboard dual noise-reducing microphones|The screen displays a prompt and the speaker gives an alert|
 |The weather tower tilts|Onboard orientation data supported by the library|The screen shows a tilt warning, with an optional sound|
@@ -188,7 +215,7 @@ The controller includes a screen, a light sensor, dual noise-reducing microphone
 
 **Fan Module**
 
-The fan module can be driven directly by a GPIO pin to simulate urban cooling, ventilation, and airflow. Students can control when the fan starts and stops based on temperature or other experimental conditions.
+The fan module is controlled through a compatible output interface to simulate ventilation and airflow. Confirm the interface and drive method against the module documentation and firmware. Students can control the fan based on temperature or other experimental conditions.
 
 **RFID Sensor and Custom Cards**
 
@@ -215,7 +242,7 @@ Motors drive shades, gates, drainage models, and mobile exploration vehicles, al
 |Knowledge area|Learning content|
 |---|---|
 |Science|Temperature, humidity, light, water level, sound, orientation, air pressure, urban heat islands, and low-carbon travel|
-|Programming|Conditional logic, variables, loops, sensor reading, RFID card identification and counting, GPIO fan control, motor control, and data uploading|
+|Programming|Conditional logic, variables, loops, sensor reading, RFID card identification and counting, fan-module control, motor control, and data uploading|
 |Engineering|Building-block structures, mechanical opening and closing, movable shades, green travel access gates, fan ventilation, drainage structures, and mobile exploration structures|
 |Mathematics|Threshold setting, data recording, data comparison, chart analysis, and trend observation|
 |IoT|Data collection, real-time uploading, dashboards, check-in records, and remote observation|

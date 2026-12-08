@@ -60,30 +60,28 @@ Students experience the full project-based learning process: identifying problem
 
 ---
 
-## Project Code and MicroBlocks Library References
+## Programming Blocks by Project
 
-The interface names below were checked against the local `.ubl` files in `D:\LWS\ESP32\SofawareLibrary\Planet X`. A `.ubl` file defines MicroBlocks library blocks; it is not a runnable project. No `.ubp` projects for these 16 cases are currently in the repository, so this table links to verified block definitions and official module references. It does not claim that a program has been tested on hardware. Check ports, power, wiring, and block combinations with the actual kit before use.
+The table summarizes the blocks used in each project. Follow the [Nezha ESP32 setup guide](../nezha-for-esp32-board/index.md) to connect the controller and prepare MicroBlocks. Choose the appropriate blocks and settings for each project.
 
-Start with the [Nezha For ESP32 Board setup guide](../nezha-for-esp32-board/index.md) and import the applicable libraries into the official MicroBlocks platform.
-
-| Case | Block interfaces found in the local libraries | Library / official module reference |
+| Project | Block functions | Module information |
 | --- | --- | --- |
-| <a id="case-01-code"></a>01 Urban Light Monitor | `Nezha light level(unit lux)` | `Nezha ESP32.ubl` |
-| <a id="case-02-code"></a>02 Urban Noise Monitor | `Nezha loudness (dB)` | `Nezha ESP32.ubl` |
-| <a id="case-03-code"></a>03 Tilt-Alert Weather Tower | `gyroscope _ angle (degrees)` (use only if the firmware output is suitable for tilt decisions) | `Nezha ESP32.ubl` |
-| <a id="case-04-code"></a>04 IoT Urban Microclimate Dashboard | `temperature and humidity sensor _ _ value`, `Nezha light level(unit lux)`, `set data to send SmartIoT Data 1 ... Data 8`, `Upload data to SmartIoT` | `Planet X Input.ubl`, `Nezha ESP32.ubl`, `Planet X Wireless.ubl`; [temperature and humidity sensor](https://wiki.elecfreaks.com/microbit/planetx-series/sensors/Plant_X_EF05004) |
-| <a id="case-05-code"></a>05 Automatic Cooling Fan | `temperature and humidity sensor _ _ value`, `fan _ turn _ : speed _ %` | `Planet X Input.ubl`, `Planet X Output.ubl`; [temperature and humidity sensor](https://wiki.elecfreaks.com/microbit/planetx-series/sensors/Plant_X_EF05004), [fan module](https://wiki.elecfreaks.com/microbit/planetx-series/sensors/Plant_X_EF05014) |
-| <a id="case-06-code"></a>06 Smart Shade Station | `Nezha light level(unit lux)`, `turn motor _ speed _ % direction _ to absolute angle _ : _` | `Nezha ESP32.ubl`, `Nezha ESP32 Motor.ubl` |
-| <a id="case-07-code"></a>07 Low-Carbon Travel Check-In Station | `RFID sensor detects card?`, `RFID sensor read data from card` | `Planet X Input.ubl`; [RFID module](https://wiki.elecfreaks.com/microbit/planetx-series/sensors/Plant_X_EF05047) |
-| <a id="case-08-code"></a>08 Flood Warning Gate | `water level sensor _ speed _ value (0-100)`, `turn motor _ speed _ % direction _ to absolute angle _ : _` | `Planet X Input.ubl`, `Nezha ESP32 Motor.ubl`; [water level sensor](https://wiki.elecfreaks.com/microbit/planetx-series/sensors/Plant_X_EF05023) |
-| <a id="case-09-code"></a>09 Urban Weather Trend Logger | `BME280 sensor _ value`, `UV sensor _ level (0-15)`, `Upload data to SmartIoT` | `Planet X Input.ubl`, `Planet X Wireless.ubl`; [BME280](https://wiki.elecfreaks.com/microbit/planetx-series/sensors/Plant_X_EF05022), [UV sensor](https://wiki.elecfreaks.com/microbit/planetx-series/sensors/Plant_X_EF05021) |
-| <a id="case-10-code"></a>10 Smart Low-Carbon Bus Stop | Temperature/humidity, onboard light, RFID, fan, and motor interfaces are listed in the relevant references for Cases 04–08 | `Planet X Input.ubl`, `Planet X Output.ubl`, `Nezha ESP32 Motor.ubl` |
-| <a id="case-11-code"></a>11 Urban Heat Island Explorer | `temperature and humidity sensor _ _ value`, `UV sensor _ level (0-15)`, `drive robot at _ % speed _ with _ acceleration for _ _ : _`, `stop robot` | `Planet X Input.ubl`, `Nezha ESP32 Motor.ubl`; [temperature and humidity sensor](https://wiki.elecfreaks.com/microbit/planetx-series/sensors/Plant_X_EF05004), [UV sensor](https://wiki.elecfreaks.com/microbit/planetx-series/sensors/Plant_X_EF05021) |
-| <a id="case-12-code"></a>12 Smart Energy-Saving Streetlight | `Nezha light level(unit lux)`, RFID detect/read blocks, `set all RGB LEDs to _` | `Nezha ESP32.ubl`, `Planet X Input.ubl`; [RFID module](https://wiki.elecfreaks.com/microbit/planetx-series/sensors/Plant_X_EF05047) |
-| <a id="case-13-code"></a>13 UV Protection Station | `UV sensor _ level (0-15)`, `turn motor _ speed _ % direction _ to absolute angle _ : _` | `Planet X Input.ubl`, `Nezha ESP32 Motor.ubl`; [UV sensor](https://wiki.elecfreaks.com/microbit/planetx-series/sensors/Plant_X_EF05021) |
-| <a id="case-14-code"></a>14 Smart Green Building | Temperature/humidity reading, `fan _ turn _ : speed _ %`, absolute motor-angle control | `Planet X Input.ubl`, `Planet X Output.ubl`, `Nezha ESP32 Motor.ubl` |
-| <a id="case-15-code"></a>15 Urban Rainwater Harvesting Station | `water level sensor _ speed _ value (0-100)`, RFID detect/read blocks, absolute motor-angle control | `Planet X Input.ubl`, `Nezha ESP32 Motor.ubl`; [water level sensor](https://wiki.elecfreaks.com/microbit/planetx-series/sensors/Plant_X_EF05023), [RFID module](https://wiki.elecfreaks.com/microbit/planetx-series/sensors/Plant_X_EF05047) |
-| <a id="case-16-code"></a>16 Urban Climate Safety Station | The onboard, temperature/humidity, water level, UV, BME280, RFID, fan, motor, and SmartIoT interfaces above; verify compatibility before integration | `Nezha ESP32.ubl`, `Nezha ESP32 Motor.ubl`, `Planet X Input.ubl`, `Planet X Output.ubl`, `Planet X Wireless.ubl` |
+| <a id="case-01-code"></a>01 Urban Light Monitor | Read the onboard light level | — |
+| <a id="case-02-code"></a>02 Urban Noise Monitor | Read the onboard sound level | — |
+| <a id="case-03-code"></a>03 Tilt-Alert Weather Tower | Read an orientation angle to check for tilt | — |
+| <a id="case-04-code"></a>04 IoT Urban Microclimate Dashboard | Read temperature, humidity, and light; upload the data to Smart IoT | [temperature and humidity sensor](https://wiki.elecfreaks.com/microbit/planetx-series/sensors/Plant_X_EF05004) |
+| <a id="case-05-code"></a>05 Automatic Cooling Fan | Read temperature and control the fan and its speed | [temperature and humidity sensor](https://wiki.elecfreaks.com/microbit/planetx-series/sensors/Plant_X_EF05004), [fan module](https://wiki.elecfreaks.com/microbit/planetx-series/sensors/Plant_X_EF05014) |
+| <a id="case-06-code"></a>06 Smart Shade Station | Read light and control the shade motor angle | — |
+| <a id="case-07-code"></a>07 Low-Carbon Travel Check-In Station | Detect and read an RFID card | [RFID module](https://wiki.elecfreaks.com/microbit/planetx-series/sensors/Plant_X_EF05047) |
+| <a id="case-08-code"></a>08 Flood Warning Gate | Read the water level and control the gate motor angle | [water level sensor](https://wiki.elecfreaks.com/microbit/planetx-series/sensors/Plant_X_EF05023) |
+| <a id="case-09-code"></a>09 Urban Weather Trend Logger | Read air pressure, temperature, humidity, and UV; upload the data | [BME280](https://wiki.elecfreaks.com/microbit/planetx-series/sensors/Plant_X_EF05022), [UV sensor](https://wiki.elecfreaks.com/microbit/planetx-series/sensors/Plant_X_EF05021) |
+| <a id="case-10-code"></a>10 Smart Low-Carbon Bus Stop | Read temperature, humidity, and light; identify RFID cards; control the fan and shade motor | — |
+| <a id="case-11-code"></a>11 Urban Heat Island Explorer | Read temperature, humidity, and UV; drive and stop the vehicle | [temperature and humidity sensor](https://wiki.elecfreaks.com/microbit/planetx-series/sensors/Plant_X_EF05004), [UV sensor](https://wiki.elecfreaks.com/microbit/planetx-series/sensors/Plant_X_EF05021) |
+| <a id="case-12-code"></a>12 Smart Energy-Saving Streetlight | Read light, detect and read RFID cards, and control the RGB LEDs | [RFID module](https://wiki.elecfreaks.com/microbit/planetx-series/sensors/Plant_X_EF05047) |
+| <a id="case-13-code"></a>13 UV Protection Station | Read the UV sensor and control the pointer motor angle | [UV sensor](https://wiki.elecfreaks.com/microbit/planetx-series/sensors/Plant_X_EF05021) |
+| <a id="case-14-code"></a>14 Smart Green Building | Read temperature and humidity; control the fan and window motor | — |
+| <a id="case-15-code"></a>15 Urban Rainwater Harvesting Station | Read the water level, detect and read RFID cards, and control the pointer motor | [water level sensor](https://wiki.elecfreaks.com/microbit/planetx-series/sensors/Plant_X_EF05023), [RFID module](https://wiki.elecfreaks.com/microbit/planetx-series/sensors/Plant_X_EF05047) |
+| <a id="case-16-code"></a>16 Urban Climate Safety Station | Combine sensor reading, card identification, fan, motor, and Smart IoT blocks | — |
 
 
 ---

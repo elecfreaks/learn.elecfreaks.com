@@ -69,7 +69,7 @@ These are design steps, not verified MicroBlocks code. Adjust thresholds and tim
 
 Initialize the display, level state, and reading history. Define a permitted motor range only after checking the mechanical stops. Smooth successive readings or require a stable period, then classify them into low, medium, and high relative levels using classroom-measured boundaries. Map each level to a verified safe motor target, and display the same level and reading.
 
-The local `Planet X Input.ubl` defines `UV sensor _ level (0-15)`. This value is not evidence of a calibrated UV Index. Verify the motor-angle behavior and structure using the actual firmware and model.
+Use the UV sensor reading block to observe relative levels. Its reading is not necessarily a calibrated UV Index. Check the motor angle and the model’s mechanical limits before use.
 
 | Parameter | Status | Guidance |
 | --- | --- | --- |
@@ -77,7 +77,7 @@ The local `Planet X Input.ubl` defines `UV sensor _ level (0-15)`. This value is
 | Smoothing / stability interval | To be verified | Balance pointer stability with response time |
 | Pointer angle range | To be checked | Begin with small movements and confirm the stops |
 
-See [Case 13 block and library references](./index.mdx#case-13-code). The `.ubl` files define blocks; they are not runnable case projects.
+See [Case 13 programming blocks](./index.mdx#case-13-code) for the block functions used in this project.
 
 ## Results and Tests
 

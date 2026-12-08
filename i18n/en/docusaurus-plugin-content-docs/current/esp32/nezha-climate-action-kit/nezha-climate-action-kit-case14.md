@@ -74,7 +74,7 @@ One sensor cannot measure indoor and outdoor temperature simultaneously. Opening
 | Window travel | To be checked | Test gradually and set safe mechanical stops |
 | Fan control | To be confirmed | Use only the output range supported by the library |
 
-See [Case 14 block and library references](./index.mdx#case-14-code). The `.ubl` files define blocks; they are not runnable case projects.
+See [Case 14 programming blocks](./index.mdx#case-14-code) for the block functions used in this project.
 
 ## Results and Tests
 

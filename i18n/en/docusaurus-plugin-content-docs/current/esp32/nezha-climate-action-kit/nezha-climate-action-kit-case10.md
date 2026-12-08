@@ -104,7 +104,7 @@ The RFID sensor uses the IIC interface. Align connectors correctly, and do not c
 
 ## Program Design
 
-See [Case 10 block and library references](./index.mdx#case-10-code) for the corresponding interfaces and source references.
+See [Case 10 programming blocks](./index.mdx#case-10-code) for the block functions used in this project.
 
 Plan the program in two parts: setup steps that run once at startup, and a main loop that repeats while the model is running.
 

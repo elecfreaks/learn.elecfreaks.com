@@ -61,30 +61,28 @@ Climate Action Kit｜城市气候守护套装是一款面向 K12 编程教育、
 
 ---
 
-## 案例程序与积木库参考
+## 各案例使用的编程积木
 
-以下接口名根据本机 `D:\LWS\ESP32\SofawareLibrary\Planet X` 中的 `.ubl` 文件核对。`.ubl` 描述 MicroBlocks 可用积木，不是案例程序；仓库当前没有这 16 个案例的 `.ubp` 工程，因此本表提供可核对的积木接口和官方模块资料，不表示程序已经通过实机测试。所有案例的接线、端口、供电和积木组合仍须按实物逐项验证。
+下表概览各案例需要使用的积木功能。开始编程前，可先参考 [Nezha ESP32 连接与编程说明](../nezha-for-esp32-board/index.md)，连接主控并准备 MicroBlocks，再根据案例选择积木并设置参数。
 
-开始编程前请先阅读 [Nezha For ESP32 Board 连接与编程说明](../nezha-for-esp32-board/index.md)，并从正式 MicroBlocks 平台导入当前适用的库。
-
-| 案例 | 本机库中可核对的积木接口 | 库文件 / 官方模块资料 |
+| 案例 | 积木功能 | 模块资料 |
 | --- | --- | --- |
-| <a id="case-01-code"></a>01 城市光照观察器 | `Nezha light level(unit lux)` | `Nezha ESP32.ubl` |
-| <a id="case-02-code"></a>02 城市噪音观察器 | `Nezha loudness (dB)` | `Nezha ESP32.ubl` |
-| <a id="case-03-code"></a>03 倾斜安全气象塔 | `gyroscope _ angle (degrees)`（仅在固件输出可用于倾斜判断的姿态角时使用） | `Nezha ESP32.ubl` |
-| <a id="case-04-code"></a>04 IoT 城市微环境看板 | `temperature and humidity sensor _ _ value`、`Nezha light level(unit lux)`、`set data to send SmartIoT Data 1 ... Data 8`、`Upload data to SmartIoT` | `Planet X Input.ubl`、`Nezha ESP32.ubl`、`Planet X Wireless.ubl`；[温湿度传感器资料](https://wiki.elecfreaks.com/microbit/planetx-series/sensors/Plant_X_EF05004) |
-| <a id="case-05-code"></a>05 自动降温风扇 | `temperature and humidity sensor _ _ value`、`fan _ turn _ : speed _ %` | `Planet X Input.ubl`、`Planet X Output.ubl`；[温湿度传感器资料](https://wiki.elecfreaks.com/microbit/planetx-series/sensors/Plant_X_EF05004)、[风扇模块资料](https://wiki.elecfreaks.com/microbit/planetx-series/sensors/Plant_X_EF05014) |
-| <a id="case-06-code"></a>06 智能遮阳站 | `Nezha light level(unit lux)`、`turn motor _ speed _ % direction _ to absolute angle _ : _` | `Nezha ESP32.ubl`、`Nezha ESP32 Motor.ubl` |
-| <a id="case-07-code"></a>07 低碳出行打卡站 | `RFID sensor detects card?`、`RFID sensor read data from card` | `Planet X Input.ubl`；[RFID 模块资料](https://wiki.elecfreaks.com/microbit/planetx-series/sensors/Plant_X_EF05047) |
-| <a id="case-08-code"></a>08 积水警戒闸门 | `water level sensor _ speed _ value (0-100)`、`turn motor _ speed _ % direction _ to absolute angle _ : _` | `Planet X Input.ubl`、`Nezha ESP32 Motor.ubl`；[水位传感器资料](https://wiki.elecfreaks.com/microbit/planetx-series/sensors/Plant_X_EF05023) |
-| <a id="case-09-code"></a>09 城市天气趋势记录器 | `BME280 sensor _ value`、`UV sensor _ level (0-15)`、`Upload data to SmartIoT` | `Planet X Input.ubl`、`Planet X Wireless.ubl`；[BME280 资料](https://wiki.elecfreaks.com/microbit/planetx-series/sensors/Plant_X_EF05022)、[UV 传感器资料](https://wiki.elecfreaks.com/microbit/planetx-series/sensors/Plant_X_EF05021) |
-| <a id="case-10-code"></a>10 智慧低碳候车站 | 温湿度、板载光敏、RFID、风扇与电机的接口见案例 04–08 对应模块 | `Planet X Input.ubl`、`Planet X Output.ubl`、`Nezha ESP32 Motor.ubl` |
-| <a id="case-11-code"></a>11 城市热岛探测车 | `temperature and humidity sensor _ _ value`、`UV sensor _ level (0-15)`、`drive robot at _ % speed _ with _ acceleration for _ _ : _`、`stop robot` | `Planet X Input.ubl`、`Nezha ESP32 Motor.ubl`；[温湿度资料](https://wiki.elecfreaks.com/microbit/planetx-series/sensors/Plant_X_EF05004)、[UV 资料](https://wiki.elecfreaks.com/microbit/planetx-series/sensors/Plant_X_EF05021) |
-| <a id="case-12-code"></a>12 城市智能节能路灯 | `Nezha light level(unit lux)`、RFID 卡片检测/读取、`set all RGB LEDs to _` | `Nezha ESP32.ubl`、`Planet X Input.ubl`；[RFID 模块资料](https://wiki.elecfreaks.com/microbit/planetx-series/sensors/Plant_X_EF05047) |
-| <a id="case-13-code"></a>13 紫外线健康守护站 | `UV sensor _ level (0-15)`、`turn motor _ speed _ % direction _ to absolute angle _ : _` | `Planet X Input.ubl`、`Nezha ESP32 Motor.ubl`；[UV 传感器资料](https://wiki.elecfreaks.com/microbit/planetx-series/sensors/Plant_X_EF05021) |
-| <a id="case-14-code"></a>14 智慧绿色建筑 | 温湿度读取、`fan _ turn _ : speed _ %`、电机绝对角度控制 | `Planet X Input.ubl`、`Planet X Output.ubl`、`Nezha ESP32 Motor.ubl` |
-| <a id="case-15-code"></a>15 城市雨水回收站 | `water level sensor _ speed _ value (0-100)`、RFID 卡片检测/读取、电机绝对角度控制 | `Planet X Input.ubl`、`Nezha ESP32 Motor.ubl`；[水位资料](https://wiki.elecfreaks.com/microbit/planetx-series/sensors/Plant_X_EF05023)、[RFID 资料](https://wiki.elecfreaks.com/microbit/planetx-series/sensors/Plant_X_EF05047) |
-| <a id="case-16-code"></a>16 城市气候安全站 | 上述板载、温湿度、水位、UV、BME280、RFID、风扇、电机与 SmartIoT 接口；整合前须逐项确认兼容性 | `Nezha ESP32.ubl`、`Nezha ESP32 Motor.ubl`、`Planet X Input.ubl`、`Planet X Output.ubl`、`Planet X Wireless.ubl` |
+| <a id="case-01-code"></a>01 城市光照观察器 | 读取板载光照值 | — |
+| <a id="case-02-code"></a>02 城市噪音观察器 | 读取板载声音值 | — |
+| <a id="case-03-code"></a>03 倾斜安全气象塔 | 读取姿态角度，用于判断倾斜 | — |
+| <a id="case-04-code"></a>04 IoT 城市微环境看板 | 读取温湿度与光照，并上传数据至 Smart IoT | [温湿度传感器资料](https://wiki.elecfreaks.com/microbit/planetx-series/sensors/Plant_X_EF05004) |
+| <a id="case-05-code"></a>05 自动降温风扇 | 读取温度，控制风扇开关与速度 | [温湿度传感器资料](https://wiki.elecfreaks.com/microbit/planetx-series/sensors/Plant_X_EF05004)、[风扇模块资料](https://wiki.elecfreaks.com/microbit/planetx-series/sensors/Plant_X_EF05014) |
+| <a id="case-06-code"></a>06 智能遮阳站 | 读取光照，控制遮阳电机的角度 | — |
+| <a id="case-07-code"></a>07 低碳出行打卡站 | 检测和读取 RFID 卡片 | [RFID 模块资料](https://wiki.elecfreaks.com/microbit/planetx-series/sensors/Plant_X_EF05047) |
+| <a id="case-08-code"></a>08 积水警戒闸门 | 读取水位，控制闸门电机的角度 | [水位传感器资料](https://wiki.elecfreaks.com/microbit/planetx-series/sensors/Plant_X_EF05023) |
+| <a id="case-09-code"></a>09 城市天气趋势记录器 | 读取气压、温湿度与紫外线，并上传数据 | [BME280 资料](https://wiki.elecfreaks.com/microbit/planetx-series/sensors/Plant_X_EF05022)、[UV 传感器资料](https://wiki.elecfreaks.com/microbit/planetx-series/sensors/Plant_X_EF05021) |
+| <a id="case-10-code"></a>10 智慧低碳候车站 | 读取温湿度和光照，识别 RFID 卡片，控制风扇与遮阳电机 | — |
+| <a id="case-11-code"></a>11 城市热岛探测车 | 读取温湿度与紫外线，控制小车行驶和停止 | [温湿度资料](https://wiki.elecfreaks.com/microbit/planetx-series/sensors/Plant_X_EF05004)、[UV 资料](https://wiki.elecfreaks.com/microbit/planetx-series/sensors/Plant_X_EF05021) |
+| <a id="case-12-code"></a>12 城市智能节能路灯 | 读取光照、检测和读取 RFID 卡片，控制 RGB 灯 | [RFID 模块资料](https://wiki.elecfreaks.com/microbit/planetx-series/sensors/Plant_X_EF05047) |
+| <a id="case-13-code"></a>13 紫外线健康守护站 | 读取紫外线传感器值，控制指针电机角度 | [UV 传感器资料](https://wiki.elecfreaks.com/microbit/planetx-series/sensors/Plant_X_EF05021) |
+| <a id="case-14-code"></a>14 智慧绿色建筑 | 读取温湿度，控制风扇与窗户电机 | — |
+| <a id="case-15-code"></a>15 城市雨水回收站 | 读取水位、检测和读取 RFID 卡片，控制指针电机 | [水位资料](https://wiki.elecfreaks.com/microbit/planetx-series/sensors/Plant_X_EF05023)、[RFID 资料](https://wiki.elecfreaks.com/microbit/planetx-series/sensors/Plant_X_EF05047) |
+| <a id="case-16-code"></a>16 城市气候安全站 | 组合使用传感器读取、卡片识别、风扇、电机和 Smart IoT 积木 | — |
 
 ---
 

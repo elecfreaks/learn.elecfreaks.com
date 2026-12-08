@@ -60,7 +60,7 @@ sidebar_position: 13
 
 ## 软件准备
 
-参考 [Nezha For ESP32 Board 连接与编程说明](../nezha-for-esp32-board/index.md)，使用正式 MicroBlocks 平台和对应扩展。具体接口名与官方模块资料见[案例 12 程序参考](./index.mdx#case-12-code)。
+参考 [Nezha For ESP32 Board 连接与编程说明](../nezha-for-esp32-board/index.md)，使用正式 MicroBlocks 平台和对应扩展。本案例使用的积木功能和模块资料见[案例 12 编程积木](./index.mdx#case-12-code)。
 
 ## 程序设计
 
@@ -88,7 +88,7 @@ sidebar_position: 13
 
 ### 代码与积木库
 
-本案例对应的本机接口定义、积木名称和资料链接见[案例 12 的程序参考](./index.mdx#case-12-code)；`.ubl` 是积木库定义文件，不是可直接运行的案例工程。
+本案例使用的积木功能和模块资料见[案例 12 编程积木](./index.mdx#case-12-code)。
 
 ## 运行测试
 

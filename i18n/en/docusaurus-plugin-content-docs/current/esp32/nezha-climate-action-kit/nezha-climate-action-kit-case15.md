@@ -66,7 +66,7 @@ Follow the [Nezha For ESP32 Board setup](../nezha-for-esp32-board/index.md) for 
 
 Initialize water-level state, virtual budget, request count, card state, and screen. Start the pointer at a verified safe position. Classify readings into low, normal, sufficient, and high states. Process a request only after a card is presented following removal. Check the virtual budget before approval; deny without decrementing if it is insufficient. After approval, update the budget and count, point to the selected task, and return to the safe position. Keep raw water-level readings separate from the budget.
 
-The local library defines `water level sensor _ speed _ value (0-100)`, RFID detect/read blocks, and motor-angle control. Ports, valid ranges, and card behavior still require verification on the actual hardware. The `.ubl` files define blocks; they are not runnable case projects. See [Case 15 block and library references](./index.mdx#case-15-code).
+Use blocks to read the water level, detect and read RFID cards, and control the motor angle. Check the port, reading range, and card behavior with the actual hardware. See [Case 15 programming blocks](./index.mdx#case-15-code).
 
 | Parameter | Status | Guidance |
 | --- | --- | --- |

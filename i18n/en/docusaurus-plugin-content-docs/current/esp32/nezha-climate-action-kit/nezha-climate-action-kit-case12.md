@@ -74,7 +74,7 @@ If onboard RGB does not support brightness control, use different colors or scre
 | Temporary state duration | Classroom-set | Use a timer state rather than a long blocking wait |
 | RGB state mapping | To be confirmed | Use color or screen labels if dimming is unavailable |
 
-See [Case 12 block and library references](./index.mdx#case-12-code). The `.ubl` files define blocks; they are not runnable case projects.
+See [Case 12 programming blocks](./index.mdx#case-12-code) for the block functions used in this project.
 
 ## Results and Tests
 

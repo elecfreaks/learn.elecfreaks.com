@@ -1,4 +1,6 @@
 ---
+title: "Support"
+sidebar_label: "Support"
 sidebar_position: 0
 ---
 

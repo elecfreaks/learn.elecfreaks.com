@@ -1,4 +1,6 @@
 ---
+title: "Program Management"
+sidebar_label: "Program Management"
 sidebar_position: 4
 ---
 

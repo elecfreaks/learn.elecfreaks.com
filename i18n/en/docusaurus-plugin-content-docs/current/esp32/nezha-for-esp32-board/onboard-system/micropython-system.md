@@ -1,4 +1,6 @@
 ---
+title: "MicroPython Onboard System"
+sidebar_label: "MicroPython Onboard System"
 sidebar_position: 3
 ---
 

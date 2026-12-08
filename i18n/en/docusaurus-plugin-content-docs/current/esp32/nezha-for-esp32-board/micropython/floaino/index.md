@@ -1,4 +1,6 @@
 ---
+title: "Floaino"
+sidebar_label: "Floaino"
 sidebar_position: 0
 ---
 

@@ -1,4 +1,6 @@
 ---
+title: "Specifications"
+sidebar_label: "Specifications"
 sidebar_position: 4
 ---
 

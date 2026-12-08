@@ -1,4 +1,6 @@
 ---
+title: "Case Study: AI Model Classification Assistant"
+sidebar_label: "Case Study: AI Model Classification Assistant"
 sidebar_position: 8
 slug: /microbit/planetx-series/sensors/ai-lens-pro/self-learning-classification
 ---

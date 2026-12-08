@@ -1,4 +1,6 @@
 ---
+title: "Connect the Device"
+sidebar_label: "Connect the Device"
 sidebar_position: 2
 ---
 

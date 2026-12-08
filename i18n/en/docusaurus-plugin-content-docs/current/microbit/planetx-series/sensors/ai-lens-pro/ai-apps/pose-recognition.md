@@ -1,4 +1,6 @@
 ---
+title: "Pose Recognition"
+sidebar_label: "Pose Recognition"
 sidebar_position: 9
 ---
 

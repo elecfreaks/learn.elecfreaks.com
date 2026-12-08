@@ -1,4 +1,6 @@
 ---
+title: "Firmware Update"
+sidebar_label: "Firmware Update"
 sidebar_position: 7
 ---
 

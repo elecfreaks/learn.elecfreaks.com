@@ -1,4 +1,6 @@
 ---
+title: "Case Study: AI Image Observation Exhibition"
+sidebar_label: "Case Study: AI Image Observation Exhibition"
 sidebar_position: 3
 slug: /microbit/planetx-series/sensors/ai-lens-pro/photo-album
 ---

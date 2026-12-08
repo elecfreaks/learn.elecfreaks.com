@@ -1,4 +1,6 @@
 ---
+title: "MicroBlocks Onboard System"
+sidebar_label: "MicroBlocks Onboard System"
 sidebar_position: 2
 ---
 

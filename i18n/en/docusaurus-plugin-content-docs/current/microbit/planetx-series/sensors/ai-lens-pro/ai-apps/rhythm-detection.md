@@ -1,4 +1,6 @@
 ---
+title: "Rhythm Detection"
+sidebar_label: "Rhythm Detection"
 sidebar_position: 15
 ---
 

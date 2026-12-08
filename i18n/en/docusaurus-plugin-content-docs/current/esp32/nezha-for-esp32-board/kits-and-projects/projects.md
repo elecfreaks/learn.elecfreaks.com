@@ -1,4 +1,6 @@
 ---
+title: "Projects"
+sidebar_label: "Projects"
 sidebar_position: 3
 ---
 

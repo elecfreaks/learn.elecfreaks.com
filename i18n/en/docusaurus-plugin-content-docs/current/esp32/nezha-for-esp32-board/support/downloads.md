@@ -1,4 +1,6 @@
 ---
+title: "Downloads and Support"
+sidebar_label: "Downloads and Support"
 sidebar_position: 3
 ---
 

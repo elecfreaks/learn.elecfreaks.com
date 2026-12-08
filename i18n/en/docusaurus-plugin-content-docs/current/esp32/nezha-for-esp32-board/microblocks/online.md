@@ -1,4 +1,6 @@
 ---
+title: "MicroBlocks Online"
+sidebar_label: "MicroBlocks Online"
 sidebar_position: 2
 ---
 

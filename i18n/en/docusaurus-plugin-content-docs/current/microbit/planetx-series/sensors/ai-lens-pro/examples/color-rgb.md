@@ -1,4 +1,6 @@
 ---
+title: "Color Recognition and RGB"
+sidebar_label: "Color Recognition and RGB"
 sidebar_position: 18
 ---
 

@@ -1,4 +1,6 @@
 ---
+title: "Case Study: AI Vision Line-Following Robot"
+sidebar_label: "Case Study: AI Vision Line-Following Robot"
 sidebar_position: 15
 slug: /microbit/planetx-series/sensors/ai-lens-pro/line-following
 ---

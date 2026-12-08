@@ -1,4 +1,6 @@
 ---
+title: "Custom Hardware"
+sidebar_label: "Custom Hardware"
 sidebar_position: 4
 ---
 

@@ -1,4 +1,6 @@
 ---
+title: "Onboard System"
+sidebar_label: "Onboard System"
 sidebar_position: 0
 ---
 

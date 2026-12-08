@@ -1,4 +1,6 @@
 ---
+title: "Case Study: AI Traffic Card Command Car"
+sidebar_label: "Case Study: AI Traffic Card Command Car"
 sidebar_position: 11
 slug: /microbit/planetx-series/sensors/ai-lens-pro/card-recognition
 ---

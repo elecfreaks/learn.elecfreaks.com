@@ -1,4 +1,6 @@
 ---
+title: "AI Lens Pro"
+sidebar_label: "AI Lens Pro"
 sidebar_position: 5
 ---
 

@@ -1,4 +1,6 @@
 ---
+title: "Camera and Album"
+sidebar_label: "Camera and Album"
 sidebar_position: 5
 ---
 

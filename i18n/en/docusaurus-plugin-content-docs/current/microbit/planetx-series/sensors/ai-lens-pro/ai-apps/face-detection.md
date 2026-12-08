@@ -1,4 +1,6 @@
 ---
+title: "Face Detection and Name Recognition"
+sidebar_label: "Face Detection and Name Recognition"
 sidebar_position: 6
 ---
 

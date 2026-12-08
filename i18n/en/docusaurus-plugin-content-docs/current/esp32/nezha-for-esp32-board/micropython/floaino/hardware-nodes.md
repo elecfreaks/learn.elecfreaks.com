@@ -1,4 +1,6 @@
 ---
+title: "Hardware Nodes"
+sidebar_label: "Hardware Nodes"
 sidebar_position: 3
 ---
 

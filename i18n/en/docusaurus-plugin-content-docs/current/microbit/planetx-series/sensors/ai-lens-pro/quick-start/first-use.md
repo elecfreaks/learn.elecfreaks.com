@@ -1,4 +1,6 @@
 ---
+title: "Quick Start"
+sidebar_label: "Quick Start"
 sidebar_position: 2
 slug: /microbit/planetx-series/sensors/ai-lens-pro/quick-start
 ---

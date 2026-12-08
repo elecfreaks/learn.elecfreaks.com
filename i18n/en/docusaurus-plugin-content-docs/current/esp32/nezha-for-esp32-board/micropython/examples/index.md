@@ -1,4 +1,6 @@
 ---
+title: "MicroPython Examples"
+sidebar_label: "MicroPython Examples"
 sidebar_position: 0
 ---
 

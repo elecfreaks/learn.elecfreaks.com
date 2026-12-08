@@ -1,4 +1,6 @@
 ---
+title: "Configure AI Service"
+sidebar_label: "Configure AI Service"
 sidebar_position: 3
 ---
 

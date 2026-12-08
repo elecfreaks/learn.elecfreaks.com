@@ -1,4 +1,6 @@
 ---
+title: "Color Recognition"
+sidebar_label: "Color Recognition"
 sidebar_position: 2
 ---
 

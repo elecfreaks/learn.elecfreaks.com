@@ -1,4 +1,6 @@
 ---
+title: "AI Agent Examples"
+sidebar_label: "AI Agent Examples"
 sidebar_position: 5
 ---
 

@@ -1,4 +1,6 @@
 ---
+title: "Voice Chat"
+sidebar_label: "Voice Chat"
 sidebar_position: 3
 ---
 

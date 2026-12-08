@@ -1,4 +1,6 @@
 ---
+title: "Case Study: AI Camera Observation Diary"
+sidebar_label: "Case Study: AI Camera Observation Diary"
 sidebar_position: 2
 slug: /microbit/planetx-series/sensors/ai-lens-pro/camera
 ---

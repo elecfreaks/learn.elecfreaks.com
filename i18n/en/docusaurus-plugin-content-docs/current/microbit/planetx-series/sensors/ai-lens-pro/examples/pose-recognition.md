@@ -1,4 +1,6 @@
 ---
+title: "Case Study: AI Raised-Hand Counter"
+sidebar_label: "Case Study: AI Raised-Hand Counter"
 sidebar_position: 9
 slug: /microbit/planetx-series/sensors/ai-lens-pro/pose-recognition
 ---

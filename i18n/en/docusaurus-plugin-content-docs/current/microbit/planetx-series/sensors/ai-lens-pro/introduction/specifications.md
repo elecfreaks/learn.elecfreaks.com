@@ -1,4 +1,6 @@
 ---
+title: "Technical Specifications"
+sidebar_label: "Technical Specifications"
 sidebar_position: 5
 slug: /microbit/planetx-series/sensors/ai-lens-pro/technical-specifications
 ---

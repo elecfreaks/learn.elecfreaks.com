@@ -1,4 +1,6 @@
 ---
+title: "First Project"
+sidebar_label: "First Project"
 sidebar_position: 4
 ---
 

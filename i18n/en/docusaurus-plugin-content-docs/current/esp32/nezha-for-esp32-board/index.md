@@ -1,4 +1,6 @@
 ---
+title: "Nezha ESP32 Board"
+sidebar_label: "Nezha ESP32 Board"
 sidebar_position: 0
 slug: /esp32/nezha-for-esp32-board
 ---

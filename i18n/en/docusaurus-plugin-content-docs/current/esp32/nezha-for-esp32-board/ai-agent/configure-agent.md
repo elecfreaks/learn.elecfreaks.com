@@ -1,4 +1,6 @@
 ---
+title: "Configure Agent"
+sidebar_label: "Configure Agent"
 sidebar_position: 2
 ---
 

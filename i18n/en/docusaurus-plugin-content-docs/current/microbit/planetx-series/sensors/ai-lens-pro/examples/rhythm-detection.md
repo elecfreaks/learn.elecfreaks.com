@@ -1,4 +1,6 @@
 ---
+title: "Case Study: AI Rhythm Flasher"
+sidebar_label: "Case Study: AI Rhythm Flasher"
 sidebar_position: 10
 slug: /microbit/planetx-series/sensors/ai-lens-pro/rhythm-detection
 ---

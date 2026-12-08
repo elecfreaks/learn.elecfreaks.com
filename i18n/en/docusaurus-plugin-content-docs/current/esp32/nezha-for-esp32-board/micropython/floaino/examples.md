@@ -1,4 +1,6 @@
 ---
+title: "Floaino Examples"
+sidebar_label: "Floaino Examples"
 sidebar_position: 4
 ---
 

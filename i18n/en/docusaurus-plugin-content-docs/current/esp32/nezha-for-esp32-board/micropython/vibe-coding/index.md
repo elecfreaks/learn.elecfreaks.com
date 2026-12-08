@@ -1,4 +1,6 @@
 ---
+title: "Vibe Coding"
+sidebar_label: "Vibe Coding"
 sidebar_position: 0
 ---
 

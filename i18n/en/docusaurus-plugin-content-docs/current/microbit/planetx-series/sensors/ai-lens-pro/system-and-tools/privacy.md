@@ -1,4 +1,6 @@
 ---
+title: "Privacy Settings"
+sidebar_label: "Privacy Settings"
 sidebar_position: 3
 ---
 

@@ -1,4 +1,6 @@
 ---
+title: "MakeCode"
+sidebar_label: "MakeCode"
 sidebar_position: 4
 ---
 

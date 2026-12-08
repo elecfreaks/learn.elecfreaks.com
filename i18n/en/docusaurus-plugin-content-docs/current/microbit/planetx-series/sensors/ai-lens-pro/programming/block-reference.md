@@ -1,4 +1,6 @@
 ---
+title: "Software Library Guide"
+sidebar_label: "Software Library Guide"
 sidebar_position: 5
 slug: /microbit/planetx-series/sensors/ai-lens-pro/library-documentation
 ---

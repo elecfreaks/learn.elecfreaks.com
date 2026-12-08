@@ -1,4 +1,6 @@
 ---
+title: "Expression Recognition"
+sidebar_label: "Expression Recognition"
 sidebar_position: 7
 ---
 

@@ -1,4 +1,6 @@
 ---
+title: "Block Reference"
+sidebar_label: "Block Reference"
 sidebar_position: 6
 ---
 

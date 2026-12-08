@@ -1,4 +1,6 @@
 ---
+title: "Firmware Release Notes"
+sidebar_label: "Firmware Release Notes"
 sidebar_position: 3
 ---
 

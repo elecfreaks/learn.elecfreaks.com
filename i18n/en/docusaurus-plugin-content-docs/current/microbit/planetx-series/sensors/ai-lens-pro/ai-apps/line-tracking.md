@@ -1,4 +1,6 @@
 ---
+title: "Line Tracking"
+sidebar_label: "Line Tracking"
 sidebar_position: 10
 ---
 

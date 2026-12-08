@@ -1,4 +1,6 @@
 ---
+title: "PlanetX Modules"
+sidebar_label: "PlanetX Modules"
 sidebar_position: 3
 ---
 

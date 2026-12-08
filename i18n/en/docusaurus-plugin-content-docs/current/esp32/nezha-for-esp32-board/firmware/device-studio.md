@@ -1,4 +1,6 @@
 ---
+title: "Firmware Installation"
+sidebar_label: "Firmware Installation"
 sidebar_position: 2
 ---
 

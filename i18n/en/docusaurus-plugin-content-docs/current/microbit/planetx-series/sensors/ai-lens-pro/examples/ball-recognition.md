@@ -1,4 +1,6 @@
 ---
+title: "Case Study: AI Ball Search and Pickup Car"
+sidebar_label: "Case Study: AI Ball Search and Pickup Car"
 sidebar_position: 16
 slug: /microbit/planetx-series/sensors/ai-lens-pro/ball-recognition
 ---

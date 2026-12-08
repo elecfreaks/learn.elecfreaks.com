@@ -1,4 +1,6 @@
 ---
+title: "Buttons and Hardware"
+sidebar_label: "Buttons and Hardware"
 sidebar_position: 4
 ---
 

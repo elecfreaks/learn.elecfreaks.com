@@ -1,4 +1,6 @@
 ---
+title: "Case Study: AI Wireless Observation Archive"
+sidebar_label: "Case Study: AI Wireless Observation Archive"
 sidebar_position: 17
 slug: /microbit/planetx-series/sensors/ai-lens-pro/remote-file-management
 ---

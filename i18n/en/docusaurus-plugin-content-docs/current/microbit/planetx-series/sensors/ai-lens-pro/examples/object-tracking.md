@@ -1,4 +1,6 @@
 ---
+title: "Case Study: AI Target Position Indicator"
+sidebar_label: "Case Study: AI Target Position Indicator"
 sidebar_position: 7
 slug: /microbit/planetx-series/sensors/ai-lens-pro/object-tracking
 ---

@@ -1,4 +1,6 @@
 ---
+title: "Case Study: AI Face-Tracking Pan-Tilt Camera"
+sidebar_label: "Case Study: AI Face-Tracking Pan-Tilt Camera"
 sidebar_position: 13
 slug: /microbit/planetx-series/sensors/ai-lens-pro/face-detection
 ---

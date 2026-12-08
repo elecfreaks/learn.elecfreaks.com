@@ -1,4 +1,6 @@
 ---
+title: "MicroBlocks Offline"
+sidebar_label: "MicroBlocks Offline"
 sidebar_position: 3
 ---
 

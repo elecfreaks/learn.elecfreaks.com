@@ -1,4 +1,6 @@
 ---
+title: "Gesture-controlled Robot"
+sidebar_label: "Gesture-controlled Robot"
 sidebar_position: 19
 ---
 

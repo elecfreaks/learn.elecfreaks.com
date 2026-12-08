@@ -1,4 +1,6 @@
 ---
+title: "Smart IoT"
+sidebar_label: "Smart IoT"
 sidebar_position: 6
 ---
 

@@ -1,4 +1,6 @@
 ---
+title: "Choose a Programming Method"
+sidebar_label: "Choose a Programming Method"
 sidebar_position: 3
 ---
 

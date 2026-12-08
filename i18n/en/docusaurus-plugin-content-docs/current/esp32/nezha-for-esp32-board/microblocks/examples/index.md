@@ -1,4 +1,6 @@
 ---
+title: "MicroBlocks Examples"
+sidebar_label: "MicroBlocks Examples"
 sidebar_position: 0
 ---
 

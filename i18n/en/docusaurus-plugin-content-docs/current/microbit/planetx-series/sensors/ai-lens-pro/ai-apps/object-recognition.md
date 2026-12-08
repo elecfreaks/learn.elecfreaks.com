@@ -1,4 +1,6 @@
 ---
+title: "Object Recognition"
+sidebar_label: "Object Recognition"
 sidebar_position: 4
 ---
 

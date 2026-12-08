@@ -1,4 +1,6 @@
 ---
+title: "Power and Sleep"
+sidebar_label: "Power and Sleep"
 sidebar_position: 4
 ---
 

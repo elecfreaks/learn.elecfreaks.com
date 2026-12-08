@@ -1,4 +1,6 @@
 ---
+title: "Case Study: AI Expression Mirror"
+sidebar_label: "Case Study: AI Expression Mirror"
 sidebar_position: 4
 slug: /microbit/planetx-series/sensors/ai-lens-pro/facial-expression-recognition
 ---

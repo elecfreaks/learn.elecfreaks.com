@@ -1,4 +1,6 @@
 ---
+title: "Card Recognition"
+sidebar_label: "Card Recognition"
 sidebar_position: 12
 ---
 

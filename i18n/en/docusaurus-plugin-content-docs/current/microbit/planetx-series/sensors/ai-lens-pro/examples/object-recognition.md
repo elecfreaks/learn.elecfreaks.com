@@ -1,4 +1,6 @@
 ---
+title: "Case Study: AI Desktop Object Inspector"
+sidebar_label: "Case Study: AI Desktop Object Inspector"
 sidebar_position: 5
 slug: /microbit/planetx-series/sensors/ai-lens-pro/object-recognition
 ---

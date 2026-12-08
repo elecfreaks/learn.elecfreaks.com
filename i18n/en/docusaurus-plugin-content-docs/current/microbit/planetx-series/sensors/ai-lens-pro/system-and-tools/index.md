@@ -1,4 +1,6 @@
 ---
+title: "System and Tools"
+sidebar_label: "System and Tools"
 sidebar_position: 0
 ---
 

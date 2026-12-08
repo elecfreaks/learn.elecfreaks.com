@@ -1,4 +1,6 @@
 ---
+title: "Case Study: AI Text Command Display"
+sidebar_label: "Case Study: AI Text Command Display"
 sidebar_position: 6
 slug: /microbit/planetx-series/sensors/ai-lens-pro/optical-character-recognition
 ---

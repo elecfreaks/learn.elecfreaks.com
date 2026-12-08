@@ -1,4 +1,6 @@
 ---
+title: "Remote File Management"
+sidebar_label: "Remote File Management"
 sidebar_position: 6
 ---
 

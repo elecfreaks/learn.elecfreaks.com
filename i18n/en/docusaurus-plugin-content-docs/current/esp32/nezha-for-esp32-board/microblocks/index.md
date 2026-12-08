@@ -1,4 +1,6 @@
 ---
+title: "MicroBlocks"
+sidebar_label: "MicroBlocks"
 sidebar_position: 0
 ---
 

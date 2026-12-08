@@ -1,4 +1,6 @@
 ---
+title: "AI Agent"
+sidebar_label: "AI Agent"
 sidebar_position: 0
 ---
 

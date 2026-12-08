@@ -1,4 +1,6 @@
 ---
+title: "MicroPython API"
+sidebar_label: "MicroPython API"
 sidebar_position: 0
 ---
 

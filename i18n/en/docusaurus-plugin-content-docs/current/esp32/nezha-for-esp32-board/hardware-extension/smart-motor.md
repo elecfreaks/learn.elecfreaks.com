@@ -1,4 +1,6 @@
 ---
+title: "Smart Motor"
+sidebar_label: "Smart Motor"
 sidebar_position: 4
 ---
 

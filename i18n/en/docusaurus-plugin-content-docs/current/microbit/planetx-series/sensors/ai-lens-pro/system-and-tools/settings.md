@@ -1,4 +1,6 @@
 ---
+title: "System Settings"
+sidebar_label: "System Settings"
 sidebar_position: 2
 ---
 

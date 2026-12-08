@@ -1,4 +1,6 @@
 ---
+title: "Gesture Recognition"
+sidebar_label: "Gesture Recognition"
 sidebar_position: 8
 ---
 

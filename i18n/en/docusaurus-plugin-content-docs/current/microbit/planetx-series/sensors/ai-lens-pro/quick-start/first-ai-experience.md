@@ -1,4 +1,6 @@
 ---
+title: "First Color Recognition"
+sidebar_label: "First Color Recognition"
 sidebar_position: 3
 ---
 

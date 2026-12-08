@@ -1,4 +1,6 @@
 ---
+title: "Hardware Connection"
+sidebar_label: "Hardware Connection"
 sidebar_position: 2
 ---
 

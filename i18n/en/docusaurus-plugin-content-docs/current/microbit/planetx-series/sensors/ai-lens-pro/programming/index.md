@@ -1,4 +1,6 @@
 ---
+title: "Programming Platforms"
+sidebar_label: "Programming Platforms"
 sidebar_position: 0
 ---
 

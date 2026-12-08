@@ -1,4 +1,6 @@
 ---
+title: "Object Tracking"
+sidebar_label: "Object Tracking"
 sidebar_position: 11
 ---
 

@@ -1,4 +1,6 @@
 ---
+title: "Hardware Extensions"
+sidebar_label: "Hardware Extensions"
 sidebar_position: 0
 ---
 

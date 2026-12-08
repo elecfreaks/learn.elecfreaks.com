@@ -1,4 +1,6 @@
 ---
+title: "Case Study: AI Gesture Command Car"
+sidebar_label: "Case Study: AI Gesture Command Car"
 sidebar_position: 12
 slug: /microbit/planetx-series/sensors/ai-lens-pro/gesture-recognition
 ---

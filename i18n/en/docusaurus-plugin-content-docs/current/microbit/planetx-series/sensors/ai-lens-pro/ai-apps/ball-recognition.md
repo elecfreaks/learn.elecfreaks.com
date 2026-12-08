@@ -1,4 +1,6 @@
 ---
+title: "Ball Recognition"
+sidebar_label: "Ball Recognition"
 sidebar_position: 3
 ---
 

@@ -1,4 +1,6 @@
 ---
+title: "Climate Action Kit"
+sidebar_label: "Climate Action Kit"
 sidebar_position: 2
 ---
 

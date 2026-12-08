@@ -1,4 +1,6 @@
 ---
+title: "Voice Control"
+sidebar_label: "Voice Control"
 sidebar_position: 4
 ---
 

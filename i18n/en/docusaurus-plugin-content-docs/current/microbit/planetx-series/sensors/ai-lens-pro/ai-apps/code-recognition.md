@@ -1,4 +1,6 @@
 ---
+title: "Code Recognition"
+sidebar_label: "Code Recognition"
 sidebar_position: 14
 ---
 

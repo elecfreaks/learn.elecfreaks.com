@@ -1,4 +1,6 @@
 ---
+title: "Chat App"
+sidebar_label: "Chat App"
 sidebar_position: 0
 ---
 

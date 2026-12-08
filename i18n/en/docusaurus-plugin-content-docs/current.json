@@ -14,5 +14,41 @@
   "sidebar.learnSidebar.category.Pico:ed Kits": {
     "message": "Pico:ed Kits",
     "description": "The label for category Pico:ed Kits in sidebar learnSidebar"
+  },
+  "sidebar.learnSidebar.category.产品介绍": {
+    "message": "Product Introduction"
+  },
+  "sidebar.learnSidebar.category.快速入门": {
+    "message": "Quick Start"
+  },
+  "sidebar.learnSidebar.category.板载系统": {
+    "message": "Onboard System"
+  },
+  "sidebar.learnSidebar.category.固件": {
+    "message": "Firmware"
+  },
+  "sidebar.learnSidebar.category.硬件扩展": {
+    "message": "Hardware Extensions"
+  },
+  "sidebar.learnSidebar.category.套装与项目": {
+    "message": "Kits and Projects"
+  },
+  "sidebar.learnSidebar.category.AI 应用教程": {
+    "message": "AI App Tutorials"
+  },
+  "sidebar.learnSidebar.category.应用案例": {
+    "message": "Examples"
+  },
+  "sidebar.learnSidebar.category.聊天与 Agent": {
+    "message": "Chat and Agent"
+  },
+  "sidebar.learnSidebar.category.系统与工具": {
+    "message": "System and Tools"
+  },
+  "sidebar.learnSidebar.category.编程": {
+    "message": "Programming"
+  },
+  "sidebar.learnSidebar.category.支持": {
+    "message": "Support"
   }
 }

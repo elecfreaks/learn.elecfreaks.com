@@ -1,4 +1,6 @@
 ---
+title: "Optical Character Recognition"
+sidebar_label: "Optical Character Recognition"
 sidebar_position: 13
 ---
 

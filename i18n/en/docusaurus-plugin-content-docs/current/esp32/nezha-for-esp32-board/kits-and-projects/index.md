@@ -1,4 +1,6 @@
 ---
+title: "Kits and Projects"
+sidebar_label: "Kits and Projects"
 sidebar_position: 0
 ---
 

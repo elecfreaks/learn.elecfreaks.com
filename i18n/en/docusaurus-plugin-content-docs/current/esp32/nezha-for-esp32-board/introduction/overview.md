@@ -1,4 +1,6 @@
 ---
+title: "Product Overview"
+sidebar_label: "Product Overview"
 sidebar_position: 2
 ---
 

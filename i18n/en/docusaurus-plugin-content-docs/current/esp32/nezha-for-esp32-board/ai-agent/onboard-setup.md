@@ -1,4 +1,6 @@
 ---
+title: "Onboard Setup"
+sidebar_label: "Onboard Setup"
 sidebar_position: 3
 ---
 

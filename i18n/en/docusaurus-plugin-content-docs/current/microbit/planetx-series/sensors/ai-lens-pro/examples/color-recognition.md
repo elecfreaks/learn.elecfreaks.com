@@ -1,4 +1,6 @@
 ---
+title: "Case Study: AI Color Sorting Station"
+sidebar_label: "Case Study: AI Color Sorting Station"
 sidebar_position: 14
 slug: /microbit/planetx-series/sensors/ai-lens-pro/color-recognition
 ---

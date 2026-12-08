@@ -1,4 +1,6 @@
 ---
+title: "Self-learning Classification"
+sidebar_label: "Self-learning Classification"
 sidebar_position: 5
 ---
 

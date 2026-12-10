@@ -89,9 +89,10 @@
 通过下面链接下载PDF文档即可获得详细的搭建步骤图
 [Github下载 ](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/building-blocks/ringbit-bricks-pack/files/Ringbit_Bricks_Pack_step_03_v1.2.pdf)
 
-![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/building-blocks/ringbit-bricks-pack/images/Ringbit_Bricks_Pack_case_03_06.png)
+<img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/building-blocks/ringbit-bricks-pack/images/Ringbit_Bricks_Pack_case_03_06.png" alt="Ringbit Bricks Pack case03 fan" width="400">
 
-![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/building-blocks/ringbit-bricks-pack/images/Ringbit_Bricks_Pack_case_03_07.png)
+<img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/building-blocks/ringbit-bricks-pack/images/Ringbit_Bricks_Pack_case_03_07.png" alt="Ringbit Bricks Pack case03 all" width="400">
+
 
 
 特别感谢 **EdMat Essentials Toys & Games Trading Co. LLC 的 Daniel Nagy**，为我们带来更加实用、更具创造力的全新搭建方式。

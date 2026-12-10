@@ -91,9 +91,9 @@ A detailed assembly instruction can be downloaded via the below links:
 [Githubdownload ](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/building-blocks/ringbit-bricks-pack/files/Ringbit_Bricks_Pack_step_03_v1.2.pdf)
 
 
-<img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/building-blocks/ringbit-bricks-pack/images/Ringbit_Bricks_Pack_case_03_06.png" alt="Ringbit Bricks Pack case03 fan" width="400">
+<img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/building-blocks/ringbit-bricks-pack/images/Ringbit_Bricks_Pack_case_03_06.png" alt="Ringbit Bricks Pack case03 fan" width="400"/>
 
-<img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/building-blocks/ringbit-bricks-pack/images/Ringbit_Bricks_Pack_case_03_07.png" alt="Ringbit Bricks Pack case03 all" width="400">
+<img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/building-blocks/ringbit-bricks-pack/images/Ringbit_Bricks_Pack_case_03_07.png" alt="Ringbit Bricks Pack case03 all" width="400"/>
 
 A special thanks to **Daniel Nagy of EdMat Essentials Toys & Games Trading Co. LLC** for bringing us a brand-new building approach that is more practical and more creative.
 

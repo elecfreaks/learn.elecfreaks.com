@@ -297,3 +297,15 @@ sidebar_label: Wonder Building Kit(EF08239)
     img={'https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/building-blocks/wonder-building-kit/images/Wonder-Building-Kit-case-48-01.png'}
   />
 </cardbox>
+
+
+#About Micropython
+
+**For Wukong-related MicroPython code, please refer to the ELECFREAKS open-source MicroPython repository:**
+
+https://github.com/elecfreaks/EF_Produce_MicroPython
+
+
+**Official micro:bit Python editor (IDE):**
+
+https://python.microbit.org/v/3

@@ -297,3 +297,11 @@ sidebar_label: 悟空搭建套装
     img={'https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/building-blocks/wonder-building-kit/images/Wonder-Building-Kit-case-48-01.png'}
   />
 </cardbox>
+
+
+# 关于Micropython
+**Wukong相关MicroPython代码库，请参考 ELECFREAKS 的 MicroPython 代码开源仓库：**
+https://github.com/elecfreaks/EF_Produce_MicroPython
+
+**micro:bit 官方 Python 开发环境（IDE）：**
+https://python.microbit.org/v/3

@@ -1,6 +1,9 @@
+﻿---
+sidebar_position: 6
+sidebar_label: 关于Micropython
+---
 
-
-
+## Micropython相关文件
 
 
 您可在此下载 Cutebot Pro 的 MicroPython 基础脚本：

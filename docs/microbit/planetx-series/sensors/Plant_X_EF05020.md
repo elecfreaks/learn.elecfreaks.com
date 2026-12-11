@@ -62,7 +62,7 @@ SKU|EF05020
 
 
 ### 参考程序
-请参考程序连接：[https://makecode.microbit.org/_6AsYz2P361ht](https://makecode.microbit.org/_6AsYz2P361ht)
+请参考程序连接：[https://makecode.microbit.org/_7Jsh2s3KdAam](https://makecode.microbit.org/_7Jsh2s3KdAam)
 
 你也可以通过以下网页直接下载程序，下载完成后即可开始运行程序。
 
@@ -74,7 +74,7 @@ SKU|EF05020
     }}
 >
     <iframe
-        src="https://makecode.microbit.org/_6AsYz2P361ht"
+        src="https://makecode.microbit.org/_7Jsh2s3KdAam"
         frameborder="0"
         sandbox="allow-popups allow-forms allow-scripts allow-same-origin"
         style={{

@@ -299,7 +299,7 @@ sidebar_label: Wonder Building Kit(EF08239)
 </cardbox>
 
 
-#About Micropython
+# About Micropython
 
 **For Wukong-related MicroPython code, please refer to the ELECFREAKS open-source MicroPython repository:**
 

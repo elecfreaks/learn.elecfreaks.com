@@ -43,6 +43,8 @@ To build a fan that is controlled by the temperature.
 
 ![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/building-blocks/ringbit-bricks-pack/images/Ringbit_Bricks_Pack_step_03_06.jpg)
 
+**Please ensure the motor is installed in the correct orientation; otherwise, the gears may not engage properly**
+
 ![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/building-blocks/ringbit-bricks-pack/images/Ringbit_Bricks_Pack_step_03_07.jpg)
 
 ![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/building-blocks/ringbit-bricks-pack/images/Ringbit_Bricks_Pack_step_03_08.jpg)
@@ -88,7 +90,7 @@ To build a fan that is controlled by the temperature.
 
 
 A detailed assembly instruction can be downloaded via the below links:
-[Githubdownload ](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/building-blocks/ringbit-bricks-pack/files/Ringbit_Bricks_Pack_step_03_v1.2.pdf)
+[Assembly Instructions PDF](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/building-blocks/ringbit-bricks-pack/files/Ringbit_Bricks_Pack_step_03_v1.2.pdf)
 
 
 <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/building-blocks/ringbit-bricks-pack/images/Ringbit_Bricks_Pack_case_03_06.png" alt="Ringbit Bricks Pack case03 fan" width="400"/>

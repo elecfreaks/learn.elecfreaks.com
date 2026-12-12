@@ -87,7 +87,7 @@
 
 
 通过下面链接下载PDF文档即可获得详细的搭建步骤图
-[Github下载 ](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/building-blocks/ringbit-bricks-pack/files/Ringbit_Bricks_Pack_step_03_v1.2.pdf)
+[点击下载搭建教学文件](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/building-blocks/ringbit-bricks-pack/files/Ringbit_Bricks_Pack_step_03_v1.2.pdf)
 
 <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/building-blocks/ringbit-bricks-pack/images/Ringbit_Bricks_Pack_case_03_06.png" alt="Ringbit Bricks Pack case03 fan" width="400"/>
 

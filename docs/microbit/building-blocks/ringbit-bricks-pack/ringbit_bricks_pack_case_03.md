@@ -39,6 +39,8 @@
 
 ![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/building-blocks/ringbit-bricks-pack/images/Ringbit_Bricks_Pack_step_03_06.jpg)
 
+**请注意电机的安装方向，否则齿轮可能无法正确啮合**
+
 ![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/building-blocks/ringbit-bricks-pack/images/Ringbit_Bricks_Pack_step_03_07.jpg)
 
 ![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/building-blocks/ringbit-bricks-pack/images/Ringbit_Bricks_Pack_step_03_08.jpg)
@@ -82,12 +84,12 @@
 ![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/building-blocks/ringbit-bricks-pack/images/Ringbit_Bricks_Pack_step_03_27.jpg)
 
 
-***注意：接线时黄色线需要连接在端口上方标有数字（0/1/2）的位置。
+**注意：接线时黄色线需要连接在端口上方标有数字（0/1/2）的位置。**
 
 
 
 通过下面链接下载PDF文档即可获得详细的搭建步骤图
-[点击下载搭建教学文件](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/building-blocks/ringbit-bricks-pack/files/Ringbit_Bricks_Pack_step_03_v1.2.pdf)
+[搭建步骤图PDF](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/building-blocks/ringbit-bricks-pack/files/Ringbit_Bricks_Pack_step_03_v1.2.pdf)
 
 <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/building-blocks/ringbit-bricks-pack/images/Ringbit_Bricks_Pack_case_03_06.png" alt="Ringbit Bricks Pack case03 fan" width="400"/>
 

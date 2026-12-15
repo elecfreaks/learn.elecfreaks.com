@@ -66,7 +66,7 @@ sidebar_label: 圆形轨迹
 
 ### 程序
 
-请参考程序连接：[https://makecode.microbit.org/_8pwRqzKXsRWf](https://makecode.microbit.org/_8pwRqzKXsRWf)
+请参考程序连接：[https://makecode.microbit.org/_0xqDwUKCAfVX](https://makecode.microbit.org/_0xqDwUKCAfVX)
 
 你也可以通过以下网页直接下载程序。
 
@@ -78,7 +78,7 @@ sidebar_label: 圆形轨迹
     }}
 >
     <iframe
-        src="https://makecode.microbit.org/_8pwRqzKXsRWf"
+        src="https://makecode.microbit.org/_0xqDwUKCAfVX"
         frameborder="0"
         sandbox="allow-popups allow-forms allow-scripts allow-same-origin"
         style={{

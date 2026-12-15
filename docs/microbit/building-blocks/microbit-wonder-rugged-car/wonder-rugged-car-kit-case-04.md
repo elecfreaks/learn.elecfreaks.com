@@ -66,7 +66,7 @@ sidebar_label: 转向灯
 
 ### 程序
 
-请参考程序连接：[https://makecode.microbit.org/_4ya4KTUXz5zx](https://makecode.microbit.org/_4ya4KTUXz5zx)
+请参考程序连接：[https://makecode.microbit.org/_K7V8oH9uq4C1](https://makecode.microbit.org/_K7V8oH9uq4C1)
 
 你也可以通过以下网页直接下载程序。
 
@@ -78,7 +78,7 @@ sidebar_label: 转向灯
     }}
 >
     <iframe
-        src="https://makecode.microbit.org/_4ya4KTUXz5zx"
+        src="https://makecode.microbit.org/_K7V8oH9uq4C1"
         frameborder="0"
         sandbox="allow-popups allow-forms allow-scripts allow-same-origin"
         style={{

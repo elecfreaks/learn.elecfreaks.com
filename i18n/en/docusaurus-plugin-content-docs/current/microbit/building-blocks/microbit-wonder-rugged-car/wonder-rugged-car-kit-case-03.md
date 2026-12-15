@@ -63,7 +63,7 @@ Set the speed of both front and rear wheels on the left at the speed 50 and the 
 
 ### Program
 
-Links: [https://makecode.microbit.org/_8pwRqzKXsRWf](https://makecode.microbit.org/_8pwRqzKXsRWf)
+Links: [https://makecode.microbit.org/_0xqDwUKCAfVX](https://makecode.microbit.org/_0xqDwUKCAfVX)
 
 You can also download it directly:
 
@@ -75,7 +75,7 @@ You can also download it directly:
     }}
 >
     <iframe
-        src="https://makecode.microbit.org/_8pwRqzKXsRWf"
+        src="https://makecode.microbit.org/_0xqDwUKCAfVX"
         frameborder="0"
         sandbox="allow-popups allow-forms allow-scripts allow-same-origin"
         style={{

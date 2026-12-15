@@ -60,7 +60,7 @@ Set the car to move forward with the variable `i` ascending by 5; set the LEDs t
 
 ### Program
 
-Links: [https://makecode.microbit.org/_icqM2MK7WEyM](https://makecode.microbit.org/_icqM2MK7WEyM)
+Links: [https://makecode.microbit.org/_Eoi676T8JfKC](https://makecode.microbit.org/_Eoi676T8JfKC)
 
 You can also download it directly:
 
@@ -72,7 +72,7 @@ You can also download it directly:
     }}
 >
     <iframe
-        src="https://makecode.microbit.org/_icqM2MK7WEyM"
+        src="https://makecode.microbit.org/_Eoi676T8JfKC"
         frameborder="0"
         sandbox="allow-popups allow-forms allow-scripts allow-same-origin"
         style={{

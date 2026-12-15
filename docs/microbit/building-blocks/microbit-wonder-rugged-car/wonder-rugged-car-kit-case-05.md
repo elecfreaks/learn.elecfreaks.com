@@ -66,7 +66,7 @@ sidebar_label: 炫彩小车
 
 ### 程序
 
-请参考程序连接：[https://makecode.microbit.org/_icqM2MK7WEyM](https://makecode.microbit.org/_icqM2MK7WEyM)
+请参考程序连接：[https://makecode.microbit.org/_Eoi676T8JfKC](https://makecode.microbit.org/_Eoi676T8JfKC)
 
 你也可以通过以下网页直接下载程序。
 
@@ -78,7 +78,7 @@ sidebar_label: 炫彩小车
     }}
 >
     <iframe
-        src="https://makecode.microbit.org/_icqM2MK7WEyM"
+        src="https://makecode.microbit.org/_Eoi676T8JfKC"
         frameborder="0"
         sandbox="allow-popups allow-forms allow-scripts allow-same-origin"
         style={{

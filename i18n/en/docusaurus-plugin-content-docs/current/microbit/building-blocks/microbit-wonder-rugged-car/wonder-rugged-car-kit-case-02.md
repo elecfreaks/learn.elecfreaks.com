@@ -64,7 +64,7 @@ Set the car moving forward while pressing `A+B` , drifting to left while  `on ti
 
 ### Program
 
-Links: [https://makecode.microbit.org/_394b7kL88FuA](https://makecode.microbit.org/_394b7kL88FuA)
+Links: [https://makecode.microbit.org/_2XRVmDFsA065](https://makecode.microbit.org/_2XRVmDFsA065)
 
 You can also download it directly:
 
@@ -76,7 +76,7 @@ You can also download it directly:
     }}
 >
     <iframe
-        src="https://makecode.microbit.org/_394b7kL88FuA"
+        src="https://makecode.microbit.org/_2XRVmDFsA065"
         frameborder="0"
         sandbox="allow-popups allow-forms allow-scripts allow-same-origin"
         style={{

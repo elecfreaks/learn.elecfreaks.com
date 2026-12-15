@@ -92,7 +92,7 @@ sidebar_label: 遥控麦克纳姆轮小车
 </div>
 
 
-游戏手柄程序：请参考程序连接：[https://makecode.microbit.org/_e5dHb6c9xbt8](https://makecode.microbit.org/_e5dHb6c9xbt8)
+游戏手柄程序：请参考程序连接：[https://makecode.microbit.org/_2KCXjq7wPfsx](https://makecode.microbit.org/_2KCXjq7wPfsx)
 
 你也可以通过以下网页直接下载程序。
 <div
@@ -103,7 +103,7 @@ sidebar_label: 遥控麦克纳姆轮小车
     }}
 >
     <iframe
-        src="https://makecode.microbit.org/_e5dHb6c9xbt8"
+        src="https://makecode.microbit.org/_2KCXjq7wPfsx"
         frameborder="0"
         sandbox="allow-popups allow-forms allow-scripts allow-same-origin"
         style={{

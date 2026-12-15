@@ -66,7 +66,7 @@ sidebar_label: 全速前进和侧向行驶
 
 ### 程序
 
-请参考程序连接：[https://makecode.microbit.org/_hmd77raCzXTd](https://makecode.microbit.org/_hmd77raCzXTd)
+请参考程序连接：[https://makecode.microbit.org/_VjrKegADkfv3](https://makecode.microbit.org/_VjrKegADkfv3)
 
 你也可以通过以下网页直接下载程序。
 
@@ -78,7 +78,7 @@ sidebar_label: 全速前进和侧向行驶
     }}
 >
     <iframe
-        src="https://makecode.microbit.org/_hmd77raCzXTd"
+        src="https://makecode.microbit.org/_VjrKegADkfv3"
         frameborder="0"
         sandbox="allow-popups allow-forms allow-scripts allow-same-origin"
         style={{

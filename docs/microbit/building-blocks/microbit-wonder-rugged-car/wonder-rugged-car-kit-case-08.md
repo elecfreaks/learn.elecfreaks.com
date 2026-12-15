@@ -66,7 +66,7 @@ sidebar_label: 寻找光源
 
 ### 程序
 
-请参考程序连接：[https://makecode.microbit.org/_Kv3dfY02f52g](https://makecode.microbit.org/_Kv3dfY02f52g)
+请参考程序连接：[https://makecode.microbit.org/_XzE3Y8ApWRp8](https://makecode.microbit.org/_XzE3Y8ApWRp8)
 
 你也可以通过以下网页直接下载程序。
 
@@ -78,7 +78,7 @@ sidebar_label: 寻找光源
     }}
 >
     <iframe
-        src="https://makecode.microbit.org/_Kv3dfY02f52g"
+        src="https://makecode.microbit.org/_XzE3Y8ApWRp8"
         frameborder="0"
         sandbox="allow-popups allow-forms allow-scripts allow-same-origin"
         style={{

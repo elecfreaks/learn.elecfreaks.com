@@ -63,7 +63,7 @@ Set the variable `L` and `R` to a random number between 0~100 and judge their nu
 
 ### Program
 
-Links: [https://makecode.microbit.org/_4ya4KTUXz5zx](https://makecode.microbit.org/_4ya4KTUXz5zx)
+Links: [https://makecode.microbit.org/_K7V8oH9uq4C1](https://makecode.microbit.org/_K7V8oH9uq4C1)
 
 You can also download it directly:
 
@@ -75,7 +75,7 @@ You can also download it directly:
     }}
 >
     <iframe
-        src="https://makecode.microbit.org/_4ya4KTUXz5zx"
+        src="https://makecode.microbit.org/_K7V8oH9uq4C1"
         frameborder="0"
         sandbox="allow-popups allow-forms allow-scripts allow-same-origin"
         style={{

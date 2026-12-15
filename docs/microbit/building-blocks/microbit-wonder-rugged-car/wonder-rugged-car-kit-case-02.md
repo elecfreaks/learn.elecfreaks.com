@@ -66,7 +66,7 @@ sidebar_label: 左右漂移
 
 ### 程序
 
-请参考程序连接：[https://makecode.microbit.org/_394b7kL88FuA](https://makecode.microbit.org/_394b7kL88FuA)
+请参考程序连接：[https://makecode.microbit.org/_2XRVmDFsA065](https://makecode.microbit.org/_2XRVmDFsA065)
 
 你也可以通过以下网页直接下载程序。
 
@@ -78,7 +78,7 @@ sidebar_label: 左右漂移
     }}
 >
     <iframe
-        src="https://makecode.microbit.org/_394b7kL88FuA"
+        src="https://makecode.microbit.org/_2XRVmDFsA065"
         frameborder="0"
         sandbox="allow-popups allow-forms allow-scripts allow-same-origin"
         style={{

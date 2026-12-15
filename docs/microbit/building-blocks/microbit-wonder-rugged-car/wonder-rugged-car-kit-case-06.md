@@ -71,7 +71,7 @@ sidebar_label: 智能避障小车
 
 ### 程序
 
-请参考程序连接：[https://makecode.microbit.org/_39AepD2A95jM](https://makecode.microbit.org/_39AepD2A95jM)
+请参考程序连接：[https://makecode.microbit.org/_05aD3MhX8gvp](https://makecode.microbit.org/_05aD3MhX8gvp)
 
 你也可以通过以下网页直接下载程序。
 
@@ -83,7 +83,7 @@ sidebar_label: 智能避障小车
     }}
 >
     <iframe
-        src="https://makecode.microbit.org/_39AepD2A95jM"
+        src="https://makecode.microbit.org/_05aD3MhX8gvp"
         frameborder="0"
         sandbox="allow-popups allow-forms allow-scripts allow-same-origin"
         style={{

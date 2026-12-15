@@ -58,7 +58,7 @@ Set variable `i` as the brightness level and judge the value of it. If the value
 
 ### Program
 
-Links: [https://makecode.microbit.org/_Kv3dfY02f52g](https://makecode.microbit.org/_Kv3dfY02f52g)
+Links: [https://makecode.microbit.org/_XzE3Y8ApWRp8](https://makecode.microbit.org/_XzE3Y8ApWRp8)
 
 You can also download it directly:
 
@@ -70,7 +70,7 @@ You can also download it directly:
     }}
 >
     <iframe
-        src="https://makecode.microbit.org/_Kv3dfY02f52g"
+        src="https://makecode.microbit.org/_XzE3Y8ApWRp8"
         frameborder="0"
         sandbox="allow-popups allow-forms allow-scripts allow-same-origin"
         style={{

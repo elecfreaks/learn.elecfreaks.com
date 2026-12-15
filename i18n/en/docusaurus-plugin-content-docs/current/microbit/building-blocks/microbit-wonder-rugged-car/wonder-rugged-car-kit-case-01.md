@@ -60,7 +60,7 @@ Set the car moving left while pressing button`A` , right while pressing button `
 
 ### Program
 
-Links: [https://makecode.microbit.org/_hmd77raCzXTd](https://makecode.microbit.org/_hmd77raCzXTd)
+Links: [https://makecode.microbit.org/_VjrKegADkfv3](https://makecode.microbit.org/_VjrKegADkfv3)
 
 You can also download it directly:
 
@@ -72,7 +72,7 @@ You can also download it directly:
     }}
 >
     <iframe
-        src="https://makecode.microbit.org/_hmd77raCzXTd"
+        src="https://makecode.microbit.org/_VjrKegADkfv3"
         frameborder="0"
         sandbox="allow-popups allow-forms allow-scripts allow-same-origin"
         style={{

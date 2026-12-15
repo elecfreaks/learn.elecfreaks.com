@@ -70,7 +70,7 @@ Set the car to move forward and judge the distance between the obstacle and the 
 
 ### Program
 
-Links: [https://makecode.microbit.org/_HD5CK8LmPWhH](https://makecode.microbit.org/_HD5CK8LmPWhH)
+Links: [https://makecode.microbit.org/_05aD3MhX8gvp](https://makecode.microbit.org/_05aD3MhX8gvp)
 
 You can also download it directly:
 
@@ -82,7 +82,7 @@ You can also download it directly:
     }}
 >
     <iframe
-        src="https://makecode.microbit.org/_HD5CK8LmPWhH"
+        src="https://makecode.microbit.org/_05aD3MhX8gvp"
         frameborder="0"
         sandbox="allow-popups allow-forms allow-scripts allow-same-origin"
         style={{

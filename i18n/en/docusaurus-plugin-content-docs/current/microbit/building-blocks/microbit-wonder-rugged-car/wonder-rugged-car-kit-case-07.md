@@ -90,7 +90,7 @@ You can also download it directly below:
 </div>
 
 
-Links for Joystick:bit: [https://makecode.microbit.org/_e5dHb6c9xbt8](https://makecode.microbit.org/_e5dHb6c9xbt8)
+Links for Joystick:bit: [https://makecode.microbit.org/_2KCXjq7wPfsx](https://makecode.microbit.org/_2KCXjq7wPfsx)
 
 You can also download it directly below:
 
@@ -102,7 +102,7 @@ You can also download it directly below:
     }}
 >
     <iframe
-        src="https://makecode.microbit.org/_U9zgLViDgKKz"
+        src="https://makecode.microbit.org/_2KCXjq7wPfsx"
         frameborder="0"
         sandbox="allow-popups allow-forms allow-scripts allow-same-origin"
         style={{

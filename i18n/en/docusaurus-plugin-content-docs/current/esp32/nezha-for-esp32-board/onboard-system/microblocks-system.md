@@ -12,12 +12,9 @@ sidebar_position: 2
 
 ### Button Functions
 
-The current development firmware and the planned production release use different menu controls. In user programs, all three buttons can also be assigned custom functions.
-
 | Version | A Button | B Button | C Button |
 | --- | --- | --- | --- |
-| Current development version | Back | Confirm | Next option |
-| Production version | Back | Switch option | Confirm |
+| Production version | Back | Confirm | Next option |
 
 ***
 

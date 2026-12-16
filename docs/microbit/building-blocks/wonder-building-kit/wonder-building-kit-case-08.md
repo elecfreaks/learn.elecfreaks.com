@@ -15,7 +15,7 @@ sidebar_label: Case 08:机械臂
 
 ## 所需材料
 
-![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/building-blocks/wonder-building-kit/images/case-08-02.png)
+![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/i18n/en/docusaurus-plugin-content-docs/current/microbit/building-blocks/wonder-building-kit/images/case-08-02.png)
 
 搭建视频链接:
 [https://player.bilibili.com/player.html?bvid=BV1V64y117zM&p=8&page=8](https://player.bilibili.com/player.html?bvid=BV1V64y117zM&p=8&page=8)

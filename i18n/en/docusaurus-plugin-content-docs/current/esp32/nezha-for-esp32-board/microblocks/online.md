@@ -14,9 +14,9 @@ sidebar_position: 2
 
 <!-- Internal testing: https://www.smartiot.space/microblocks/; the Smart IoT branch is intended for early development and will close after launch. -->
 
-Beta Website: [https://microblocks.fun/run-pilot/](https://microblocks.fun/run-pilot/)
+Beta Website: https://microblocks.fun/run-pilot/](https://microblocks.fun/run-pilot/
 
-Production access after launch: [https://microblocks.fun/run/microblocks.html](https://microblocks.fun/run/microblocks.html)
+【Production access after launch: https://microblocks.fun/run/microblocks.html】
 
 ***
 

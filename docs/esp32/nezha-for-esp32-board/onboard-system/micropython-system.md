@@ -23,15 +23,15 @@ sidebar_position: 3
 #### 主界面
 开机默认界面
 
-<img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/images/nezha-esp32-board-micropython-001.jpg" alt="UI系统主界面" height="300"/>
+<img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/i18n/en/docusaurus-plugin-content-docs/current/esp32/images/nezha-esp32-board-micropython-en-001.jpg" alt="UI系统主界面" height="300"/>
 
 #### 程序运行与读取页面
 
-<img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/images/nezha-esp32-board-micropython-002.png" alt="程序运行与读取页面" height="300"/>
+<img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/i18n/en/docusaurus-plugin-content-docs/current/esp32/images/nezha-esp32-board-micropython-en-002.png" alt="程序运行与读取页面" height="300"/>
 
 #### UI系统模块选择页面
 
-<img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/i18n/en/docusaurus-plugin-content-docs/current/esp32/images/nezha-for-esp32-board-en-112.png" alt="UI系统模块选择页面" height="300"/>
+<img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/i18n/en/docusaurus-plugin-content-docs/current/esp32/images/nezha-esp32-board-micropython-en-003.png" alt="UI系统模块选择页面" height="300"/>
 
 
 

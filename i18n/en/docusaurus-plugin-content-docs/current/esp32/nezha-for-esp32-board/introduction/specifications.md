@@ -35,7 +35,7 @@ The power indicator shows power-on, power-off, battery-level, and charging state
 
 | Status | Indicator Behavior |
 | --- | --- |
-| Powering on | Flashes green once |
+| Power on | Solid current color |
 | Powering off | Flashes red once |
 | Powered off | Off |
 | Battery &gt; 50% | Solid green |

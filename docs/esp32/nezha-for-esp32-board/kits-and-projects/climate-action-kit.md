@@ -8,6 +8,8 @@ Climate Action Kit｜城市气候守护套装是一款面向 K12 编程教育、
 
 套装以高温、城市热岛、强光暴晒、暴雨积水、气象变化和低碳出行为学习线索。学生可以使用哪吒 ESP32 多功能主控盒读取板载及外接传感器数据，通过 RFID 传感器识别自定义卡片，再结合风扇模块、电机、屏幕、扬声器和专属 IoT 平台，搭建能够“感知—判断—行动—记录”的城市气候装置。
 
+![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-001.png)
+
 **16 个城市气候行动案例**
 
 从环境监测、智能遮阳到绿色建筑与雨水回收，通过 16 个循序渐进的搭建与编程项目，探索真实的城市气候问题，创造属于自己的低碳智慧城市。

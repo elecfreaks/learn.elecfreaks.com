@@ -10,9 +10,7 @@ The Climate Action Kit (Urban Climate Guardian Kit) is designed for K-12 coding 
 
 The kit is organized around six learning threads: high temperatures, urban heat islands, intense sunlight, heavy-rain flooding, changing weather, and low-carbon mobility. Students can use the Nezha ESP32 Multi-function Main Controller to read data from onboard and external sensors, employ the RFID sensor to recognize custom cards, and combine the fan module, motors, display, and speaker with a dedicated IoT platform to build urban climate devices that can "perceive—decide—act—record."
 
-![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-001.png)
-
-<img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-001.png" alt="Overwrite" width="800"/>
+<img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-001.png" alt="Overwrite" width="600"/>
 
 
 **16 Urban Climate Action Projects**

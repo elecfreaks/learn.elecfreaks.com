@@ -4,6 +4,8 @@ sidebar_position: 2
 
 # 连接设备
 
+**【开发中，仅供参考，一切以实际上线效果为主】**
+
 1、电脑打开[Floaino官方平台编程界面](https://floaino.com/zh/flow/ai-application)，平台**主界面**如下
 
 <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/i18n/en/docusaurus-plugin-content-docs/current/esp32/images/nezha-esp32-board-micropython-floaino-en-001.png" alt="Floaino主界面" width = "800">

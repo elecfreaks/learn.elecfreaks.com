@@ -8,15 +8,21 @@ sidebar_position: 2
 
 __为使用哪吒 ESP32 多功能主控盒升级最新版本固件__
 
-__方法一(优先选用)：SmartoIot烧录页面__
+__方法一(测试版使用，上线后请使用方法二官方烧录方法)：SmartoIot烧录页面__
 
-- 步骤一：打开网页 https://www.smartiot.space/nezha/
+- 步骤一：打开[测试烧录网页](https://www.smartiot.space/nezha/)
 
 - 步骤二：连接电脑与哪吒ESP32主控之后，点击页面右上角连接，并选中对应的串口
 
-- 步骤三：在“选择设备能力”一栏选择Microblocks图形编程版
+  <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/images/nezha-esp32-board-firmware-burning-001.png" width="800">
 
-- 步骤四：点击按照所选固件，等待固件烧录完成
+- 步骤三：在“选择设备能力”一栏**选择所需固件**（Microblocks图形编程/Micropython编程),点击**烧录**
+
+  <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/images/nezha-esp32-board-firmware-burning-002.png" width="800">
+
+- 步骤四：等待固件烧录完成提示
+
+  <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/images/nezha-esp32-board-firmware-burning-003.png" width="800">
 
 - 步骤五：断开连接，重启哪吒ESP32主控盒
 
@@ -28,11 +34,10 @@ __方法二：Microblocks平台url固件升级__
 ![选择使用url进行固件升级](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/images/nezha-for-esp32-board-116.png)
 
 - 步骤二：下载想要升级的固件文件
-当前可选url如下：
 
-【固件版本：V0.9.3  固件更新日期：26/08/28】
+【固件版本：V0.9.3  固件更新日期：26/12/10】
 
-https://www.smartiot.space/static_resource/NEZHA-ESP32-S3_all.bin
+复制固件url：https://www.smartiot.space/static_resource/NEZHA-ESP32-S3_all.bin
 
 ![输入想要升级的固件url](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/images/nezha-for-esp32-board-117.png)
 

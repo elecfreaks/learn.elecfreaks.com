@@ -8,7 +8,7 @@ sidebar_position: 3
 
 MicroBlocks离线版（当前版本V2.5.12）下载链接：
 
-点击下载[Microblocks离线版](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/files/microblocks-nezhaforESP32-windows-x64-2.5.12-20261030.zip)
+**下载** [Microblocks离线版](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/files/microblocks-nezhaforESP32-windows-x64-2.5.12-20261030.zip)
 
 
 ---

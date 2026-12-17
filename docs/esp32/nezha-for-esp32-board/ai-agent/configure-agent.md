@@ -16,6 +16,10 @@ sidebar_position: 2
 
 <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/images/nezha-esp32-board-Agent-Config-002.png" width="800">
 
+下载机器人小车脚本文件[点击这里](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/files/robot_car.py)
+
+下载机器人小车形态提示词[点击这里](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/files/Current%20build%20and%20wiring-cn.txt)
+
 **【上传硬件接口脚本和提示词示例如下】**
 
 <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/images/nezha-esp32-board-Agent-Config-003.png" width="800">

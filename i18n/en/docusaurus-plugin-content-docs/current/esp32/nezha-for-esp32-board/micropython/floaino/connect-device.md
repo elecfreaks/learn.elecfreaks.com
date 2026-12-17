@@ -13,7 +13,7 @@ sidebar_position: 2
 <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/i18n/en/docusaurus-plugin-content-docs/current/esp32/images/nezha-esp32-board-micropython-floaino-en-001.png" width="800">
 
 
-2、Use a **USB-C cable** to connect the Nezha ESP32 to your computer, click **Settings** in the lower-left corner, and then select **ELECFREAKS Nezha ESP32** on the **Microcontroller** page.
+2、**Run the Floaino Script** from the Nezha ESP32 Interface，Use a **USB-C cable** to connect the Nezha ESP32 to your computer, click **Settings** in the lower-left corner, and then select **ELECFREAKS Nezha ESP32** on the **Microcontroller** page.
 
 <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/i18n/en/docusaurus-plugin-content-docs/current/esp32/images/nezha-esp32-board-micropython-floaino-en-002.png" width="800">
 

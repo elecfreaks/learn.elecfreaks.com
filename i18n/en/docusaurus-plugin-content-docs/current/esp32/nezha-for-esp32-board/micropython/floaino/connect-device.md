@@ -8,7 +8,7 @@ sidebar_position: 2
 
 **【Note: Still under development. For reference only — the actual launched version prevails.】**
 
-1、On your computer, open the[Floaino Website]() . The **main interface** looks like this:
+1、On your computer, open the[Floaino Website](https://floaino.com/flow/ai-application) . The **main interface** looks like this:
 
 <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/i18n/en/docusaurus-plugin-content-docs/current/esp32/images/nezha-esp32-board-micropython-floaino-en-001.png" width="800">
 

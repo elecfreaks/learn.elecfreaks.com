@@ -12,8 +12,11 @@ The kit is organized around six learning threads: high temperatures, urban heat 
 
 ![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-001.png)
 
+<img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-001.png" alt="Overwrite" width="800"/>
+
 
 **16 Urban Climate Action Projects**
+
 From environmental monitoring and smart shading to green buildings and rainwater harvesting, 16 progressively challenging build-and-code projects let students explore real urban climate challenges and create their own low-carbon smart city.
 
 Each project is built and run independently, and all components in the kit are reusable.

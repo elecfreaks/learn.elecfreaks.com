@@ -11,7 +11,7 @@ sidebar_position: 2
 <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/i18n/en/docusaurus-plugin-content-docs/current/esp32/images/nezha-esp32-board-micropython-floaino-en-001.png" alt="Floaino主界面" width = "800">
 
 
-2、使用**USB-C线**连接Nezha ESP32与电脑，点击左下方**设置**，在“微控制器”页面选中**ELECFREAKS Nezha ESP32**
+2、Nezha ESP32 主控盒程序界面点击**运行Floaino脚本**，使用**USB-C线**连接Nezha ESP32与电脑，点击左下方**设置**，在“微控制器”页面选中**ELECFREAKS Nezha ESP32**
 
 <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/i18n/en/docusaurus-plugin-content-docs/current/esp32/images/nezha-esp32-board-micropython-floaino-en-002.png" alt="Floaino主界面" width = "800">
 

@@ -6,20 +6,48 @@ sidebar_position: 2
 
 # Firmware Installation
 
-### Update the Firmware (Optional)
+# Update the Firmware 
 
 Follow these steps to update the firmware on the Nezha ESP32 Board.
+
+
+## Method 1  
+SmarToIot Flashing Page (Testing Only; We Recommend Method 2, the Official Flashing Procedure)
+
+Step 1: Open the [SmartIoT Firmware Buruning](https://www.smartiot.space/nezha/),If needed, switch the page language in the upper-right corner.
+
+
+Step 2: After connecting the Nezha ESP32 Main Controller to your computer, click Connect in the upper-right corner of the page and select the corresponding **serial port**.
+
+<img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/i18n/en/docusaurus-plugin-content-docs/current/esp32/images/nezha-esp32-board-firmware-burning-en-001.png" width="800">
+
+Step 3: Under Select Device Capability, **choose the firmware** you need (Microblocks graphical programming / MicroPython programming), then click **Install selected firmware**.
+
+<img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/i18n/en/docusaurus-plugin-content-docs/current/esp32/images/nezha-esp32-board-firmware-burning-en-002.png" width="800">
+
+
+Step 4: Wait for the prompt confirming that the firmware has been flashed.
+
+<img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/i18n/en/docusaurus-plugin-content-docs/current/esp32/images/nezha-esp32-board-firmware-burning-en-003.png" width="800">
+
+
+Step 5: Disconnect and restart the Nezha ESP32 Main Controller.
+
+
+
+## Method 2:
 
 1. In MicroBlocks, select the option to update firmware from a URL.
 
 ![Select the firmware update from URL option](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/i18n/en/docusaurus-plugin-content-docs/current/esp32/images/nezha-for-esp32-board-en-116.png)
 
+
 2. Use the following URL to download the firmware file:
 
-   **Firmware version:** V0.9.3
-   **Firmware update date:** 26/08/28
+   **Firmware version:** V1.1.7
+   **Firmware update date:** 26/12/10
 
-   [https://www.smartiot.space/static_resource/NEZHA-ESP32-S3_all.bin](https://www.smartiot.space/static_resource/NEZHA-ESP32-S3_all.bin)
+Copy the url： https://www.smartiot.space/static_resource/NEZHA-ESP32-S3_all.bin
 
 ![Enter the firmware URL](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/i18n/en/docusaurus-plugin-content-docs/current/esp32/images/nezha-for-esp32-board-en-117.jpg)
 

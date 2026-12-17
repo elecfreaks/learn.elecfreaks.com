@@ -34,7 +34,6 @@ Step 4: Wait for the prompt confirming that the firmware has been flashed.
 Step 5: Disconnect and restart the Nezha ESP32 Main Controller.
 
 
----
 
 
 

@@ -4,7 +4,7 @@ sidebar_position: 2
 
 # 配置 Agent
 
-[SmartIoT平台](https://www.smartiot.space/nezha/)中进行Micropython固件AI Agent配置
+点击进入[SmartIoT平台](https://www.smartiot.space/nezha/)中进行Micropython固件AI Agent配置
 
 ## 1、连接网络，配置Agent性格
 

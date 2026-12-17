@@ -8,7 +8,7 @@ sidebar_position: 2
 
 __为使用哪吒 ESP32 多功能主控盒升级最新版本固件__
 
-__方法一(测试版使用，上线后请使用方法二官方烧录方法)：SmartoIot烧录页面__
+__方法一：SmartoIot平台烧录(本方法仅测试版使用，推荐使用方法二官方烧录方法)__
 
 - 步骤一：打开[测试烧录网页](https://www.smartiot.space/nezha/)
 

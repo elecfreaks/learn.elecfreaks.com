@@ -21,7 +21,7 @@ sidebar_position: 2
 #### 主界面
 开机默认界面
 
-<img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/images/nezha-for-esp32-board-110.png" alt="UI系统主界面" height="300"/>
+<img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/images/nezha-for-esp32-board-110.png" alt="UI系统主界面" height="450"/>
 
 #### 程序运行与读取页面
 

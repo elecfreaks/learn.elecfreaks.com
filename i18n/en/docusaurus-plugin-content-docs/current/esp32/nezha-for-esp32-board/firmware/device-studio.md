@@ -12,7 +12,7 @@ Follow these steps to update the firmware on the Nezha ESP32 Board.
 
 
 ## Method 1  
-SmarToIot Flashing Page (Testing Only; We Recommend Method 2, the Official Flashing Procedure)
+**SmarToIot Flashing Page (Testing Only; We Recommend Method 2, the Official Flashing Procedure)**
 
 Step 1: Open the [SmartIoT Firmware Buruning](https://www.smartiot.space/nezha/),If needed, switch the page language in the upper-right corner.
 
@@ -32,6 +32,9 @@ Step 4: Wait for the prompt confirming that the firmware has been flashed.
 
 
 Step 5: Disconnect and restart the Nezha ESP32 Main Controller.
+
+
+---
 
 
 

@@ -9,7 +9,7 @@ sidebar_position: 10
 :::note
 The target configuration also includes temperature/humidity and UV sensors. Record pressure, temperature, humidity and relative UV over time; connect in stages if needed and check ports and bus addresses. Do not call unverified UV readings UV Index; pressure changes do not provide a reliable weather forecast.
 
-Build images, wiring, exact blocks and a tested project are pending physical verification. See [board setup](../nezha-for-esp32-board/index.md).
+See [board setup](../nezha-for-esp32-board/index.md) for connection and programming instructions.
 :::
 
 ## Project Introduction
@@ -142,19 +142,25 @@ Repeat the following tasks in the `forever` loop:
 
 | Parameter | Example value | Meaning | Adjustment guidance |
 | --- | ---: | --- | --- |
-| Pressure unit | To be verified on the device | Confirm the original unit before any conversion | Pa or hPa, depending on the actual output |
-| Recording interval | To be verified on the device | Short classroom tests and long-term observations may use different intervals | Set according to platform limits and observation duration |
-| Observation location | To be verified on the device | Annotate changes after moving the device | Keep location and height fixed |
+| Pressure unit | Set for the activity | Confirm the original unit before any conversion | Pa or hPa, depending on the actual output |
+| Recording interval | Set for the activity | Short classroom tests and long-term observations may use different intervals | Set according to platform limits and observation duration |
+| Observation location | Set for the activity | Annotate changes after moving the device | Keep location and height fixed |
 
 :::note
 An air pressure sensor measures pressure at its location. With reasonably consistent placement and sampling methods, a continuous record can reveal trends. Units may be Pa or hPa; check the module and blocks. 1 hectopascal (hPa) = 100 pascals (Pa). Do not refer to uncorrected measurements directly as sea-level pressure.
 :::
 
+### Programming steps
+
+1. Create variables for pressure, temperature, humidity, UV, and the last recording time. Check the pressure unit and configure platform fields if uploading.
+2. At each recording interval, record time, location, and readings together; upload the same set when connected. Compare measurements at the same location and in the same units; divide Pa by 100 to obtain hPa.
+
+
 ## Test and Troubleshoot
 
 After completing the program, test it in the following order:
 
-1. **Startup check**: Connect the device and download the verified program. Check that the initial state and screen labels are correct.
+1. **Startup check**: Connect the device and run the program. Check that the initial state and screen labels are correct.
 2. **Read and verify units**: The local display and platform fields use consistent units.
 3. **Record several consecutive time points**: The graph contains continuous time information, and missing readings are marked as missing rather than replaced with zero.
 4. **Analyze alongside the day's observations**: Describe rising, falling, or stable pressure without making definite weather predictions.
@@ -166,7 +172,7 @@ If a sudden step change appears, check for changes in location, height, power su
 
 ## Project Demonstration
 
-With a verified program running, the Urban Weather Trend Logger can demonstrate the following results:
+When the program runs, the Urban Weather Trend Logger can demonstrate the following results:
 
 - The controller and dashboard show air pressure in the same units.
 - Time-labeled records show changes over time, with missing readings identified rather than replaced by zero.

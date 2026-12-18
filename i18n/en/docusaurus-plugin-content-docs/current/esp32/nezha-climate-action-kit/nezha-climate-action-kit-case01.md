@@ -9,7 +9,7 @@ sidebar_position: 2
 :::note
 Compare relative readings in shade and bright areas with consistent sensor orientation and conditions; do not report calibrated illuminance without calibration.
 
-Build images, wiring, exact blocks and a tested project are pending physical verification. See [board setup](../nezha-for-esp32-board/index.md).
+See [board setup](../nezha-for-esp32-board/index.md) for connection and programming instructions.
 :::
 
 ## Project Introduction
@@ -136,18 +136,24 @@ Repeat the following tasks in the `forever` loop:
 
 | Parameter | Example value | Meaning | Adjustment guidance |
 | --- | ---: | --- | --- |
-| Sampling interval | To be verified on the device | Used to observe changes; adjust to the available blocks | Start with 0.5–1 second in class |
-| Number of measurements | To be verified on the device | Keep height and orientation consistent | At least 3 measurements per location |
+| Sampling interval | Set for the activity | Used to observe changes; adjust to the available blocks | Start with 0.5–1 second in class |
+| Number of measurements | Set for the activity | Keep height and orientation consistent | At least 3 measurements per location |
 
 :::note
 Use relative light readings for comparison; calibration is required before reporting physical illuminance.
 :::
 
+### Programming steps
+
+1. Create a light-reading variable and initialize the display labels. In a loop, read the onboard light sensor once, save the value, and display it.
+2. Wait 0.5–1 second between samples. Record at least three readings at each location; set any brightness categories from measurements taken in the actual environment.
+
+
 ## Test and Troubleshoot
 
 After completing the program, test it in the following order:
 
-1. **Startup check**: Connect the device and download the verified program. Check that the initial state and screen labels are correct.
+1. **Startup check**: Connect the device and run the program. Check that the initial state and screen labels are correct.
 2. **Gently cover the sensor, then uncover it**: Readings change with brightness, and the screen updates continuously.
 3. **Measure near the window, in the classroom center, and in the corridor**: Record the location, time, and multiple readings, then compare differences.
 4. **Return to the first location and measure again**: Check whether changes relate to environmental conditions.
@@ -159,7 +165,7 @@ If the screen flickers or old digits remain, reduce the refresh rate; use a fixe
 
 ## Project Demonstration
 
-With a verified program running, the Urban Light Monitor can demonstrate the following results:
+When the program runs, the Urban Light Monitor can demonstrate the following results:
 
 - The screen updates as the light sensor is covered and uncovered.
 - Measurements from the window, classroom center, and corridor can be compared using the recorded times and repeated readings.

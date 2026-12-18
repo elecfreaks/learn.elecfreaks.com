@@ -59,8 +59,6 @@ Follow the [Nezha For ESP32 Board setup](../nezha-for-esp32-board/index.md) for 
 
 Keep the fan off at normal temperature. Open the window after a mild rise persists; start the fan if temperature continues to rise or crosses a second threshold. On cooling, use lower reset thresholds and hold times to stop the fan and close the window in stages. Display temperature, humidity and day/night; do not suppress needed ventilation at night. One sensor cannot measure indoor and outdoor temperatures simultaneously. Opening the window is a classroom simulation and does not guarantee cooling; the fan mainly circulates air.
 
-These are program-design steps, not a verified MicroBlocks project.
-
 ### Initialization and Control
 
 At startup, stop the fan and place the window at a verified starting position. Read temperature and humidity; use temperature as the control input and optionally display humidity. At a sustained first threshold, open the window; at a second threshold, start the fan. Use lower reset thresholds and hold times to close the window and stop the fan in stages. Light may indicate day/night but must not disable necessary ventilation. If a reading is invalid, stop automatic actions and show a diagnostic prompt.
@@ -76,9 +74,15 @@ One sensor cannot measure indoor and outdoor temperature simultaneously. Opening
 
 See [Case 14 programming blocks](./index.mdx#case-14-code) for the block functions used in this project.
 
+### Programming steps
+
+1. Initialize temperature, humidity, window and fan states, and thresholds; stop the fan and set the window to a safe starting position.
+2. Open the window after the first temperature threshold is sustained, and start the fan after the higher threshold is sustained. Use lower thresholds for stopping and closing. Track hold times without blocking the loop, and move actuators only when their states change.
+
+
 ## Results and Tests
 
-Expected behavior, pending physical verification: Check low, middle and high ranges and staged reset, stability near thresholds, safe window travel and fan stop after recovery.
+Check the following behavior: Check low, middle and high ranges and staged reset, stability near thresholds, safe window travel and fan stop after recovery.
 
 ## Project Demonstration
 
@@ -106,5 +110,5 @@ Increase the separation between activation and reset thresholds or require the c
 Record the conditions and explain the limits of a single sensor. The model explores control logic and does not guarantee real-building thermal performance.
 
 :::note
-Building instructions, wiring images, photos and a tested MicroBlocks project are pending. Verify interfaces, sensor values and motor travel on hardware before classroom use.
+Check interfaces, sensor values and motor travel before classroom use.
 :::

@@ -9,7 +9,7 @@ sidebar_position: 7
 :::note
 Use onboard light to control the shade, moving only on state changes. Verify safe extended and retracted endpoints. This is not the UV classification dial.
 
-Build images, wiring, exact blocks and a tested project are pending physical verification. See [board setup](../nezha-for-esp32-board/index.md).
+See [board setup](../nezha-for-esp32-board/index.md) for connection and programming instructions.
 :::
 
 ## Project Introduction
@@ -141,9 +141,9 @@ Repeat the following tasks in the `forever` loop:
 
 | Parameter | Example value | Meaning | Adjustment guidance |
 | --- | ---: | --- | --- |
-| Light threshold | To be verified on the device | Use uncalibrated relative readings | Determine from classroom light and dark measurements |
-| Extended / retracted endpoints | To be verified on the device | Do not specify fixed angles before the actual program is available | Calibrate using the physical mechanism |
-| Movement speed | To be verified on the device | Avoid stalling and pinching | Start testing at low speed |
+| Light threshold | Set for the activity | Use uncalibrated relative readings | Determine from classroom light and dark measurements |
+| Extended / retracted endpoints | Set for the activity | Do not specify fixed angles before the actual program is available | Calibrate using the physical mechanism |
+| Movement speed | Set for the activity | Avoid stalling and pinching | Start testing at low speed |
 
 :::note
 Compare relative light readings with a classroom threshold; move the motor only on state changes and verify safe travel limits.
@@ -153,11 +153,17 @@ Compare relative light readings with a classroom threshold; move the motor only 
 First calibrate the mechanical zero position and travel at low speed. Confirm that the shade cannot strike its stops or pinch cables before running automatic control.
 :::
 
+### Programming steps
+
+1. Create light, target-state, and current-state variables. Determine safe extended and retracted positions at low speed.
+2. Read light and choose the target state using classroom-measured thresholds. Move the motor only when the target changes; stop at the appropriate position and update the display.
+
+
 ## Test and Troubleshoot
 
 After completing the program, test it in the following order:
 
-1. **Startup check**: Connect the device and download the verified program. Check that the initial state and screen labels are correct.
+1. **Startup check**: Connect the device and run the program. Check that the initial state and screen labels are correct.
 2. **Change ambient brightness**: The shade extends or retracts according to the rules.
 3. **Keep the environment unchanged**: The motor does not repeatedly push against an endpoint or run continuously.
 4. **Switch conditions several times**: Movement is smooth, and the shade covering the sensor does not cause repeated back-and-forth motion.
@@ -169,7 +175,7 @@ If the shade repeatedly opens and closes near the threshold, check self-shading 
 
 ## Project Demonstration
 
-With a verified program running, the Smart Shade Station can demonstrate the following results:
+When the program runs, the Smart Shade Station can demonstrate the following results:
 
 - The shade extends in bright conditions and retracts in dim conditions according to the chosen threshold.
 - With steady light, the motor stops at the intended position instead of repeatedly pushing against the endpoint.

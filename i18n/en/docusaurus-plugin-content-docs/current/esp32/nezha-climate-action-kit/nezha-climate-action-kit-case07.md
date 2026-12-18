@@ -9,7 +9,7 @@ sidebar_position: 8
 :::note
 Use different RFID cards to simulate walking, cycling and bus trips and count classroom points. Accept another event only after card removal. Points are not measured carbon savings; verify the motor and interface separately if using the original gate.
 
-Build images, wiring, exact blocks and a tested project are pending physical verification. See [board setup](../nezha-for-esp32-board/index.md).
+See [board setup](../nezha-for-esp32-board/index.md) for connection and programming instructions.
 :::
 
 ## Project Introduction
@@ -147,9 +147,9 @@ Repeat the following tasks in the `forever` loop:
 
 | Parameter | Example value | Meaning | Adjustment guidance |
 | --- | ---: | --- | --- |
-| Card data method | To be verified on the device | Choose according to the actual module, card type, and program | UID mapping or a writable data area |
-| Gate positions and hold time | To be verified on the device | Keep hands away from the movement area | Determine from the mechanism and classroom needs |
-| Keeping the count after restart | To be verified on the device | Retaining counts after restart requires a separate design | Use a runtime variable in the basic version |
+| Card data method | Set for the activity | Choose according to the actual module, card type, and program | UID mapping or a writable data area |
+| Gate positions and hold time | Set for the activity | Keep hands away from the movement area | Determine from the mechanism and classroom needs |
+| Keeping the count after restart | Set for the activity | Retaining counts after restart requires a separate design | Use a runtime variable in the basic version |
 
 :::note
 The RFID reader provides a card identifier or the contents of a specified data area. The program matches this information to allowed travel information. Once validated, it counts the check-in and opens the gate, then waits for card removal before enabling another scan. Write data only when the actual card and reader/writer support it. A UID is generally used for identification and should not be assumed to be rewritable.
@@ -159,11 +159,17 @@ The RFID reader provides a card identifier or the contents of a specified data a
 Keep clear of pinch points when testing the gate. A card left in place may be counted repeatedly, so verify that the logic waits for card removal before allowing another trigger.
 :::
 
+### Programming steps
+
+1. Initialize check-in count and points to zero and set card-ready to true. Map registered card identifiers to travel modes.
+2. On a new card, match its identifier: increment count and classroom points only for a registered card, then lock card-ready. Unlock only after removal. An optional gate moves once per valid check-in and returns after a safe interval.
+
+
 ## Test and Troubleshoot
 
 After completing the program, test it in the following order:
 
-1. **Startup check**: Connect the device and download the verified program. Check that the initial state and screen labels are correct.
+1. **Startup check**: Connect the device and run the program. Check that the initial state and screen labels are correct.
 2. **Present a valid card and leave it in place**: The count increases only once, and one access sequence completes.
 3. **Remove the card and present it again**: A new count is allowed.
 4. **Use an unknown card**: An unrecognized-card prompt appears; the count does not increase and the gate stays closed.
@@ -175,7 +181,7 @@ If a card is detected but its travel mode is wrong, check the UID mapping, data 
 
 ## Project Demonstration
 
-With a verified program running, the Low-Carbon Travel Check-In Station can demonstrate the following results:
+When the program runs, the Low-Carbon Travel Check-In Station can demonstrate the following results:
 
 - A recognized card increases the counter once and triggers one gate-opening sequence.
 - Removing the card allows the next presentation to be counted.

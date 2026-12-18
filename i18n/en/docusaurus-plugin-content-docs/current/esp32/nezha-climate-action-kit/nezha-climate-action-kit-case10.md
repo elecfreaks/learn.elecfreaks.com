@@ -9,7 +9,7 @@ sidebar_position: 11
 :::note
 The target configuration uses temperature/humidity, onboard light, RFID, one shade motor and an independent fan. Check ports, power and safe travel first; thresholds, angles, program and build images await hardware verification. Count another card event only after removal.
 
-Build images, wiring, exact blocks and a tested project are pending physical verification. See [board setup](../nezha-for-esp32-board/index.md).
+See [board setup](../nezha-for-esp32-board/index.md) for connection and programming instructions.
 :::
 
 ## Project Introduction
@@ -174,6 +174,13 @@ Use relative light readings for comparison; calibration is required before repor
 :::caution
 A card held in place must not be counted again. Verify card-removal detection on hardware.
 :::
+
+### Programming steps
+
+1. Initialize fan state, shade state, trip count, and card-ready; stop the fan and record the shade's starting position.
+2. In each loop, read temperature and light. Start the fan at 26°C and stop below it; select the shade target using the classroom light threshold and move only when the target changes.
+3. Count a new RFID card once, lock card-ready, and unlock on removal. Refresh the display without blocking the fan and shade checks.
+
 
 ## Test and Troubleshoot
 

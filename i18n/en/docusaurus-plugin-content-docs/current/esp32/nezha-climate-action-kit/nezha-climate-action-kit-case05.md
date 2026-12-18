@@ -9,7 +9,7 @@ sidebar_position: 6
 :::note
 Use hysteresis as the main rule: start at an adjustable upper temperature threshold and stop at a lower threshold; retain the previous state between them. Verify thresholds and connections on hardware. The fan circulates air and does not guarantee lower ambient temperature.
 
-Build images, wiring, exact blocks and a tested project are pending physical verification. See [board setup](../nezha-for-esp32-board/index.md).
+See [board setup](../nezha-for-esp32-board/index.md) for connection and programming instructions.
 :::
 
 ## Project Introduction
@@ -138,9 +138,9 @@ Repeat the following tasks in the `forever` loop:
 
 | Parameter | Example value | Meaning | Adjustment guidance |
 | --- | ---: | --- | --- |
-| Temperature threshold | To be verified on the device | Temporarily change the threshold to test branches without heating the device | Choose a value that is easy to test at room temperature |
-| Sampling interval | To be verified on the device | Confirm using the module documentation | Do not sample faster than the sensor's supported update rate |
-| Fan output value | To be verified on the device | Direction, speed range, and connection depend on the actual program | Set according to module support |
+| Temperature threshold | Set for the activity | Temporarily change the threshold to test branches without heating the device | Choose a value that is easy to test at room temperature |
+| Sampling interval | Set for the activity | Confirm using the module documentation | Do not sample faster than the sensor's supported update rate |
+| Fan output value | Set for the activity | Direction, speed range, and connection depend on the actual program | Set according to module support |
 
 :::note
 The temperature and humidity sensor provides a temperature reading. The program compares it with the threshold and sends fan control commands. This project uses temperature for control; humidity can be displayed or used in later extensions. The threshold is a classroom setting, not a human health or public-building control standard.
@@ -150,11 +150,17 @@ The temperature and humidity sensor provides a temperature reading. The program 
 Leave clearance around the fan blades and keep fingers, hair, and cables away from the rotation area. Test on/off behavior by changing the threshold; there is no need to heat the device.
 :::
 
+### Programming steps
+
+1. Create temperature, fan state, start threshold, and lower stop threshold variables; stop the fan at startup.
+2. Start the fan at the upper threshold, stop it at the lower threshold, and retain its previous state between them. Display the reading and state; stop the fan and show a connection prompt if reading fails.
+
+
 ## Test and Troubleshoot
 
 After completing the program, test it in the following order:
 
-1. **Startup check**: Connect the device and download the verified program. Check that the initial state and screen labels are correct.
+1. **Startup check**: Connect the device and run the program. Check that the initial state and screen labels are correct.
 2. **Set the threshold above the current room temperature**: The fan stops.
 3. **Set the threshold below the current room temperature**: The fan starts, and the displayed status matches the output.
 4. **Restore the intended threshold and observe**: Record switching behavior and stop the fan when testing ends.
@@ -166,7 +172,7 @@ If the fan repeatedly switches on and off, increase the decision interval or use
 
 ## Project Demonstration
 
-With a verified program running, the Automatic Cooling Fan can demonstrate the following results:
+When the program runs, the Automatic Cooling Fan can demonstrate the following results:
 
 - The fan stays off when the temperature is at or below the threshold.
 - The fan starts when the temperature rises above the threshold, and the screen shows the matching status.

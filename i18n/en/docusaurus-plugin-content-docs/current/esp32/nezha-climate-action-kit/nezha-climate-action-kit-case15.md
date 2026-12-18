@@ -75,9 +75,16 @@ Use blocks to read the water level, detect and read RFID cards, and control the 
 | Request allowance | Teacher-defined | State the rule for each request type |
 | Pointer angles | To be checked | Confirm travel, direction, and reset position |
 
+### Programming steps
+
+1. Initialize water-level state, virtual budget, request count, and card-ready; place the pointer at a safe starting position and set level boundaries from sensor readings.
+2. Process a newly presented registered card once and unlock after removal. Low water rejects requests; normal allows greening; sufficient allows both greening and road cleaning; high water displays a warning.
+3. Check the budget before approval. Only an approved request deducts its virtual allocation, increments the count, and moves the pointer to the selected task and back.
+
+
 ## Results and Tests
 
-Expected behavior, pending physical verification: Check low rejection, normal gardening only, both tasks at sufficient level, excessive-level warning, no repeat deduction while held and rejection when budget is insufficient.
+Check the following behavior: Check low rejection, normal gardening only, both tasks at sufficient level, excessive-level warning, no repeat deduction while held and rejection when budget is insufficient.
 
 ## Project Demonstration
 
@@ -105,5 +112,5 @@ Check sensor position, orientation, selected port, and its module instructions. 
 Track card removal: process a presented card once, then allow another request only after the card is no longer detected.
 
 :::note
-Building instructions, wiring images, photos and a tested MicroBlocks project are pending. Verify interfaces, sensor values and motor travel on hardware before classroom use.
+Check interfaces, sensor values and motor travel before classroom use.
 :::

@@ -63,7 +63,7 @@ Follow the [Nezha For ESP32 Board setup](../nezha-for-esp32-board/index.md) for 
 
 Smooth successive UV readings, classify them into adjustable low, medium and high teaching bands, and map each band to a motor angle within safe limits. Display the same level and prompt above the teaching threshold. Add hysteresis or a stability period to reduce pointer jitter. Use standard UVI categories only if the sensor is confirmed to provide calibrated UV Index; otherwise use relative readings. Guidance is for classroom learning, not professional health or safety assessment.
 
-These are design steps, not verified MicroBlocks code. Adjust thresholds and timing for the classroom; they are not product specifications.
+Adjust thresholds and timing for the classroom; they are not product specifications.
 
 ### Initialization and Response
 
@@ -79,9 +79,15 @@ Use the UV sensor reading block to observe relative levels. Its reading is not n
 
 See [Case 13 programming blocks](./index.mdx#case-13-code) for the block functions used in this project.
 
+### Programming steps
+
+1. Create UV reading, average, level, and current-level variables. Choose two relative level boundaries from observations and determine safe pointer positions.
+2. Average several samples or require a stable reading, then classify low, medium, or high. Add hysteresis near the boundaries. Move the pointer only when the level changes and show the reading and relative level.
+
+
 ## Results and Tests
 
-Expected behavior, pending physical verification: Try low, medium and high inputs and check pointer/display agreement, stability around boundaries and safe motor limits.
+Check the following behavior: Try low, medium and high inputs and check pointer/display agreement, stability around boundaries and safe motor limits.
 
 ## Project Demonstration
 
@@ -109,5 +115,5 @@ Check the update interval, add smoothing or a stability check, and use different
 The local block definition reports a UV sensor value from 0 to 15 but does not establish calibration to UVI. Report relative levels unless verified calibration documentation is available.
 
 :::note
-Building instructions, wiring images, photos and a tested MicroBlocks project are pending. Verify interfaces, sensor values and motor travel on hardware before classroom use.
+Check interfaces, sensor values and motor travel before classroom use.
 :::

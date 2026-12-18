@@ -9,7 +9,7 @@ sidebar_position: 5
 :::note
 Connect the kit temperature/humidity sensor as well and display and log it with relative onboard light readings to SmartIoT. Port, blocks and upload fields require verification. Continue local display offline; never hard-code Wi-Fi passwords or keys.
 
-Build images, wiring, exact blocks and a tested project are pending physical verification. See [board setup](../nezha-for-esp32-board/index.md).
+See [board setup](../nezha-for-esp32-board/index.md) for connection and programming instructions.
 :::
 
 ## Project Introduction
@@ -150,19 +150,25 @@ Repeat the following tasks in the `forever` loop:
 
 | Parameter | Example value | Meaning | Adjustment guidance |
 | --- | ---: | --- | --- |
-| Local sampling interval | To be verified on the device | May differ from the upload interval | Set according to observation needs |
-| Upload interval | To be verified on the device | Start with a lower frequency in class | Follow the platform's rate limits |
-| Fields and units | To be verified on the device | Relative light and sound readings are uncalibrated | Match each platform field and unit explicitly |
+| Local sampling interval | Set for the activity | May differ from the upload interval | Set according to observation needs |
+| Upload interval | Set for the activity | Start with a lower frequency in class | Follow the platform's rate limits |
+| Fields and units | Set for the activity | Relative light and sound readings are uncalibrated | Match each platform field and unit explicitly |
 
 :::note
 Record relative light and sound readings without calibrated units. Map verified fields to SmartIoT; check the current library and platform instructions for authentication and upload intervals.
 :::
 
+### Programming steps
+
+1. Create platform fields and variables for temperature, humidity, and light, plus a last-upload time. Configure the network connection.
+2. Repeatedly sample and display the three values. When connected and the upload interval has elapsed, send the readings to their matching fields and update the last-upload time. Continue local display while offline.
+
+
 ## Test and Troubleshoot
 
 After completing the program, test it in the following order:
 
-1. **Startup check**: Connect the device and download the verified program. Check that the initial state and screen labels are correct.
+1. **Startup check**: Connect the device and run the program. Check that the initial state and screen labels are correct.
 2. **Change the lighting after connecting successfully**: Local values change, followed by corresponding platform records.
 3. **Compare the three fields**: Each field has the correct name, data type, and sensor reading.
 4. **Temporarily disconnect and restore the network**: The local display continues, offline status is indicated, and uploads resume after reconnection.
@@ -174,7 +180,7 @@ If a graph looks unexpected or shows the wrong sensor, upload known test values 
 
 ## Project Demonstration
 
-With a verified program running, the IoT Urban Microclimate Dashboard can demonstrate the following results:
+When the program runs, the IoT Urban Microclimate Dashboard can demonstrate the following results:
 
 - Changing the light produces a local reading followed by a corresponding record on the dashboard.
 - Each dashboard field shows the correct sensor value and label.

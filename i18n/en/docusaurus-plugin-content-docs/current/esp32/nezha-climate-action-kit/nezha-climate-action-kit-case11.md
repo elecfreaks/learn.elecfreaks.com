@@ -9,7 +9,7 @@ sidebar_position: 12
 :::note
 The target vehicle uses two drive motors plus temperature/humidity and UV sensors. Stop and allow readings to settle; record place, time, temperature, humidity and relative UV, optionally light or an upload. Verify ports, power and blocks. A single short measurement cannot prove an urban heat island.
 
-Build images, wiring, exact blocks and a tested project are pending physical verification. See [board setup](../nezha-for-esp32-board/index.md).
+See [board setup](../nezha-for-esp32-board/index.md) for connection and programming instructions.
 :::
 
 ## Project Introduction
@@ -151,9 +151,9 @@ Repeat the following tasks in the `forever` loop:
 
 | Parameter | Example value | Meaning | Adjustment guidance |
 | --- | ---: | --- | --- |
-| Travel speed | To be verified on the device | Test turning and stopping separately first | Start testing at low speed |
-| Time for the sensor to settle | To be verified on the device | Do not specify an unverified universal wait time | Judge by stable readings and sensor response |
-| Sampling strategy | To be verified on the device | Minimize the time difference between measurements at different locations | Repeat measurements at the same position and height |
+| Travel speed | Set for the activity | Test turning and stopping separately first | Start testing at low speed |
+| Time for the sensor to settle | Set for the activity | Do not specify an unverified universal wait time | Judge by stable readings and sensor response |
+| Sampling strategy | Set for the activity | Minimize the time difference between measurements at different locations | Repeat measurements at the same position and height |
 
 :::note
 The vehicle provides movement while the sensors collect data. The temperature and humidity probe needs time to adjust to its surroundings, so stop and wait for readings to stabilize before recording. Relative light and UV readings are uncalibrated; heat sources on the vehicle, sunlight, and sampling time affect comparisons. Temperature and humidity measurements describe the air near the sensor, not the ground surface temperature.
@@ -163,11 +163,17 @@ The vehicle provides movement while the sensors collect data. The temperature an
 First verify turning and stopping at low speed, then enter a level test area. Outdoor activities must be supervised by a teacher and kept away from roads, steps, and water.
 :::
 
+### Programming steps
+
+1. Initialize location number, stage, sensor variables, and stopped drive motors.
+2. Drive slowly to a measurement point, stop, and allow the sensor readings to settle. Record temperature, humidity, light, UV, location, and time. Increment the location number before moving to the next point; stop after the final point.
+
+
 ## Test and Troubleshoot
 
 After completing the program, test it in the following order:
 
-1. **Startup check**: Connect the device and download the verified program. Check that the initial state and screen labels are correct.
+1. **Startup check**: Connect the device and run the program. Check that the initial state and screen labels are correct.
 2. **Raise the wheels off the ground or use a safe test area**: Verify correct forward movement, turning, and stopping.
 3. **Take repeated measurements at one location**: Record only after readings stabilize and describe the range of variation.
 4. **Compare sunlight and shade, then repeat**: Use the same method and record influencing factors rather than comparing single numbers alone.
@@ -179,7 +185,7 @@ If the vehicle moves in the wrong direction, check left and right motor wiring a
 
 ## Project Demonstration
 
-With a verified program running, the Urban Heat Island Explorer can demonstrate the following results:
+When the program runs, the Urban Heat Island Explorer can demonstrate the following results:
 
 - The vehicle moves, turns, and stops as intended in the designated test area.
 - At each sampling stop, students wait for stable readings before recording the location, time, temperature, humidity, and light.

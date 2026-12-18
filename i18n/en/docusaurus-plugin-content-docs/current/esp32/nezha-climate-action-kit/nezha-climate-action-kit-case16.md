@@ -10,7 +10,7 @@ sidebar_position: 17
 :::note
 Case 16 also includes relative UV readings. Demonstrate in stages according to ports, motor count, bus addresses, power and library support; verify local display, warnings, responses and SmartIoT upload individually.
 
-Build images, wiring, exact blocks and a tested project are pending physical verification. See [board setup](../nezha-for-esp32-board/index.md).
+See [board setup](../nezha-for-esp32-board/index.md) for connection and programming instructions.
 :::
 
 ## Project Introduction
@@ -156,10 +156,10 @@ Repeat the following tasks in the `forever` loop:
 
 | Parameter | Example value | Meaning | Adjustment guidance |
 | --- | ---: | --- | --- |
-| Temperature, illuminance, water-level, and orientation thresholds | To be verified on the device | Use uncalibrated relative light readings; recalibrate after mechanical or mounting changes | Start from verified subprojects and measure again |
-| Actuator priorities | To be verified on the device | Define rules for the final model and program | Warnings take priority over ordinary interactions, as a suggested approach |
-| Sampling, movement, and upload intervals | To be verified on the device | Stay within module and platform support | Set separately |
-| Motor targets and power configuration | To be verified on the device | Do not specify fixed ports or angles before verification | Confirm using the actual complete system |
+| Temperature, illuminance, water-level, and orientation thresholds | Set for the activity | Use uncalibrated relative light readings; recalibrate after mechanical or mounting changes | Start from verified subprojects and measure again |
+| Actuator priorities | Set for the activity | Define rules for the final model and program | Warnings take priority over ordinary interactions, as a suggested approach |
+| Sampling, movement, and upload intervals | Set for the activity | Stay within module and platform support | Set separately |
+| Motor targets and power configuration | Set for the activity | Do not specify fixed ports or angles before verification | Confirm using the actual complete system |
 
 :::note
 Use relative light readings for shading, and integrate the other inputs and outputs only after checking interfaces, power and library support.
@@ -169,11 +169,17 @@ Use relative light readings for shading, and integrate the other inputs and outp
 Verify available connections, bus addresses, and power capacity before adding modules gradually. Keep the water experiment area isolated from the controller and power supply, and check priorities for shared actuators.
 :::
 
+### Programming steps
+
+1. Initialize separate sensor, card, actuator-state, threshold, and timing variables. Stop the fan and set moving mechanisms to safe states at startup.
+2. Sample each input on its own schedule and move actuators only when their targets change. Lock card processing until removal. If a warning and check-in share a gate, give the warning priority and suspend access. Continue local monitoring offline and stop the affected automatic action if its input fails.
+
+
 ## Test and Troubleshoot
 
 After completing the program, test it in the following order:
 
-1. **Startup check**: Connect the device and download the verified program. Check that the initial state and screen labels are correct.
+1. **Startup check**: Connect the device and run the program. Check that the initial state and screen labels are correct.
 2. **Trigger temperature, light, and card conditions individually**: Each subsystem runs independently, with states matching actions.
 3. **Simulate intense light and high temperature together**: Both the shade and fan respond, and the screen continues updating.
 4. **Scan a card during a warning**: Shared actuators follow the agreed priorities and are not overridden by ordinary events.
@@ -189,7 +195,7 @@ If one motor moves back and forth, check whether several subtasks control it sim
 
 ## Project Demonstration
 
-With a verified program running, the Urban Climate Safety Station can demonstrate the following results:
+When the program runs, the Urban Climate Safety Station can demonstrate the following results:
 
 - Each tested subsystem responds to its own input with the expected screen status and action.
 - The fan and shade respond together while the display keeps updating.

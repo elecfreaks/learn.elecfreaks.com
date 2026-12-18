@@ -9,7 +9,7 @@ sidebar_position: 9
 :::note
 At the teaching threshold close the simulated road and warn; reopen after water recedes or a button confirmation. Verify the selected rule and motor limits. This model is not flood protection equipment.
 
-Build images, wiring, exact blocks and a tested project are pending physical verification. See [board setup](../nezha-for-esp32-board/index.md).
+See [board setup](../nezha-for-esp32-board/index.md) for connection and programming instructions.
 :::
 
 ## Project Introduction
@@ -145,9 +145,9 @@ Repeat the following tasks in the `forever` loop:
 
 | Parameter | Example value | Meaning | Adjustment guidance |
 | --- | ---: | --- | --- |
-| Water level threshold | To be verified on the device | Do not assume a direct correspondence to centimeters | Determine from measured dry and wet readings |
-| Warning / reset position | To be verified on the device | Clearly distinguish its meaning from an access gate's states | Calibrate using the model |
-| Audible reminder frequency | To be verified on the device | Avoid continuous high-frequency reminders | Set according to classroom needs |
+| Water level threshold | Set for the activity | Do not assume a direct correspondence to centimeters | Determine from measured dry and wet readings |
+| Warning / reset position | Set for the activity | Clearly distinguish its meaning from an access gate's states | Calibrate using the model |
+| Audible reminder frequency | Set for the activity | Avoid continuous high-frequency reminders | Set according to classroom needs |
 
 :::note
 The sensor output changes with water contact, and the program compares the reading with an experimentally determined threshold. Readings may not convert directly to centimeters. The basic model enters the warning state above the threshold and resets below it. Real road closures require more information and human management; this model is for teaching demonstrations only.
@@ -157,11 +157,17 @@ The sensor output changes with water contact, and the program compares the readi
 Only let the approved water-contact part of the sensor touch the water. Keep the controller, power supply, and wiring dry. The warning state should clearly mean no passage.
 :::
 
+### Programming steps
+
+1. Record dry and wet readings to choose the warning threshold and comparison direction. Initialize the warning state and the barrier's safe starting position.
+2. Repeatedly read the sensor and choose normal or warning. Move the barrier only when the state changes, then stop the motor. Display the reading and state; separate entry and recovery thresholds can reduce repeated movement.
+
+
 ## Test and Troubleshoot
 
 After completing the program, test it in the following order:
 
-1. **Startup check**: Connect the device and download the verified program. Check that the initial state and screen labels are correct.
+1. **Startup check**: Connect the device and run the program. Check that the initial state and screen labels are correct.
 2. **Keep the sensing section dry**: The display shows normal status and the warning barrier stays in its reset position.
 3. **Gradually increase the approved section's water contact area**: The barrier moves and a reminder appears when warning conditions are met.
 4. **Dry and reposition the sensor**: Record reset behavior; switch off and clean up after testing.
@@ -173,7 +179,7 @@ If water conditions change without a response, check the sensing area, compatibl
 
 ## Project Demonstration
 
-With a verified program running, the Flood Warning Gate can demonstrate the following results:
+When the program runs, the Flood Warning Gate can demonstrate the following results:
 
 - With the sensing section dry, the display shows normal status and the barrier stays in its reset position.
 - When water contact produces a reading above the threshold, the barrier moves to its warning position and the model displays a warning.

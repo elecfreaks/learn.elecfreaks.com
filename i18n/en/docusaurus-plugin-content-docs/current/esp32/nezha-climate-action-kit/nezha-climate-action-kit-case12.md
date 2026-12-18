@@ -60,7 +60,7 @@ Follow the [Nezha For ESP32 Board setup](../nezha-for-esp32-board/index.md) for 
 
 Read relative light and use two adjustable thresholds with hysteresis for day/night. Day takes priority: turn lighting off and clear the timer. At night use a low state; a new card event after removal starts high state and a deadline. Use non-blocking timing to return to low; a card left in place must not refresh the timer. If RGB brightness control is unavailable, distinguish low and high with colors or the screen. Display state and remaining time.
 
-These are program-design steps, not a verified MicroBlocks project. The RFID library provides card-detection and data-reading blocks; the remove-before-retrigger behavior must be implemented and tested in the project.
+The RFID library provides card-detection and data-reading blocks; the remove-before-retrigger behavior must be implemented and tested in the project.
 
 ### Initialization and State Logic
 
@@ -76,9 +76,15 @@ If onboard RGB does not support brightness control, use different colors or scre
 
 See [Case 12 programming blocks](./index.mdx#case-12-code) for the block functions used in this project.
 
+### Programming steps
+
+1. Initialize day/night, lighting, card-ready, and boost-deadline variables. Choose separate day and night thresholds from local light readings.
+2. In daylight turn lighting off and clear the timer; at night use base lighting. On a new card, set the deadline to current time plus boost duration and lock card-ready until removal. Restore base lighting when the deadline expires.
+
+
 ## Results and Tests
 
-Expected behavior, pending physical verification: Check off in bright light, low in darkness, high on a new card, no refresh while held, timeout to low, and immediate off when bright again.
+Check the following behavior: Check off in bright light, low in darkness, high on a new card, no refresh while held, timeout to low, and immediate off when bright again.
 
 ## Project Demonstration
 
@@ -106,5 +112,5 @@ Test the RFID sensor and card independently, then check whether the program read
 Increase the gap between the day and night thresholds or add a stability interval, then repeat the boundary test.
 
 :::note
-Building instructions, wiring images, photos and a tested MicroBlocks project are pending. Verify interfaces, sensor values and motor travel on hardware before classroom use.
+Check interfaces, sensor values and motor travel before classroom use.
 :::

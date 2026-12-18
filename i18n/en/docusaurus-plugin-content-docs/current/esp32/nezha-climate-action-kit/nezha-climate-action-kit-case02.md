@@ -9,7 +9,7 @@ sidebar_position: 3
 :::note
 Record relative sound intensity only, not personal speech. Uncalibrated readings are not sound-pressure measurements.
 
-Build images, wiring, exact blocks and a tested project are pending physical verification. See [board setup](../nezha-for-esp32-board/index.md).
+See [board setup](../nezha-for-esp32-board/index.md) for connection and programming instructions.
 :::
 
 ## Project Introduction
@@ -140,18 +140,24 @@ Repeat the following tasks in the `forever` loop:
 
 | Parameter | Example value | Meaning | Adjustment guidance |
 | --- | ---: | --- | --- |
-| Sound threshold | To be verified on the device | Estimated noise varies with the environment, distance, and installation | Measure before choosing a threshold |
-| Reminder interval | To be verified on the device | Add a cooldown for audible reminders to reduce self-triggering | Adjust based on classroom results |
+| Sound threshold | Set for the activity | Estimated noise varies with the environment, distance, and installation | Measure before choosing a threshold |
+| Reminder interval | Set for the activity | Add a cooldown for audible reminders to reduce self-triggering | Adjust based on classroom results |
 
 :::note
 The onboard microphone provides relative sound readings for comparison and threshold prompts. Do not record personal speech; the readings are not calibrated sound pressure measurements.
 :::
 
+### Programming steps
+
+1. Create sound-reading and threshold variables. Observe readings in a quiet room and during conversation to choose a threshold.
+2. Repeatedly read and display the relative sound value; show a quiet reminder above the threshold and normal status otherwise. If using a sound alert, limit its frequency to avoid triggering the microphone again.
+
+
 ## Test and Troubleshoot
 
 After completing the program, test it in the following order:
 
-1. **Startup check**: Connect the device and download the verified program. Check that the initial state and screen labels are correct.
+1. **Startup check**: Connect the device and run the program. Check that the initial state and screen labels are correct.
 2. **Stay quiet, then talk normally**: Readings change, and the status changes accordingly when the threshold is appropriate.
 3. **Change the distance to the sound source**: Record how distance affects readings.
 4. **Make a continuous sound, then return to quiet**: The reminder clears without repeatedly triggering itself.
@@ -163,7 +169,7 @@ If tapping the table produces abnormal readings, isolate the model from the vibr
 
 ## Project Demonstration
 
-With a verified program running, the Urban Noise Monitor can demonstrate the following results:
+When the program runs, the Urban Noise Monitor can demonstrate the following results:
 
 - The screen shows an estimated noise level and a normal or reminder status.
 - Changing the distance to the same sound source produces readings that students can compare.

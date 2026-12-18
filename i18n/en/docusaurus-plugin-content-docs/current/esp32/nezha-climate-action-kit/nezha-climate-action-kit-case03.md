@@ -9,7 +9,7 @@ sidebar_position: 4
 :::note
 Compare static tilt only if firmware provides usable orientation or tilt data; angular velocity alone cannot determine static tilt. This model is not a building safety device.
 
-Build images, wiring, exact blocks and a tested project are pending physical verification. See [board setup](../nezha-for-esp32-board/index.md).
+See [board setup](../nezha-for-esp32-board/index.md) for connection and programming instructions.
 :::
 
 ## Project Introduction
@@ -140,9 +140,9 @@ Repeat the following tasks in the `forever` loop:
 
 | Parameter | Example value | Meaning | Adjustment guidance |
 | --- | ---: | --- | --- |
-| Detection axis | To be verified on the device | First verify by tilting in each direction | Determined by the controller's mounting direction |
-| Tilt threshold | To be verified on the device | An angle-based method requires confirming that the block outputs an angle | Set through model and classroom testing |
-| Reference orientation | To be verified on the device | Reset after changing the controller's mounting position | Record while upright and still |
+| Detection axis | Set for the activity | First verify by tilting in each direction | Determined by the controller's mounting direction |
+| Tilt threshold | Set for the activity | An angle-based method requires confirming that the block outputs an angle | Set through model and classroom testing |
+| Reference orientation | Set for the activity | Reset after changing the controller's mounting position | Record while upright and still |
 
 :::note
 Available outputs from the onboard orientation sensor depend on the extension library. If pitch or roll angles are available, compare the current angle with the upright reference. If only acceleration or other data is provided, choose an appropriate method according to the module documentation. A gyroscope reports angular velocity, or how fast an object rotates. This alone cannot identify a tilt when the object is held still.
@@ -152,11 +152,17 @@ Available outputs from the onboard orientation sensor depend on the extension li
 Support the model by hand during testing and tilt it slowly through small angles to prevent falls. Do not use this classroom model to assess the safety of real buildings.
 :::
 
+### Programming steps
+
+1. With the tower upright and still, save a baseline from an available orientation output. Create variables for the current reading, deviation, and threshold.
+2. Repeatedly calculate the absolute difference between the current reading and baseline. Display a tilt warning above the threshold and stable otherwise; reset the baseline if the controller is remounted.
+
+
 ## Test and Troubleshoot
 
 After completing the program, test it in the following order:
 
-1. **Startup check**: Connect the device and download the verified program. Check that the initial state and screen labels are correct.
+1. **Startup check**: Connect the device and run the program. Check that the initial state and screen labels are correct.
 2. **Place the model upright**: The display shows normal status, and readings remain close to the reference.
 3. **Slowly tilt in the selected direction, then return upright**: A reminder appears above the threshold and clears when upright.
 4. **Tilt in another direction**: Verify which directions the current method covers and record blind spots.
@@ -168,7 +174,7 @@ If tilt in one direction does not trigger an alarm, check the detection axis; ad
 
 ## Project Demonstration
 
-With a verified program running, the Tilt-Alert Weather Tower can demonstrate the following results:
+When the program runs, the Tilt-Alert Weather Tower can demonstrate the following results:
 
 - The tower shows a normal status while upright, with readings close to the saved reference.
 - Tilting in the selected direction beyond the threshold produces a warning; returning upright clears it.

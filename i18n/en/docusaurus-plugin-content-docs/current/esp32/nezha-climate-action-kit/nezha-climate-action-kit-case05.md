@@ -163,6 +163,8 @@ When the program runs, the Automatic Cooling Fan can demonstrate the following r
 - The fan starts when the temperature rises above the threshold, and the screen shows the matching status.
 - Students can compare switching behavior with different thresholds and stop the fan after the demonstration.
 
+![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-case05-001.gif)
+
 <!-- Image placeholder: project in operation or animated demonstration -->
 <!-- Suggested filename: ./images/automatic-cooling-fan-demo.gif -->
 

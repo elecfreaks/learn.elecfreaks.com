@@ -14,15 +14,15 @@ __方法一：SmartoIot平台烧录(本方法仅测试版使用，推荐使用�
 
 - 步骤二：连接电脑与哪吒ESP32主控之后，点击页面右上角连接，并选中对应的串口
 
-  <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/images/nezha-esp32-board-firmware-burning-001.png" width="800">
+  <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/images/nezha-esp32-board-firmware-burning-001.png" width="800"/>
 
 - 步骤三：在“选择设备能力”一栏**选择所需固件**（Microblocks图形编程/Micropython编程),点击**烧录**
 
-  <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/images/nezha-esp32-board-firmware-burning-002.png" width="800">
+  <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/images/nezha-esp32-board-firmware-burning-002.png" width="800"/>
 
 - 步骤四：等待固件烧录完成提示
 
-  <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/images/nezha-esp32-board-firmware-burning-003.png" width="800">
+  <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/images/nezha-esp32-board-firmware-burning-003.png" width="800"/>
 
 - 步骤五：断开连接，重启哪吒ESP32主控盒
 

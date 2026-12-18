@@ -6,12 +6,6 @@ sidebar_position: 4
 
 # Case 03: Tilt-Alert Weather Tower
 
-:::note
-Compare static tilt only if firmware provides usable orientation or tilt data; angular velocity alone cannot determine static tilt. This model is not a building safety device.
-
-See [board setup](../nezha-for-esp32-board/index.md) for connection and programming instructions.
-:::
-
 ## Project Introduction
 
 How can tilt be detected promptly when a small weather tower is bumped or its base becomes unstable? This project builds a weather tower model and uses the onboard orientation sensor of **Nezha ESP32** to detect orientation changes. When tilt in the selected direction exceeds a threshold, the screen shows a warning, optionally accompanied by sound. By adjusting the base and alarm conditions, students learn about orientation sensing and model stability.
@@ -46,7 +40,7 @@ After completing this project, students will be able to:
 
 ## Lesson Starter
 
-Show a block tower with a narrow base and ask students to predict which direction it is most likely to fall. Discuss whether orientation changes can reveal a problem before the tower falls. This project only simulates a tilt warning; it is not a safety monitoring device for real buildings.
+Show a block tower with a narrow base and ask students to predict which direction it is most likely to fall. Discuss whether orientation changes can reveal a problem before the tower falls.
 
 In this lesson, we will act as urban environment designers, build the Tilt-Alert Weather Tower, and test our design through real observations.
 
@@ -84,9 +78,7 @@ Turn off the power, then connect the modules as shown below:
 | Onboard orientation sensor | Onboard; output fields depend on the extension library | Read orientation or tilt-related data |
 | Onboard screen / optional speaker | Onboard; no external connection required | Display safety status / reminders |
 
-:::tip
 Onboard functions require no external wiring. For external modules, confirm compatible ports against the final program; for IIC modules, also check the bus addresses. Align connectors correctly, and do not connect or disconnect modules while the device is powered on.
-:::
 
 <!-- Image placeholder: hardware wiring diagram -->
 <!-- Suggested filename: ./images/tilt-safety-weather-tower-wiring.png -->
@@ -144,19 +136,12 @@ Repeat the following tasks in the `forever` loop:
 | Tilt threshold | Set for the activity | An angle-based method requires confirming that the block outputs an angle | Set through model and classroom testing |
 | Reference orientation | Set for the activity | Reset after changing the controller's mounting position | Record while upright and still |
 
-:::note
-Available outputs from the onboard orientation sensor depend on the extension library. If pitch or roll angles are available, compare the current angle with the upright reference. If only acceleration or other data is provided, choose an appropriate method according to the module documentation. A gyroscope reports angular velocity, or how fast an object rotates. This alone cannot identify a tilt when the object is held still.
-:::
-
-:::caution
 Support the model by hand during testing and tilt it slowly through small angles to prevent falls. Do not use this classroom model to assess the safety of real buildings.
-:::
 
 ### Programming steps
 
 1. With the tower upright and still, save a baseline from an available orientation output. Create variables for the current reading, deviation, and threshold.
 2. Repeatedly calculate the absolute difference between the current reading and baseline. Display a tilt warning above the threshold and stable otherwise; reset the baseline if the controller is remounted.
-
 
 ## Test and Troubleshoot
 

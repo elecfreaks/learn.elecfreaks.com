@@ -6,12 +6,6 @@ sidebar_position: 7
 
 # Case 06: Smart Shade Station
 
-:::note
-Use onboard light to control the shade, moving only on state changes. Verify safe extended and retracted endpoints. This is not the UV classification dial.
-
-See [board setup](../nezha-for-esp32-board/index.md) for connection and programming instructions.
-:::
-
 ## Project Introduction
 
 Can a shade in a public rest area extend automatically as light conditions change? This project uses the onboard light sensor of **Nezha ESP32** to detect ambient brightness and controls a motor to extend or retract a shade. Students combine sensor-based decisions with mechanical movement to explore the design of an automatic shading model.
@@ -85,9 +79,7 @@ Turn off the power, then connect the modules as shown below:
 | Onboard light sensor | Onboard; no external connection required | Detect ambient brightness |
 | Shade motor | Compatible motor connection and angle / limit method to be confirmed | Extend and retract the shade |
 
-:::tip
 Onboard functions require no external wiring. For external modules, confirm compatible ports against the final program; for IIC modules, also check the bus addresses. Align connectors correctly, and do not connect or disconnect modules while the device is powered on.
-:::
 
 <!-- Image placeholder: hardware wiring diagram -->
 <!-- Suggested filename: ./images/smart-shading-station-wiring.png -->
@@ -145,19 +137,12 @@ Repeat the following tasks in the `forever` loop:
 | Extended / retracted endpoints | Set for the activity | Do not specify fixed angles before the actual program is available | Calibrate using the physical mechanism |
 | Movement speed | Set for the activity | Avoid stalling and pinching | Start testing at low speed |
 
-:::note
-Compare relative light readings with a classroom threshold; move the motor only on state changes and verify safe travel limits.
-:::
-
-:::caution
 First calibrate the mechanical zero position and travel at low speed. Confirm that the shade cannot strike its stops or pinch cables before running automatic control.
-:::
 
 ### Programming steps
 
 1. Create light, target-state, and current-state variables. Determine safe extended and retracted positions at low speed.
 2. Read light and choose the target state using classroom-measured thresholds. Move the motor only when the target changes; stop at the appropriate position and update the display.
-
 
 ## Test and Troubleshoot
 

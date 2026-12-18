@@ -6,12 +6,6 @@ sidebar_position: 6
 
 # Case 05: Automatic Cooling Fan
 
-:::note
-Use hysteresis as the main rule: start at an adjustable upper temperature threshold and stop at a lower threshold; retain the previous state between them. Verify thresholds and connections on hardware. The fan circulates air and does not guarantee lower ambient temperature.
-
-See [board setup](../nezha-for-esp32-board/index.md) for connection and programming instructions.
-:::
-
 ## Project Introduction
 
 Can a fan run automatically when needed in hot weather? This project reads ambient temperature with a temperature and humidity sensor. **Nezha ESP32** determines whether the reading exceeds a threshold and switches the fan on or off. By adjusting the threshold and comparing operating states, students learn the automatic control process of sensing, deciding, and acting.
@@ -86,9 +80,7 @@ Turn off the power, then connect the modules as shown below:
 | Temperature and humidity sensor | Select a compatible connection for the module type; port to be confirmed | Read temperature and optionally humidity |
 | Fan module | Connect to a compatible output according to the module specifications; port to be confirmed | Switch the fan on and off |
 
-:::tip
 Onboard functions require no external wiring. For external modules, confirm compatible ports against the final program; for IIC modules, also check the bus addresses. Align connectors correctly, and do not connect or disconnect modules while the device is powered on.
-:::
 
 <!-- Image placeholder: hardware wiring diagram -->
 <!-- Suggested filename: ./images/automatic-cooling-fan-wiring.png -->
@@ -142,19 +134,12 @@ Repeat the following tasks in the `forever` loop:
 | Sampling interval | Set for the activity | Confirm using the module documentation | Do not sample faster than the sensor's supported update rate |
 | Fan output value | Set for the activity | Direction, speed range, and connection depend on the actual program | Set according to module support |
 
-:::note
-The temperature and humidity sensor provides a temperature reading. The program compares it with the threshold and sends fan control commands. This project uses temperature for control; humidity can be displayed or used in later extensions. The threshold is a classroom setting, not a human health or public-building control standard.
-:::
-
-:::caution
 Leave clearance around the fan blades and keep fingers, hair, and cables away from the rotation area. Test on/off behavior by changing the threshold; there is no need to heat the device.
-:::
 
 ### Programming steps
 
 1. Create temperature, fan state, start threshold, and lower stop threshold variables; stop the fan at startup.
 2. Start the fan at the upper threshold, stop it at the lower threshold, and retain its previous state between them. Display the reading and state; stop the fan and show a connection prompt if reading fails.
-
 
 ## Test and Troubleshoot
 

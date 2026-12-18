@@ -6,15 +6,9 @@ sidebar_position: 3
 
 # Case 02: Urban Noise Monitor
 
-:::note
-Record relative sound intensity only, not personal speech. Uncalibrated readings are not sound-pressure measurements.
-
-See [board setup](../nezha-for-esp32-board/index.md) for connection and programming instructions.
-:::
-
 ## Project Introduction
 
-The onboard microphone provides relative sound readings for comparison and threshold prompts. Do not record personal speech; the readings are not calibrated sound pressure measurements.
+The onboard microphone provides relative sound readings for comparison and threshold prompts.
 
 Students build, program, and test a model, then use their observations and recorded data to explain how it works. The project connects classroom science with engineering design and invites students to suggest improvements for their school or community.
 
@@ -86,9 +80,7 @@ Turn off the power, then connect the modules as shown below:
 | Onboard screen | Onboard; no external connection required | Display readings and status |
 | Onboard RGB LEDs or speaker | Onboard; block support to be confirmed | Optional status feedback |
 
-:::tip
 Onboard functions require no external wiring. For external modules, confirm compatible ports against the final program; for IIC modules, also check the bus addresses. Align connectors correctly, and do not connect or disconnect modules while the device is powered on.
-:::
 
 <!-- Image placeholder: hardware wiring diagram -->
 <!-- Suggested filename: ./images/urban-sound-observer-wiring.png -->
@@ -143,15 +135,10 @@ Repeat the following tasks in the `forever` loop:
 | Sound threshold | Set for the activity | Estimated noise varies with the environment, distance, and installation | Measure before choosing a threshold |
 | Reminder interval | Set for the activity | Add a cooldown for audible reminders to reduce self-triggering | Adjust based on classroom results |
 
-:::note
-The onboard microphone provides relative sound readings for comparison and threshold prompts. Do not record personal speech; the readings are not calibrated sound pressure measurements.
-:::
-
 ### Programming steps
 
 1. Create sound-reading and threshold variables. Observe readings in a quiet room and during conversation to choose a threshold.
 2. Repeatedly read and display the relative sound value; show a quiet reminder above the threshold and normal status otherwise. If using a sound alert, limit its frequency to avoid triggering the microphone again.
-
 
 ## Test and Troubleshoot
 
@@ -218,7 +205,7 @@ Vibrating objects can produce sound. The microphone converts sound changes into 
 
 ### Why Can the Estimated Noise Level Change?
 
-The onboard microphone provides relative sound readings for comparison and threshold prompts. Do not record personal speech; the readings are not calibrated sound pressure measurements.
+The onboard microphone provides relative sound readings for comparison and threshold prompts.
 
 ### What Is Feedback Interference?
 

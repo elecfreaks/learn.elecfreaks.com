@@ -6,12 +6,6 @@ sidebar_position: 10
 
 # Case 09: Urban Weather Trend Logger
 
-:::note
-The target configuration also includes temperature/humidity and UV sensors. Record pressure, temperature, humidity and relative UV over time; connect in stages if needed and check ports and bus addresses. Do not call unverified UV readings UV Index; pressure changes do not provide a reliable weather forecast.
-
-See [board setup](../nezha-for-esp32-board/index.md) for connection and programming instructions.
-:::
-
 ## Project Introduction
 
 How does air pressure change before and after weather changes? This project samples an air pressure sensor at regular intervals and uploads data to the SmartIoT platform to form a graph. By recording continuously at the same location and observing actual weather, students learn to compare readings over time and support their explanations with evidence.
@@ -38,7 +32,7 @@ Students build, program, and test a model, then use their observations and recor
 
 ## Learning Objectives
 
-**Time series:** readings recorded in time order. A trend describes how they change; it does not guarantee what the weather will do next.
+**Time series:** readings recorded in time order. A trend describes how the readings change over time.
 
 After completing this project, students will be able to:
 
@@ -84,13 +78,11 @@ Turn off the power, then connect the modules as shown below:
 
 | Module | Connection | Function |
 | --- | --- | --- |
-| Temperature/humidity and UV sensors | Compatible ports and bus addresses to be verified | Additional time-series readings |
+| Temperature/humidity and UV sensors | Choose compatible ports and check bus addresses | Additional time-series readings |
 | Air pressure sensor | Connect according to module requirements; connection to be confirmed | Read atmospheric pressure |
 | Wi-Fi / SmartIoT | Fields, authentication, and upload frequency to be configured | Upload and display a time series |
 
-:::tip
 Onboard functions require no external wiring. For external modules, confirm compatible ports against the final program; for IIC modules, also check the bus addresses. Align connectors correctly, and do not connect or disconnect modules while the device is powered on.
-:::
 
 <!-- Image placeholder: hardware wiring diagram -->
 <!-- Suggested filename: ./images/weather-trend-recorder-wiring.png -->
@@ -146,15 +138,10 @@ Repeat the following tasks in the `forever` loop:
 | Recording interval | Set for the activity | Short classroom tests and long-term observations may use different intervals | Set according to platform limits and observation duration |
 | Observation location | Set for the activity | Annotate changes after moving the device | Keep location and height fixed |
 
-:::note
-An air pressure sensor measures pressure at its location. With reasonably consistent placement and sampling methods, a continuous record can reveal trends. Units may be Pa or hPa; check the module and blocks. 1 hectopascal (hPa) = 100 pascals (Pa). Do not refer to uncorrected measurements directly as sea-level pressure.
-:::
-
 ### Programming steps
 
 1. Create variables for pressure, temperature, humidity, UV, and the last recording time. Check the pressure unit and configure platform fields if uploading.
 2. At each recording interval, record time, location, and readings together; upload the same set when connected. Compare measurements at the same location and in the same units; divide Pa by 100 to obtain hPa.
-
 
 ## Test and Troubleshoot
 

@@ -6,12 +6,6 @@ sidebar_position: 8
 
 # Case 07: Low-Carbon Travel Check-In Station
 
-:::note
-Use different RFID cards to simulate walking, cycling and bus trips and count classroom points. Accept another event only after card removal. Points are not measured carbon savings; verify the motor and interface separately if using the original gate.
-
-See [board setup](../nezha-for-esp32-board/index.md) for connection and programming instructions.
-:::
-
 ## Project Introduction
 
 How can walking, cycling, and public transport be incorporated into school activities? This project uses RFID cards to represent travel modes. **Nezha ESP32** reads card information, displays results, counts valid check-ins, and operates a model gate. Students learn to recognize card information, store a count in a variable, and trigger an action once for each new card presentation.
@@ -85,9 +79,7 @@ Turn off the power, then connect the modules as shown below:
 | RFID module | Connect as required by the module; bus and port to be confirmed | Read cards and optionally write data |
 | Gate motor | Compatible motor connection to be confirmed; safe travel to be calibrated | Operate the access gate model |
 
-:::tip
 Onboard functions require no external wiring. For external modules, confirm compatible ports against the final program; for IIC modules, also check the bus addresses. Align connectors correctly, and do not connect or disconnect modules while the device is powered on.
-:::
 
 <!-- Image placeholder: hardware wiring diagram -->
 <!-- Suggested filename: ./images/low-carbon-travel-check-in-wiring.png -->
@@ -151,19 +143,12 @@ Repeat the following tasks in the `forever` loop:
 | Gate positions and hold time | Set for the activity | Keep hands away from the movement area | Determine from the mechanism and classroom needs |
 | Keeping the count after restart | Set for the activity | Retaining counts after restart requires a separate design | Use a runtime variable in the basic version |
 
-:::note
-The RFID reader provides a card identifier or the contents of a specified data area. The program matches this information to allowed travel information. Once validated, it counts the check-in and opens the gate, then waits for card removal before enabling another scan. Write data only when the actual card and reader/writer support it. A UID is generally used for identification and should not be assumed to be rewritable.
-:::
-
-:::caution
 Keep clear of pinch points when testing the gate. A card left in place may be counted repeatedly, so verify that the logic waits for card removal before allowing another trigger.
-:::
 
 ### Programming steps
 
 1. Initialize check-in count and points to zero and set card-ready to true. Map registered card identifiers to travel modes.
 2. On a new card, match its identifier: increment count and classroom points only for a registered card, then lock card-ready. Unlock only after removal. An optional gate moves once per valid check-in and returns after a safe interval.
-
 
 ## Test and Troubleshoot
 
@@ -212,7 +197,7 @@ Identify preset travel categories if the compatible cards and extension library 
 
 ### Challenge 3: Design Low-Carbon Points
 
-Set points for the classroom travel activity and show encouragement when a goal is reached. Explain that the points are activity rules, not actual emissions reductions.
+Set points for the classroom travel activity and show encouragement when a goal is reached. Explain how the activity points are awarded.
 
 ### Challenge 4: Add a Counter Reset
 

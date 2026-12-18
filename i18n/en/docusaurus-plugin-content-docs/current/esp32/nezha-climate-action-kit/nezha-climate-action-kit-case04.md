@@ -6,12 +6,6 @@ sidebar_position: 5
 
 # Case 04: IoT Urban Microclimate Dashboard
 
-:::note
-Connect the kit temperature/humidity sensor as well and display and log it with relative onboard light readings to SmartIoT. Port, blocks and upload fields require verification. Continue local display offline; never hard-code Wi-Fi passwords or keys.
-
-See [board setup](../nezha-for-esp32-board/index.md) for connection and programming instructions.
-:::
-
 ## Project Introduction
 
 How can environmental changes at different school locations be viewed from another device? This project reads temperature and humidity from the kit sensor and relative light from **Nezha For ESP32 Board**, then uploads the values to SmartIoT over Wi-Fi. Students connect a local display with remote graphs and learn the process of data collection, transmission, and presentation.
@@ -83,14 +77,12 @@ Turn off the power, then connect the modules as shown below:
 
 | Module | Connection | Function |
 | --- | --- | --- |
-| Temperature and humidity sensor | Compatible port to be verified | Temperature and humidity |
+| Temperature and humidity sensor | Choose a compatible port | Temperature and humidity |
 | Onboard light sensor | Onboard | Collect relative light readings |
 | Wi-Fi | Network settings provided by the teacher | Communicate with the platform |
 | SmartIoT data fields | Field mapping and authentication to be confirmed for the actual project | Store and display uploaded values |
 
-:::tip
 Onboard functions require no external wiring. For external modules, confirm compatible ports against the final program; for IIC modules, also check the bus addresses. Align connectors correctly, and do not connect or disconnect modules while the device is powered on.
-:::
 
 <!-- Image placeholder: hardware wiring diagram -->
 <!-- Suggested filename: ./images/iot-urban-microenvironment-dashboard-wiring.png -->
@@ -154,15 +146,10 @@ Repeat the following tasks in the `forever` loop:
 | Upload interval | Set for the activity | Start with a lower frequency in class | Follow the platform's rate limits |
 | Fields and units | Set for the activity | Relative light and sound readings are uncalibrated | Match each platform field and unit explicitly |
 
-:::note
-Record relative light and sound readings without calibrated units. Map verified fields to SmartIoT; check the current library and platform instructions for authentication and upload intervals.
-:::
-
 ### Programming steps
 
 1. Create platform fields and variables for temperature, humidity, and light, plus a last-upload time. Configure the network connection.
 2. Repeatedly sample and display the three values. When connected and the upload interval has elapsed, send the readings to their matching fields and update the last-upload time. Continue local display while offline.
-
 
 ## Test and Troubleshoot
 

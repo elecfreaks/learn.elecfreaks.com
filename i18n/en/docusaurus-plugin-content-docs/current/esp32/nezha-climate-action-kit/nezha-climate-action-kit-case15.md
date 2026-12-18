@@ -10,10 +10,6 @@ sidebar_position: 16
 
 How can collected rainwater be allocated between non-drinking uses? This project uses water-level readings and RFID cards to simulate requests, then shows the allocation with a mechanical pointer. Suggested duration: 90–120 minutes.
 
-:::note
-The water-level reading and the program's virtual water budget are separate values. This project does not include a flow meter, pump, or real distribution mechanism, so it does not measure real volume or pump water.
-:::
-
 ## Lesson Starter
 
 Discuss how collected rainwater could be allocated between uses such as watering plants and cleaning roads. Have students define request rules for each water-level state and explain why the sensor reading and virtual budget must be kept separate.
@@ -52,13 +48,13 @@ Build a symbolic roof catchment, reservoir, water-level area, card request area 
 | Module | Connection | Purpose |
 | --- | --- | --- |
 | Onboard sensors, screen and RGB where used | Onboard | Input and feedback |
-| External sensors and actuators listed above | Compatible interfaces, ports and bus addresses to be verified | Sensing and movement |
+| External sensors and actuators listed above | Choose compatible interfaces and check ports and bus addresses | Sensing and movement |
 
 Disconnect power before wiring. Confirm the actual port, supply, library and safe motor range before testing.
 
 ## Software Setup
 
-Follow the [Nezha For ESP32 Board setup](../nezha-for-esp32-board/index.md) for the current official MicroBlocks connection and library instructions. The exact blocks and project for this design still need verification.
+Follow the [Nezha For ESP32 Board setup](../nezha-for-esp32-board/index.md) for the current official MicroBlocks connection and library instructions.
 
 ## Programming
 
@@ -81,14 +77,13 @@ Use blocks to read the water level, detect and read RFID cards, and control the 
 2. Process a newly presented registered card once and unlock after removal. Low water rejects requests; normal allows greening; sufficient allows both greening and road cleaning; high water displays a warning.
 3. Check the budget before approval. Only an approved request deducts its virtual allocation, increments the count, and moves the pointer to the selected task and back.
 
-
 ## Results and Tests
 
 Check the following behavior: Check low rejection, normal gardening only, both tasks at sufficient level, excessive-level warning, no repeat deduction while held and rejection when budget is insufficient.
 
 ## Project Demonstration
 
-Demonstrate requests with different water-level states and cards, showing the approval decision, virtual budget, and pointer. Explain that the sensor value is not actual tank volume and the budget is a classroom simulation.
+Demonstrate requests with different water-level states and cards, showing the approval decision, virtual budget, and pointer. Explain how the virtual budget changes with each approved request.
 
 ## Reflection and Sharing
 
@@ -110,7 +105,3 @@ Check sensor position, orientation, selected port, and its module instructions. 
 ### Why is the budget decremented repeatedly while a card is held?
 
 Track card removal: process a presented card once, then allow another request only after the card is no longer detected.
-
-:::note
-Check interfaces, sensor values and motor travel before classroom use.
-:::

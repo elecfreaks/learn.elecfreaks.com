@@ -6,12 +6,6 @@ sidebar_position: 12
 
 # Case 11: Urban Heat Island Explorer
 
-:::note
-The target vehicle uses two drive motors plus temperature/humidity and UV sensors. Stop and allow readings to settle; record place, time, temperature, humidity and relative UV, optionally light or an upload. Verify ports, power and blocks. A single short measurement cannot prove an urban heat island.
-
-See [board setup](../nezha-for-esp32-board/index.md) for connection and programming instructions.
-:::
-
 ## Project Introduction
 
 Are ambient temperatures the same in sunlight, under trees, and beside buildings? This project builds a mobile environmental exploration vehicle carrying a temperature and humidity sensor and using the light sensor of **Nezha ESP32**. It stops at several locations to sample data. Students record locations and measurement conditions, compare nearby air conditions in different parts of the school, and begin exploring questions related to heat islands.
@@ -49,7 +43,7 @@ After completing this project, students will be able to:
 
 ## Lesson Starter
 
-Ask students to recall how shade and concrete surfaces feel in summer and predict which locations might be hotter. Plan a short route and compare predictions with measurements. Remind students that this is a investigation of local conditions around the school: a few locations or a single measurement cannot establish urban heat island intensity.
+Ask students to recall how shade and concrete surfaces feel in summer and predict which locations might be hotter. Plan a short route and compare predictions with measurements. Discuss how measurements vary between locations around the school.
 
 In this lesson, we will act as urban environment designers, build the Urban Heat Island Explorer, and test our design through real observations.
 
@@ -84,14 +78,12 @@ Turn off the power, then connect the modules as shown below:
 
 | Module | Connection | Function |
 | --- | --- | --- |
-| UV sensor and two drive motors | Ports and power to be verified | Relative UV and movement |
+| UV sensor and two drive motors | Choose compatible ports and check power | Relative UV and movement |
 | Temperature and humidity sensor | Compatible connection to be confirmed | Collect ambient temperature and humidity |
 | Onboard light sensor | Onboard | Collect relative light reading |
 | Vehicle drive motors | Connections, quantity, and directions depend on the actual chassis | Move and stop the vehicle |
 
-:::tip
 Onboard functions require no external wiring. For external modules, confirm compatible ports against the final program; for IIC modules, also check the bus addresses. Align connectors correctly, and do not connect or disconnect modules while the device is powered on.
-:::
 
 <!-- Image placeholder: hardware wiring diagram -->
 <!-- Suggested filename: ./images/urban-heat-island-rover-wiring.png -->
@@ -152,22 +144,15 @@ Repeat the following tasks in the `forever` loop:
 | Parameter | Example value | Meaning | Adjustment guidance |
 | --- | ---: | --- | --- |
 | Travel speed | Set for the activity | Test turning and stopping separately first | Start testing at low speed |
-| Time for the sensor to settle | Set for the activity | Do not specify an unverified universal wait time | Judge by stable readings and sensor response |
+| Time for the sensor to settle | Set for the activity | Allow time for the sensor to settle | Judge by stable readings and sensor response |
 | Sampling strategy | Set for the activity | Minimize the time difference between measurements at different locations | Repeat measurements at the same position and height |
 
-:::note
-The vehicle provides movement while the sensors collect data. The temperature and humidity probe needs time to adjust to its surroundings, so stop and wait for readings to stabilize before recording. Relative light and UV readings are uncalibrated; heat sources on the vehicle, sunlight, and sampling time affect comparisons. Temperature and humidity measurements describe the air near the sensor, not the ground surface temperature.
-:::
-
-:::caution
 First verify turning and stopping at low speed, then enter a level test area. Outdoor activities must be supervised by a teacher and kept away from roads, steps, and water.
-:::
 
 ### Programming steps
 
 1. Initialize location number, stage, sensor variables, and stopped drive motors.
 2. Drive slowly to a measurement point, stop, and allow the sensor readings to settle. Record temperature, humidity, light, UV, location, and time. Increment the location number before moving to the next point; stop after the final point.
-
 
 ## Test and Troubleshoot
 

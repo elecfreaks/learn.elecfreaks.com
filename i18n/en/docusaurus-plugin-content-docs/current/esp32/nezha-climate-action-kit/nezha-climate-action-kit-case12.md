@@ -48,13 +48,13 @@ Build a road base, sidewalk, lamp frame, card area and controller station. The o
 | Module | Connection | Purpose |
 | --- | --- | --- |
 | Onboard sensors, screen and RGB where used | Onboard | Input and feedback |
-| External sensors and actuators listed above | Compatible interfaces, ports and bus addresses to be verified | Sensing and movement |
+| External sensors and actuators listed above | Choose compatible interfaces and check ports and bus addresses | Sensing and movement |
 
 Disconnect power before wiring. Confirm the actual port, supply, library and safe motor range before testing.
 
 ## Software Setup
 
-Follow the [Nezha For ESP32 Board setup](../nezha-for-esp32-board/index.md) for the current official MicroBlocks connection and library instructions. The exact blocks and project for this design still need verification.
+Follow the [Nezha For ESP32 Board setup](../nezha-for-esp32-board/index.md) for the current official MicroBlocks connection and library instructions.
 
 ## Programming
 
@@ -80,7 +80,6 @@ See [Case 12 programming blocks](./index.mdx#case-12-code) for the block functio
 
 1. Initialize day/night, lighting, card-ready, and boost-deadline variables. Choose separate day and night thresholds from local light readings.
 2. In daylight turn lighting off and clear the timer; at night use base lighting. On a new card, set the deadline to current time plus boost duration and lock card-ready until removal. Restore base lighting when the deadline expires.
-
 
 ## Results and Tests
 
@@ -110,7 +109,3 @@ Test the RFID sensor and card independently, then check whether the program read
 ### Why does the state switch repeatedly as light changes?
 
 Increase the gap between the day and night thresholds or add a stability interval, then repeat the boundary test.
-
-:::note
-Check interfaces, sensor values and motor travel before classroom use.
-:::

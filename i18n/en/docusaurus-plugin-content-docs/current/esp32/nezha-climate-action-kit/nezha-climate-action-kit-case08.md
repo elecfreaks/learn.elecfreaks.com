@@ -6,12 +6,6 @@ sidebar_position: 9
 
 # Case 08: Flood Warning Gate
 
-:::note
-At the teaching threshold close the simulated road and warn; reopen after water recedes or a button confirmation. Verify the selected rule and motor limits. This model is not flood protection equipment.
-
-See [board setup](../nezha-for-esp32-board/index.md) for connection and programming instructions.
-:::
-
 ## Project Introduction
 
 Low-lying roads may flood after heavy rain. How can a model warn people? This project uses a water level sensor to detect water conditions. When the reading exceeds a warning threshold, **Nezha ESP32** raises a warning barrier and issues on-screen and audible reminders. In this classroom experiment, students connect a sensor threshold with a warning message and a mechanical response.
@@ -87,9 +81,7 @@ Turn off the power, then connect the modules as shown below:
 | Warning barrier motor | Motor connection and angle or limit method to be confirmed | Perform the warning movement |
 | Onboard screen / optional speaker | Onboard | Indicate warning status |
 
-:::tip
 Onboard functions require no external wiring. For external modules, confirm compatible ports against the final program; for IIC modules, also check the bus addresses. Align connectors correctly, and do not connect or disconnect modules while the device is powered on.
-:::
 
 <!-- Image placeholder: hardware wiring diagram -->
 <!-- Suggested filename: ./images/flood-warning-gate-wiring.png -->
@@ -149,19 +141,12 @@ Repeat the following tasks in the `forever` loop:
 | Warning / reset position | Set for the activity | Clearly distinguish its meaning from an access gate's states | Calibrate using the model |
 | Audible reminder frequency | Set for the activity | Avoid continuous high-frequency reminders | Set according to classroom needs |
 
-:::note
-The sensor output changes with water contact, and the program compares the reading with an experimentally determined threshold. Readings may not convert directly to centimeters. The basic model enters the warning state above the threshold and resets below it. Real road closures require more information and human management; this model is for teaching demonstrations only.
-:::
-
-:::caution
 Only let the approved water-contact part of the sensor touch the water. Keep the controller, power supply, and wiring dry. The warning state should clearly mean no passage.
-:::
 
 ### Programming steps
 
 1. Record dry and wet readings to choose the warning threshold and comparison direction. Initialize the warning state and the barrier's safe starting position.
 2. Repeatedly read the sensor and choose normal or warning. Move the barrier only when the state changes, then stop the motor. Display the reading and state; separate entry and recovery thresholds can reduce repeated movement.
-
 
 ## Test and Troubleshoot
 
@@ -224,7 +209,7 @@ Make warning icons, lights, and sounds represent the same state. Adjust reminder
 
 ### What Does a Water Level Reading Represent?
 
-A water level sensor returns data related to water contact. Readings depend on mounting position, water quality, and sensor construction; without calibration, they cannot be treated directly as centimeters.
+A water level sensor returns data related to water contact. Readings vary with mounting position, water quality, and sensor construction.
 
 ### How Should a Warning Gate Convey Its State?
 

@@ -6,12 +6,6 @@ sidebar_position: 11
 
 # Case 10: Smart Low-Carbon Bus Stop
 
-:::note
-The target configuration uses temperature/humidity, onboard light, RFID, one shade motor and an independent fan. Check ports, power and safe travel first; thresholds, angles, program and build images await hardware verification. Count another card event only after removal.
-
-See [board setup](../nezha-for-esp32-board/index.md) for connection and programming instructions.
-:::
-
 ## Project Introduction
 
 Urban bus stops are important facilities for green travel, but hot or very sunny conditions can make waiting uncomfortable. This project integrates temperature sensing, light sensing, automatic cooling, automatic shading, and RFID low-carbon travel check-ins into a building-block bus stop model.
@@ -90,14 +84,12 @@ Turn off the power, then connect the modules as shown below:
 
 | Module | Connection | Function |
 | --- | --- | --- |
-| Temperature and humidity sensor | Compatible port to be verified | Read ambient temperature |
-| Fan module | Compatible output to be verified | Provide airflow when the temperature reaches the threshold |
-| Smart motor | Motor port to be verified | Extend or retract the shade |
-| RFID sensor | Compatible port and bus to be verified | Detect RFID cards |
+| Temperature and humidity sensor | Choose a compatible port | Read ambient temperature |
+| Fan module | Choose a compatible output | Provide airflow when the temperature reaches the threshold |
+| Smart motor | Choose a compatible motor port | Extend or retract the shade |
+| RFID sensor | Choose a compatible port and check the bus | Detect RFID cards |
 
-:::tip
 The RFID sensor uses the IIC interface. Align connectors correctly, and do not connect or disconnect modules while the device is powered on.
-:::
 
 <!-- Image placeholder: hardware wiring diagram -->
 <!-- Suggested filename: ./images/smart-low-carbon-bus-stop-wiring.png -->
@@ -163,24 +155,17 @@ The system continuously performs three tasks in the `forever` loop.
 | Temperature threshold | 26°C | Start the fan when this temperature is reached | Adjust within 25–30°C according to classroom temperature |
 | Relative light threshold | 5000 | Extend the shade when this relative reading is reached | Observe local readings before choosing a suitable threshold |
 | Motor speed | 30% | Shade movement speed | Excessive speed may shake the structure |
-| Extension angle | To be verified | Shade's extended position | Calibrate according to the actual structure |
-| Retraction angle | To be verified | Shade's initial position | Confirm the mechanical zero position before powering on |
+| Extension angle | Set for the activity | Shade's extended position | Calibrate according to the actual structure |
+| Retraction angle | Set for the activity | Shade's initial position | Confirm the mechanical zero position before powering on |
 | Card event reset | After removal | Prevent repeated counts | Verify card-state detection |
 
-:::note
-Use relative light readings for comparison; calibration is required before reporting physical illuminance.
-:::
-
-:::caution
 A card held in place must not be counted again. Verify card-removal detection on hardware.
-:::
 
 ### Programming steps
 
 1. Initialize fan state, shade state, trip count, and card-ready; stop the fan and record the shade's starting position.
 2. In each loop, read temperature and light. Start the fan at 26°C and stop below it; select the shade target using the classroom light threshold and move only when the target changes.
 3. Count a new RFID card once, lock card-ready, and unlock on removal. Refresh the display without blocking the fan and shade checks.
-
 
 ## Test and Troubleshoot
 

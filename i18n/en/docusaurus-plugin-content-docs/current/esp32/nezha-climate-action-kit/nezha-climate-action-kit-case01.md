@@ -6,12 +6,6 @@ sidebar_position: 2
 
 # Case 01: Urban Light Monitor
 
-:::note
-Compare relative readings in shade and bright areas with consistent sensor orientation and conditions; do not report calibrated illuminance without calibration.
-
-See [board setup](../nezha-for-esp32-board/index.md) for connection and programming instructions.
-:::
-
 ## Project Introduction
 
 Why do a classroom window area and a corridor have different brightness levels? Do different locations give the same light readings at the same time? This project uses the onboard light sensor of **Nezha ESP32** to measure ambient light and display the readings on screen. By taking and recording measurements at fixed locations, students compare light conditions in different areas and learn to describe their surroundings using data.
@@ -84,9 +78,7 @@ Turn off the power, then connect the modules as shown below:
 | Onboard light sensor | Onboard; no external connection required | Ambient light input |
 | Onboard screen | Onboard; no external connection required | Display light readings |
 
-:::tip
 Onboard functions require no external wiring. For external modules, confirm compatible ports against the final program; for IIC modules, also check the bus addresses. Align connectors correctly, and do not connect or disconnect modules while the device is powered on.
-:::
 
 <!-- Image placeholder: hardware wiring diagram -->
 <!-- Suggested filename: ./images/urban-light-observer-wiring.png -->
@@ -139,15 +131,10 @@ Repeat the following tasks in the `forever` loop:
 | Sampling interval | Set for the activity | Used to observe changes; adjust to the available blocks | Start with 0.5–1 second in class |
 | Number of measurements | Set for the activity | Keep height and orientation consistent | At least 3 measurements per location |
 
-:::note
-Use relative light readings for comparison; calibration is required before reporting physical illuminance.
-:::
-
 ### Programming steps
 
 1. Create a light-reading variable and initialize the display labels. In a loop, read the onboard light sensor once, save the value, and display it.
 2. Wait 0.5–1 second between samples. Record at least three readings at each location; set any brightness categories from measurements taken in the actual environment.
-
 
 ## Test and Troubleshoot
 

@@ -7,12 +7,6 @@ sidebar_position: 17
 
 # Case 16: Urban Climate Safety Station
 
-:::note
-Case 16 also includes relative UV readings. Demonstrate in stages according to ports, motor count, bus addresses, power and library support; verify local display, warnings, responses and SmartIoT upload individually.
-
-See [board setup](../nezha-for-esp32-board/index.md) for connection and programming instructions.
-:::
-
 ## Project Introduction
 
 How can one model coordinate responses to heat, intense sunlight, and flooding at the same time? The Urban Climate Safety Station integrates temperature and humidity, water level, light, air pressure, orientation, and RFID interactions. Coordinated by **Nezha ESP32**, it provides displays, fan cooling, shading, and flood warnings, and can upload data to SmartIoT. Students apply knowledge from earlier projects to design a system whose behavior can be explained and tested.
@@ -88,15 +82,13 @@ Turn off the power, then connect the modules as shown below:
 
 | Module | Connection | Function |
 | --- | --- | --- |
-| UV sensor | Compatible port to be verified | Relative UV monitoring |
+| UV sensor | Choose a compatible port | Relative UV monitoring |
 | Onboard light and orientation sensors | Onboard; output fields to be confirmed | Light and tilt status |
 | Temperature and humidity, water level, air pressure, and RFID | Assign compatible connections individually; verify bus addresses and power supply | Multiple input sources |
 | Fan, shade, and warning mechanism | Connection count, loads, and motor control methods to be confirmed | Multiple outputs |
 | Screen, speaker, and platform | Display layout, reminder timing, and upload fields to be configured | Local feedback and optional remote records |
 
-:::tip
 Onboard functions require no external wiring. For external modules, confirm compatible ports against the final program; for IIC modules, also check the bus addresses. Align connectors correctly, and do not connect or disconnect modules while the device is powered on.
-:::
 
 <!-- Image placeholder: hardware wiring diagram -->
 <!-- Suggested filename: ./images/urban-climate-safety-station-wiring.png -->
@@ -161,19 +153,12 @@ Repeat the following tasks in the `forever` loop:
 | Sampling, movement, and upload intervals | Set for the activity | Stay within module and platform support | Set separately |
 | Motor targets and power configuration | Set for the activity | Do not specify fixed ports or angles before verification | Confirm using the actual complete system |
 
-:::note
-Use relative light readings for shading, and integrate the other inputs and outputs only after checking interfaces, power and library support.
-:::
-
-:::caution
 Verify available connections, bus addresses, and power capacity before adding modules gradually. Keep the water experiment area isolated from the controller and power supply, and check priorities for shared actuators.
-:::
 
 ### Programming steps
 
 1. Initialize separate sensor, card, actuator-state, threshold, and timing variables. Stop the fan and set moving mechanisms to safe states at startup.
 2. Sample each input on its own schedule and move actuators only when their targets change. Lock card processing until removal. If a warning and check-in share a gate, give the warning priority and suspend access. Continue local monitoring offline and stop the affected automatic action if its input fails.
-
 
 ## Test and Troubleshoot
 

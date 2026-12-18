@@ -8,7 +8,7 @@ sidebar_position: 3
 
 ## 认识主控盒
 
-![哪吒 ESP32 多功能主控盒部件及接口标注图](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/images/nezha-for-esp32-board-102.jpg)
+![哪吒 ESP32 多功能主控盒部件及接口标注图](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/images/nezha-for-esp32-board-102.png)
 
 *图 1. 主控盒部件及接口分布。*
 

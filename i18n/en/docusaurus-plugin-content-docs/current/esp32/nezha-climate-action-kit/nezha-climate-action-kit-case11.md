@@ -176,6 +176,8 @@ When the program runs, the Urban Heat Island Explorer can demonstrate the follow
 - At each sampling stop, students wait for stable readings before recording the location, time, temperature, humidity, and light.
 - Repeated measurements let the group compare nearby air conditions while explaining sunlight, sensor placement, and other influences.
 
+![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-case11-001.gif)
+
 <!-- Image placeholder: project in operation or animated demonstration -->
 <!-- Suggested filename: ./images/urban-heat-island-rover-demo.gif -->
 

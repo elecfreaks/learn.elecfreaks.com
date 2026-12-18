@@ -1,5 +1,5 @@
 ---
-sidebar_position: 0
+sidebar_position: 8
 ---
 
 # 固件烧录与切换

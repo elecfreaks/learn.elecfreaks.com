@@ -1,7 +1,7 @@
 ---
 title: "Firmware"
 sidebar_label: "Firmware"
-sidebar_position: 0
+sidebar_position: 8
 ---
 
 # Firmware Installation

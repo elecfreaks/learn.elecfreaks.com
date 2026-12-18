@@ -7,7 +7,7 @@ sidebar_position: 2
 
 使用Thonny IDE进行Micropython编程流程：
 
-1、确保当前Nezha ESP32为**Micropython固件**且已**开机**。若是，跳到下一步；若不是，可先跳转到固件下载指导页[点击跳转](https://wiki.elecfreaks.com/esp32/nezha-for-esp32-board/firmware/device-studio)
+1、确保当前Nezha ESP32为**Micropython固件**且已**开机**。若是，跳到下一步；若不是，可先跳转到固件下载指导页[点击跳转](https://wiki.elecfreaks.com/esp32/nezha-for-esp32-board/firmware/)
 
 2、在电脑上打开**Thonny.exe**。可在Thonny官方网站下载[Thonny下载](https://thonny.org/)
 

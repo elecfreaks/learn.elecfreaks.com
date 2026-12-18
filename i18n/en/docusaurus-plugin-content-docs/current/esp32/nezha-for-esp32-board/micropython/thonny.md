@@ -8,7 +8,7 @@ sidebar_position: 2
 
 **MicroPython Programming Workflow in Thonny IDE**
 
-1、Make sure your Nezha ESP32 is running the MicroPython firmware and is powered on. If it is, proceed to the next step; if not, first go to the [firmware guide](https://wiki.elecfreaks.com/en/esp32/nezha-for-esp32-board/firmware/device-studio/).
+1、Make sure your Nezha ESP32 is running the MicroPython firmware and is powered on. If it is, proceed to the next step; if not, first go to the [firmware guide](https://wiki.elecfreaks.com/en/esp32/nezha-for-esp32-board/firmware/).
 
 2、Open **Thonny.exe** on your computer. You can get it from the official Thonny website [Thonny IDE](https://thonny.org/).
 

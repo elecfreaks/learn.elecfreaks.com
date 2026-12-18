@@ -65,7 +65,7 @@ USB-C 接口支持充电、数据传输及固件安装。
 
 *图 2. 使用 USB 线连接电脑与主控盒。*
 
-详细操作见 [MicroBlocks 在线版](../microblocks/online.md)及[固件安装说明](../firmware/device-studio.md)。
+详细操作见 [MicroBlocks 在线版](../microblocks/online.md)及[固件安装说明](../firmware/index.md)。
 
 **注意：**使用 [NEZHA Device Studio](https://www.smartiot.space/nezha/) 安装固件时，工具会先擦除整片 Flash，删除主控盒上的程序、配置和用户文件。安装前请将程序及用户文件备份至电脑，并导出或记录需要恢复的配置。
 

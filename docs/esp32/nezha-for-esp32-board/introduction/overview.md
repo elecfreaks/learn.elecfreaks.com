@@ -17,7 +17,7 @@ sidebar_position: 2
 ***
 
 ## 特性
-![特性功能一览图](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/images/nezha-for-esp32-board-102.jpg)
+![特性功能一览图](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/images/nezha-for-esp32-board-102.png)
 
 ### 全包裹防护设计
 

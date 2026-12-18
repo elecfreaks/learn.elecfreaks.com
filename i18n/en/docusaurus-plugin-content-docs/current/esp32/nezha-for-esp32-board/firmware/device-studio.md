@@ -19,16 +19,16 @@ Step 1: Open the [SmartIoT Firmware Buruning](https://www.smartiot.space/nezha/)
 
 Step 2: After connecting the Nezha ESP32 Main Controller to your computer, click Connect in the upper-right corner of the page and select the corresponding **serial port**.
 
-<img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/i18n/en/docusaurus-plugin-content-docs/current/esp32/images/nezha-esp32-board-firmware-burning-en-001.png" width="800">
+<img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/i18n/en/docusaurus-plugin-content-docs/current/esp32/images/nezha-esp32-board-firmware-burning-en-001.png" width="800"/>
 
 Step 3: Under Select Device Capability, **choose the firmware** you need (Microblocks graphical programming / MicroPython programming), then click **Install selected firmware**.
 
-<img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/i18n/en/docusaurus-plugin-content-docs/current/esp32/images/nezha-esp32-board-firmware-burning-en-002.png" width="800">
+<img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/i18n/en/docusaurus-plugin-content-docs/current/esp32/images/nezha-esp32-board-firmware-burning-en-002.png" width="800"/>
 
 
 Step 4: Wait for the prompt confirming that the firmware has been flashed.
 
-<img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/i18n/en/docusaurus-plugin-content-docs/current/esp32/images/nezha-esp32-board-firmware-burning-en-003.png" width="800">
+<img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/i18n/en/docusaurus-plugin-content-docs/current/esp32/images/nezha-esp32-board-firmware-burning-en-003.png" width="800"/>
 
 
 Step 5: Disconnect and restart the Nezha ESP32 Main Controller.

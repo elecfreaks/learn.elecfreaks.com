@@ -156,6 +156,8 @@ sidebar_position: 6
 - 风扇启动，显示状态与输出一致。
 - 记录切换情况；测试结束停止风扇。
 
+![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-case05-001.gif)
+
 <!-- 图片占位符：案例运行效果图或演示动图 -->
 <!-- 建议文件名：./images/automatic-cooling-fan-demo.gif -->
 

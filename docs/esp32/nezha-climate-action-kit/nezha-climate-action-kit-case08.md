@@ -161,6 +161,8 @@ sidebar_position: 9
 - 达到警戒条件后动作并提醒。
 - 记录复位行为，测试结束断电清洁。
 
+  ![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-case08-001.gif)
+
 <!-- 图片占位符：案例运行效果图或演示动图 -->
 <!-- 建议文件名：./images/flood-warning-gate-demo.gif -->
 

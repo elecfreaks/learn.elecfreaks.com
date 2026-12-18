@@ -170,6 +170,8 @@ When the program runs, the Flood Warning Gate can demonstrate the following resu
 - When water contact produces a reading above the threshold, the barrier moves to its warning position and the model displays a warning.
 - After the sensor is dried, students can check the agreed reset behavior, then switch off and clean up.
 
+![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-case08-001.gif)
+
 <!-- Image placeholder: project in operation or animated demonstration -->
 <!-- Suggested filename: ./images/flood-warning-gate-demo.gif -->
 

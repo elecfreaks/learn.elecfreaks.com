@@ -4,7 +4,7 @@ sidebar_label: "Floaino"
 sidebar_position: 0
 ---
 
-# Connect the Device
+# Floaino
 
 **【Note: Still under development. For reference only — the actual launched version prevails.】**
 

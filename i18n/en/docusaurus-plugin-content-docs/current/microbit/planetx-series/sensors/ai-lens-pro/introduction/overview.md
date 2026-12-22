@@ -396,19 +396,3 @@ AI Lens Pro is especially suitable for:
 - Competition teams looking to reduce power, cabling, and mounting complexity.
 
 If your goal is not simply to study a vision model, but to **make AI an active part of a robotics project**, AI Lens Pro is designed to help you get there.
-
-
-## Packing List
-
-View all AI Lens Pro kit items.
-
-| Item | Purpose | Quantity | Specification |
-| :--- | :--- | :--- | :--- |
-| Smart AI Lens Pro | Core functionality | 1 | - |
-| USB-C Cable | Charging and remote file management | 1 | 1 m |
-| RJ11 Cable | Connecting to the main controller | 1 | 200 mm |
-| RJ11 to Dupont Cable | Connecting to the main controller | 1 | 200 mm |
-| 8-pin Header | Connecting to the development board | 1 | - |
-| Red Sponge Ball | Ball recognition | 1 | Approx. 36.5 mm in diameter |
-| Blue Sponge Ball | Ball recognition | 1 | Approx. 36.5 mm in diameter |
-| Recognition Cards | Color, object, number, letter recognition and self-learning | 41 | 70 × 70 mm |

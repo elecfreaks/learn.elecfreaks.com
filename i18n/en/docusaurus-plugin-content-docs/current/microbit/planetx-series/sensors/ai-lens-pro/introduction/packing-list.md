@@ -7,4 +7,15 @@ slug: /microbit/planetx-series/sensors/ai-lens-pro/packing-list
 
 # Product Overview and Packing List
 
-[Product Overview and Packing List](./overview.md)
+View all AI Lens Pro kit items.
+
+| Item | Purpose | Quantity | Specification |
+| :--- | :--- | :--- | :--- |
+| Smart AI Lens Pro | Core functionality | 1 | - |
+| USB-C Cable | Charging and remote file management | 1 | 1 m |
+| RJ11 Cable | Connecting to the main controller | 1 | 200 mm |
+| RJ11 to Dupont Cable | Connecting to the main controller | 1 | 200 mm |
+| 8-pin Header | Connecting to the development board | 1 | - |
+| Red Sponge Ball | Ball recognition | 1 | Approx. 36.5 mm in diameter |
+| Blue Sponge Ball | Ball recognition | 1 | Approx. 36.5 mm in diameter |
+| Recognition Cards | Color, object, number, letter recognition and self-learning | 41 | 70 × 70 mm |

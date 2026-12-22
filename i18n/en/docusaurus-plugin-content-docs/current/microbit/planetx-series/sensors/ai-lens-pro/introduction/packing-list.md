@@ -9,6 +9,8 @@ slug: /microbit/planetx-series/sensors/ai-lens-pro/packing-list
 
 View all AI Lens Pro kit items.
 
+![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/i18n/en/docusaurus-plugin-content-docs/current/microbit/sensor/planet-x-sensors/ai-lens-pro/ai-lens-pro-packinglist-en-01.png)
+
 | Item | Purpose | Quantity | Specification |
 | :--- | :--- | :--- | :--- |
 | Smart AI Lens Pro | Core functionality | 1 | - |

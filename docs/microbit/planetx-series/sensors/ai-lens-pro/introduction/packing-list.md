@@ -10,7 +10,7 @@ slug: /microbit/planetx-series/sensors/ai-lens-pro/packing-list
 课程中的主控、扩展板、电脑、电机和结构件是否需要，见各案例的“教学准备”。
 
 
-![物品清单图](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/sensor/planet-x-sensors/ai-lens-pro/ai-lens-pro-packinglist-01.jpg)
+![物品清单图](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/sensor/planet-x-sensors/ai-lens-pro/ai-lens-pro-packinglist-01.png)
 
 
 | 物品 | 用途 | 数量 | 规格 |

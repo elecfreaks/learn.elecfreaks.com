@@ -6,4 +6,4 @@ sidebar_position: 4
 
 # Buttons and Hardware
 
-<!-- 待补充：相关内容。 -->
+![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/i18n/en/docusaurus-plugin-content-docs/current/microbit/sensor/planet-x-sensors/ai-lens-pro/ai-lens-pro-en-03.png)

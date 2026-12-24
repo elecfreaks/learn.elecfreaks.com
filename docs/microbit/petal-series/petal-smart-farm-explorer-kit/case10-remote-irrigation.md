@@ -1,40 +1,51 @@
 ---
 sidebar_position: 12
 sidebar_label: "案例10：远程灌溉 · 网页端控制浇水"
-description: "在 SmartIoT 网页端创建远程开关，下发指令控制本地水泵（J2）启停，脱离现场也能浇水。"
+description: "通过 SmartIoT 网页开关控制 J2 上的水泵，观察远程指令和现场动作的对应关系。"
 ---
 
 # 案例10：远程灌溉 · 网页端控制浇水
 
+import styles from './_lesson.module.css'
+
+<div className={styles.lesson}>
+
 ## 简介
 
-在 SmartIoT 网页端创建远程开关，下发指令控制本地水泵（J2）启停，脱离现场也能浇水。
+通过 SmartIoT 网页开关控制 J2 上的水泵，观察远程指令和现场动作的对应关系。
 
-![智能温室搭建完成](./images/case_10_intro.jpg)
+![通过 Wi-Fi 模块控制水泵的温室](./images/daylight_case_10_intro.jpg)
 
 ## 教学目标
 
-1. 用 `WiFi模块 J3 当接收到指令 执行` 接收平台指令。
+1. 用 J3 上的 Wi-Fi 模块接收网页开关事件。
 
-2. 指令触发 `水泵模块 J2 开启/关闭`。
+2. 比较开关打开、关闭时点阵和水泵的动作。
 
 ## 教学准备
 
 | 图片 | 名称 | 数量 | 备注 |
 | --- | --- | --- | --- |
-|  | 未来农场套装 | 1 | 含椴木结构件 |
+|  | 未来农场套装 | 1 | 花瓣基础扩展板、水泵套件、Wi-Fi 模块及 2 根四芯线 |
 | ![micro:bit](./images/prep_microbit.png) | micro:bit | 1 | 自行准备 |
-| ![PC](./images/prep_pc.png) | PC | 1 | 自行准备 |
+| ![PC](./images/prep_pc.png) | PC | 1 | 自备 USB 数据线及 2.4 GHz Wi-Fi 网络 |
 
 ## 课程引入
 
-出门忘了浇水？在手机/电脑网页点一下，家里的农场自己浇水。这就是远程控制的魅力。
+在网页上打开开关后，水会一直流吗？请同伴观察水管出口，你负责操作网页，比较开关状态和实际出水时间。
 
 ## 项目制作
 
 ### 硬件连接
 
-按本课「教学准备」表格把对应模块接到 micro:bit 花瓣扩展板指定接口（J1/J2/J3/J4 或 IIC）。
+断开电源，将 micro:bit 的 LED 点阵朝向自己，插入花瓣基础扩展板（Petal:bit）的黑色插槽。按下图用四芯线连接模块。
+
+1. **J2** 接水泵驱动板，再把水泵的两芯插头接到驱动板。
+2. **J3** 接 Wi-Fi 模块。
+
+![J2 接水泵套件，J3 接 Wi-Fi 模块](./images/case10-petalbit-connection.png)
+
+本节把 Wi-Fi 模块接到右上方 J3，右下方 J4 留空。固定水管，把出水口对准接水杯，再接通电源。
 
 ### 编程平台
 
@@ -68,7 +79,9 @@ description: "在 SmartIoT 网页端创建远程开关，下发指令控制本�
 
 ### 编写程序
 
-![案例程序图](./images/program-case-10-white.png)
+在 [SmartIoT](https://www.smartiot.space/) 创建设备。打开下方示例，在自己的项目中填写 2.4 GHz Wi-Fi 的名称、密码、账号的 `User Token` 和设备的 `Topic`。保留 **J3** 和波特率 **115200**。请勿公开带密码或令牌的项目。详见 [SmartIoT 快速上手](https://wiki.elecfreaks.com/smartiot/smartiot-quick-start/)。
+
+<p><a href={require('./images/program-case-10-zh.png').default} target="_blank" rel="noopener noreferrer"><img src={require('./images/program-case-10-zh.png').default} alt="案例 10 的 MakeCode 中文积木程序，点击查看原图" width="1008" height="1231" loading="lazy" /></a></p>
 
 点击下方预览直接查看/运行完整程序；也可点击链接在 MakeCode 编辑器中打开并改造：
 
@@ -90,84 +103,52 @@ description: "在 SmartIoT 网页端创建远程开关，下发指令控制本�
 
 1. 使用 USB 线连接 PC 和 micro:bit V2。
 
-![USB 连接 micro:bit](./images/download_01_usb.png)
+   ![USB 连接 micro:bit](./images/download_01_usb.gif)
 
 2. 连接成功后，电脑上会识别出一个名为 `MICROBIT` 的盘符。
 
-![MICROBIT 盘符](./images/download_02_microbit_disk.png)
+   ![MICROBIT 盘符](./images/download_02_microbit_disk.png)
 
-3. 在 MakeCode 左下角点 `...` → 选择 **Connect Device**。
+3. 在 MakeCode 左下角点 `...` ![点击左下角的 ...](./images/download_03_dots.png) → 选择 **Connect Device**。
 
-![点击左下角的 ...](./images/download_03_dots.png)
+   ![选择 Connect Device](./images/download_04_connect_device.png)
 
-![选择 Connect Device](./images/download_04_connect_device.png)
+4. 在弹窗里点 **Next** ![Next](./images/download_05_next.png)。
 
-4. 在弹窗里点 **Next**。
+5. 保持 USB 连接，在网页上点 **Pair** ![Pair 按钮](./images/download_07_pair.png)，从列表选 `BBC micro:bit CMSIS-DAP` 后点 **连接**。
 
-![Next](./images/download_05_next.png)
+   ![Pair 弹窗](./images/download_06_pair_popup.png)
 
-5. 在 micro:bit 上按住背面按钮不放，屏幕出现 "PAIRING MODE" 时松开；回到网页点 **Pair**，从列表选 `BBC micro:bit CMSIS-DAP` 后点 **连接**。
+   ![选择 BBC micro:bit CMSIS-DAP](./images/download_08_select_cmsis.png)
 
-![Pair 弹窗](./images/download_06_pair_popup.png)
-
-![Pair 按钮](./images/download_07_pair.png)
-
-![选择 BBC micro:bit CMSIS-DAP](./images/download_08_select_cmsis.png)
-
-![连接成功](./images/download_09_connected.png)
+   ![连接成功](./images/download_09_connected.png)
 
 6. 最后点 **Download** 把程序下载到 micro:bit。
 
-![Download 按钮](./images/download_10_button.png)
+   ![Download 按钮](./images/download_10_button.png)
 
-## 结果
+### 结果
 
-在 SmartIoT 网页端发送 "pump_on" / "pump_off" 指令，micro:bit 接收后控制水泵 J2 启停。
+打开网页开关，点阵显示大爱心，水泵以 **100% 功率运行 2 秒** 后自动停止。关闭开关，点阵显示小爱心，程序发出停泵指令。再试一次时，先关再开。
 
-![案例10 效果演示](./images/case_10_result.gif)
+![案例 10 效果演示](./images/case_10_result.gif)
 
 ## 扩展知识
 
-远程控制，正把“在场操作”变为“随手操控”。我们这节用网页端浇水，是把农事从田头搬进了口袋。以下从多个维度解析远程控制与无人农场：
+### 网页开关和水流会同时停吗？
 
-一、远程控制的技术基础
+打开网页开关会发送一次事件，水泵收到指令后按程序设定运行两秒。即使网页仍显示开启，水也可能已经停了。想知道浇水有没有完成，要把网页操作、主板图标和出水口的情况放在一起看。
 
-指令闭环：网页/手机发出指令→云端转发→设备接收执行→状态回传，形成“人在千里，手在田间”。
+远程灌溉时，屏幕能告诉你发出了什么指令，却不能直接告诉你水管有没有折弯，水是否真正流到了花盆里。
 
-通信保障：稳定的网络与低延迟，是远程可靠的前提；断网需有本地兜底。
+### 没有出水，先查哪里？
 
-安全机制：身份认证、指令签名防止误控或恶意操控。
+先看点阵有没有切换爱心图标。图标没变，检查设备是否在线、网页选中的设备是否正确。图标变了却没有水，先断电，再检查驱动板、水泵插头和水管。
 
-二、无人农场的现实实践
+### 试试看：两人合作计时
 
-黑龙江建三江：水稻插秧、施肥、收割全流程无人化，一人可管千亩。
+一人操作网页并报出点击时间，另一人记下图标变化、开始出水和停止出水的时间。每次试验结束后都把开关拨回关闭。
 
-荷兰温室集群：光照、水肥、气候全远程托管，农户靠手机巡园。
+重复三次，比较等待出水的时间和实际出水的时间。哪一段更稳定？给出一个可能的原因。
 
-畜牧远程：远程投喂、清粪、环控，减少人畜接触与疫病传播。
-
-三、对农民角色的改变
-
-从体力到脑力：农民更多做“监控、决策、维护”，而非“面朝黄土”。
-
-新技能需求：读数据、用 App、基础排障成为新农人的必修课。
-
-价值提升：经验型老农的知识被数字化沉淀，可服务更大面积。
-
-四、数字鸿沟问题
-
-接入门槛：偏远地区网络、设备、培训不足，可能把小农户甩在门外。
-
-成本负担：智能硬件与流量费用对低收入农户仍是压力。
-
-包容设计：需低价套件（如本套装）、本地语言界面与社区培训来弥合差距。
-
-五、未来农业劳动力
-
-人机协作：人定策略、机器执行，而非完全无人。
-
-年轻返乡：科技让农业变“酷”，吸引青年与女性回流乡村。
-
-弹性生产：按需远程调度，应对极端天气与市场突变更从容。
-
-总结：远程控制不是让农人消失，而是让一个人的能力被放大数倍。你在网页上点下的那一次“开泵”，连接的正是农业从体力密集型走向知识密集型的时代转身。
+</div>

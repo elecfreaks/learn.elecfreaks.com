@@ -1,40 +1,57 @@
 ---
 sidebar_position: 13
 sidebar_label: "案例11：全功能智慧农场 · 云端集成"
-description: "整合第 9、10 课：本地自动联动 + 数据上云 + 网页远程控制，形成完整物联网智慧农场。"
+description: "把空气温度、相对湿度和土壤湿度同时送到 OLED 和 SmartIoT，让水泵与彩虹灯按本地读数动作。"
 ---
 
 # 案例11：全功能智慧农场 · 云端集成
 
+import styles from './_lesson.module.css'
+
+<div className={styles.lesson}>
+
 ## 简介
 
-整合第 9、10 课：本地自动联动 + 数据上云 + 网页远程控制，形成完整物联网智慧农场。
+把空气温度、相对湿度和土壤湿度同时送到 OLED 和 SmartIoT，让水泵与彩虹灯按本地读数动作。
 
-![智能温室搭建完成](./images/case_11_intro.jpg)
+![带 Wi-Fi 和本地控制模块的智慧农场](./images/daylight_case_11_intro.jpg)
 
 ## 教学目标
 
-1. 合并本地闭环与云端通信。
+1. 核对屏幕和云端的三项读数。
 
-2. 理解"自动 + 远程"双模式共存。
+2. 找出控制水泵与灯光的两个变量，区分数据上传和远程控制。
 
 ## 教学准备
 
 | 图片 | 名称 | 数量 | 备注 |
 | --- | --- | --- | --- |
-|  | 未来农场套装 | 1 | 含椴木结构件 |
+|  | 未来农场套装 | 1 | 本节用到的配件见下方清单 |
 | ![micro:bit](./images/prep_microbit.png) | micro:bit | 1 | 自行准备 |
-| ![PC](./images/prep_pc.png) | PC | 1 | 自行准备 |
+| ![PC](./images/prep_pc.png) | PC | 1 | 自备 USB 数据线及 2.4 GHz Wi-Fi 网络 |
+
+**本节配件**　花瓣基础扩展板、土壤湿度传感器、水泵套件、Wi-Fi 模块、RGB 彩虹灯、温湿度传感器、OLED 显示屏及 6 根四芯线。
 
 ## 课程引入
 
-单独的功能都会了，今天让它们一起工作：平时自动养护，你在平台还能随时插手。这才是"智慧"农场。
+如果网页能看到土壤湿度，是否就能直接控制水泵？在程序里分别找一找上传积木和水泵启动条件。
 
 ## 项目制作
 
 ### 硬件连接
 
-按本课「教学准备」表格把对应模块接到 micro:bit 花瓣扩展板指定接口（J1/J2/J3/J4 或 IIC）。
+断开电源，将 micro:bit 的 LED 点阵朝向自己，插入花瓣基础扩展板（Petal:bit）的黑色插槽。按下图用四芯线连接模块。
+
+1. **J1** 接土壤湿度传感器。
+2. **J2** 接水泵驱动板，再把水泵的两芯插头接到驱动板。
+3. **J3** 接 Wi-Fi 模块。
+4. **J4** 接 RGB 彩虹灯。
+5. **IIC** 接温湿度传感器。
+6. **IIC** 接 OLED 显示屏。
+
+![J1 接土壤湿度传感器，J2 接水泵套件，J3 接 Wi-Fi 模块，J4 接 RGB 彩虹灯，IIC 接温湿度传感器，IIC 接 OLED 显示屏](./images/case11-petalbit-connection.png)
+
+先检查两侧的 J1～J4，再检查 IIC 接线。固定出水管，把出水口对准接水杯。
 
 ### 编程平台
 
@@ -68,7 +85,9 @@ description: "整合第 9、10 课：本地自动联动 + 数据上云 + 网页�
 
 ### 编写程序
 
-![案例程序图](./images/program-case-11-white.png)
+在 [SmartIoT](https://www.smartiot.space/) 创建设备。打开下方示例，在自己的项目中填写 2.4 GHz Wi-Fi 的名称、密码、账号的 `User Token` 和设备的 `Topic`。保留 **J3** 和波特率 **115200**。请勿公开带密码或令牌的项目。详见 [SmartIoT 快速上手](https://wiki.elecfreaks.com/smartiot/smartiot-quick-start/)。
+
+<p><a href={require('./images/program-case-11-zh.png').default} target="_blank" rel="noopener noreferrer"><img src={require('./images/program-case-11-zh.png').default} alt="案例 11 的 MakeCode 中文积木程序，点击查看原图" width="1375" height="3481" loading="lazy" /></a></p>
 
 
 
@@ -92,86 +111,56 @@ description: "整合第 9、10 课：本地自动联动 + 数据上云 + 网页�
 
 1. 使用 USB 线连接 PC 和 micro:bit V2。
 
-![USB 连接 micro:bit](./images/download_01_usb.png)
+   ![USB 连接 micro:bit](./images/download_01_usb.gif)
 
 2. 连接成功后，电脑上会识别出一个名为 `MICROBIT` 的盘符。
 
-![MICROBIT 盘符](./images/download_02_microbit_disk.png)
+   ![MICROBIT 盘符](./images/download_02_microbit_disk.png)
 
-3. 在 MakeCode 左下角点 `...` → 选择 **Connect Device**。
+3. 在 MakeCode 左下角点 `...` ![点击左下角的 ...](./images/download_03_dots.png) → 选择 **Connect Device**。
 
-![点击左下角的 ...](./images/download_03_dots.png)
+   ![选择 Connect Device](./images/download_04_connect_device.png)
 
-![选择 Connect Device](./images/download_04_connect_device.png)
+4. 在弹窗里点 **Next** ![Next](./images/download_05_next.png)。
 
-4. 在弹窗里点 **Next**。
+5. 保持 USB 连接，在网页上点 **Pair** ![Pair 按钮](./images/download_07_pair.png)，从列表选 `BBC micro:bit CMSIS-DAP` 后点 **连接**。
 
-![Next](./images/download_05_next.png)
+   ![Pair 弹窗](./images/download_06_pair_popup.png)
 
-5. 在 micro:bit 上按住背面按钮不放，屏幕出现 "PAIRING MODE" 时松开；回到网页点 **Pair**，从列表选 `BBC micro:bit CMSIS-DAP` 后点 **连接**。
+   ![选择 BBC micro:bit CMSIS-DAP](./images/download_08_select_cmsis.png)
 
-![Pair 弹窗](./images/download_06_pair_popup.png)
-
-![Pair 按钮](./images/download_07_pair.png)
-
-![选择 BBC micro:bit CMSIS-DAP](./images/download_08_select_cmsis.png)
-
-![连接成功](./images/download_09_connected.png)
+   ![连接成功](./images/download_09_connected.png)
 
 6. 最后点 **Download** 把程序下载到 micro:bit。
 
-![Download 按钮](./images/download_10_button.png)
+   ![Download 按钮](./images/download_10_button.png)
 
-## 结果
+### 结果
 
-本地自动闭环 + 数据上云 + 网页远程控制三位一体：土壤联动灌溉、光照联动补光、温湿度显示+警报，云端可查可控。
+OLED 和云端依次显示温度、空气湿度、土壤湿度。土壤读数低于 **40** 时，水泵以 100% 功率运行 2 秒。温度低于 **25 °C** 时，彩虹灯亮白光。
 
-![案例11 效果演示](./images/case_08_result.gif)
+本节程序只上传数据，未监听网页开关。下一节再加入远程浇水。
+
+下图沿用案例 08 的实物演示，仅展示本地装置。云端数据请在本节的 SmartIoT 设备页核对。
+
+![案例 08 本地装置演示](./images/case_08_result.gif)
 
 ## 扩展知识
 
-当感知、控制、网络与决策被拧成一股绳，单体智能便升维为“生态系统”。我们的全功能智慧农场，正是这场集成的缩影。以下从多个维度解析智慧农业生态系统：
+### 三个读数各自去了哪里？
 
-一、系统集成的价值
+一轮循环里，程序先读取温度、空气湿度和土壤湿度，再把同一组数据交给云端和显示屏。接下来，土壤湿度决定水泵是否启动，温度决定彩虹灯是否亮起。空气湿度也会显示和上传，但本节没有用它控制水泵。
 
-1+1>2：单项技术各自为战价值有限，打通后数据互馈、协同决策，整体效能跃升。
+查找故障时，可以从现象反推。灯的状态不对，先看温度值；水泵启动过于频繁，先查土壤读数和探头位置。
 
-统一入口：一块看板统管灌溉、补光、通风、报警，降低操作负担。
+### 能看数据就能操作设备吗？
 
-闭环自治：本地自动保底、云端统筹优化，兼顾稳定与智能。
+这节课的程序能向网页发送读数。要让网页控制水泵，还得让主板监听开关事件。对照第 10 节，找一找接收指令的积木出现在哪里。
 
-二、智慧农业的产业链
+### 试试看：核对一组记录
 
-上游：传感器、芯片、通信模块、智能装备制造商。
+请一人读出 OLED 的三个数字，另一人记下网页最近一次更新的数据和时间。等两轮后再比一次。
 
-中游：平台与算法公司，提供数据与决策服务。
+如果屏幕先变、网页稍后才变，怎样区分上传延迟和通道顺序填错？先核对名称，再比较同一时段的变化。
 
-下游：种植户、合作社、商超与消费者，共享透明供应链。
-
-政策与金融：补贴、保险、碳交易为生态注入活水。
-
-三、可持续农业的支点
-
-节水节肥：精准投入减少浪费与污染，保护水土。
-
-减碳增收：光伏农业、循环水培降低碳足迹，绿色溢价反哺农户。
-
-韧性供给：本地化、智能化生产增强对冲击的抵御力。
-
-四、政策与标准
-
-国家战略：多国将智慧农业列入粮食安全与乡村振兴核心。
-
-标准建设：数据接口、通信协议、安全规范统一，才能破除孤岛。
-
-试点示范：园区与学校先行，积累可复制模式。
-
-五、全球案例启示
-
-荷兰：以玻璃温室+数据驱动，成为单位面积产出最高的农业强国。
-
-以色列：滴灌与物联网让荒漠变粮仓，技术对外输出。
-
-中国：北斗、5G、无人机规模化应用，走出特色智慧农业路。
-
-总结：智慧农场不是设备的堆砌，而是一套会呼吸、会学习、会协作的生命系统。你集成的这一座微型农场，正映射着人类农业从“靠天”到“知天、用天、顺天”的文明跃迁。
+</div>

@@ -1,40 +1,50 @@
 ---
 sidebar_position: 8
 sidebar_label: "Case 06: Automatic Lighting · Light-Controlled Rainbow RGB"
-description: "Automatically turn on the RGB light when ambient light is insufficient and switch it off when the surroundings are bright enough, modeling supplementary lighting in a modern greenhouse."
+description: "Use the micro:bit LED display to sense light. The RGB light shines white in dim conditions and switches off when the room brightens."
 ---
 
 # Case 06: Automatic Lighting · Light-Controlled Rainbow RGB
 
+import styles from '@site/docs/microbit/petal-series/petal-smart-farm-explorer-kit/_lesson.module.css'
+
+<div className={styles.lesson}>
+
 ## Introduction
 
-Automatically turn on the RGB light when ambient light is insufficient and switch it off when the surroundings are bright enough, modeling supplementary lighting in a modern greenhouse.
+Use the micro:bit LED display to sense light. The RGB light shines white in dim conditions and switches off when the room brightens.
 
-![Case 06 smart greenhouse](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/case_06_intro.jpg)
+![Greenhouse with a Rainbow RGB module](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/daylight_case_06_intro.jpg)
 
 ## Learning Objectives
 
-1. Combine the light sensor and RGB light again.
+1. Read ambient light with `input.lightLevel()`.
 
-2. Understand the automation rule: insufficient light → turn on the light.
+2. Watch the RGB light on J4 respond as the reading crosses a threshold.
 
 ## Teaching Preparation
 
 | Image | Item | Quantity | Notes |
 | --- | --- | --- | --- |
-| | Smart Farm Explorer Kit | 1 | Includes basswood structural parts |
+| | Smart Farm Explorer Kit | 1 | Petal:bit, RGB light and 1 four-pin cable |
 | ![micro:bit](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/prep_microbit.png) | micro:bit | 1 | Prepare separately |
-| ![PC](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/prep_pc.png) | PC | 1 | Prepare separately |
+| ![PC](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/prep_pc.png) | PC | 1 | Prepare a USB data cable as well. |
 
 ## Lesson Introduction
 
-Short winter days can limit crop growth. Greenhouses use supplementary lights as artificial suns. We will make the RGB light turn on automatically in the dark, like switching on a desk lamp for a plant.
+A cloud passes over the greenhouse. How can you turn on a light when it gets dark and turn it off when the sun comes out?
 
 ## Project Implementation
 
 ### Hardware Connection
 
-Connect the modules listed in Teaching Preparation to the designated Petal:bit ports (J1, J2, J3, J4 or IIC).
+Disconnect power. Insert the micro:bit into the black slot on Petal:bit with its LEDs facing you. Use one four-pin cable per module as shown.
+
+1. **J4** → RGB light.
+
+![J4 to RGB light](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/case06-petalbit-connection.png)
+
+The LED display senses light, so no external light sensor is needed. Point the RGB light toward the plants and away from the display.
 
 ### Programming Platform
 
@@ -68,7 +78,7 @@ Use the graphical programming platform [MakeCode](https://makecode.microbit.org/
 
 ### Write the Program
 
-![Case 06 program blocks](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/program-case-06-white.png)
+<p><a href={require('../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/program-case-06-en.png').default} target="_blank" rel="noopener noreferrer"><img src={require('../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/program-case-06-en.png').default} alt="Case 06 MakeCode blocks in English. Open full-size image" width="1406" height="893" loading="lazy" /></a></p>
 
 Use the preview below to view and run the complete program, or open the shared project in MakeCode to edit it.
 
@@ -90,27 +100,21 @@ Use the preview below to view and run the complete program, or open the shared p
 
 1. Connect the PC to your micro:bit V2 with a USB cable.
 
-   ![Connect micro:bit by USB](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_01_usb.png)
+   ![Connect micro:bit by USB](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_01_usb.gif)
 
 2. A drive named `MICROBIT` appears on the computer when the connection succeeds.
 
    ![MICROBIT drive](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_02_microbit_disk.png)
 
-3. Click `...` at the bottom left of MakeCode, then select **Connect Device**.
-
-   ![Click the three dots](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_03_dots.png)
+3. Click `...` ![Click the three dots](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_03_dots.png) at the bottom left of MakeCode, then select **Connect Device**.
 
    ![Select Connect Device](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_04_connect_device.png)
 
-4. Click **Next** in the dialog.
+4. Click **Next** ![Click Next](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_05_next.png) in the dialog.
 
-   ![Click Next](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_05_next.png)
-
-5. Hold the button on the back of the micro:bit until the display shows **PAIRING MODE**, then release it. Return to the webpage and click **Pair**. Select `BBC micro:bit CMSIS-DAP` from the list and click **Connect**.
+5. Keep the USB cable connected and click **Pair** ![Click Pair](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_07_pair.png). Select `BBC micro:bit CMSIS-DAP` from the list and click **Connect**.
 
    ![Pairing dialog](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_06_pair_popup.png)
-
-   ![Click Pair](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_07_pair.png)
 
    ![Select BBC micro:bit CMSIS-DAP](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_08_select_cmsis.png)
 
@@ -120,42 +124,28 @@ Use the preview below to view and run the complete program, or open the shared p
 
    ![Click Download](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_10_button.png)
 
-## Result
+### Result
 
-When ambient light is insufficient (below 100 lux), the RGB light shines white. It switches off automatically when the light is sufficient.
+The RGB light shines white below **100** and turns off at 100 or above. This is a relative reading from 0 to 255. Cover the LED display and then uncover it to test the response.
 
 ![Case 06 demonstration](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/case_06_result.gif)
 
 ## Extended Knowledge
 
-For plants, light is the energy source used to make food through photosynthesis. Supplementary lighting supplies part of the work normally done by the sun.
+### How does the light detect darkness?
 
-### 1. The Science of Supplementary Light
+Leaves can shade one corner of a greenhouse while sunlight reaches another. A sensor hidden in shade may switch the light on too soon. To sample the light reaching a leaf, position the LED display close to it.
 
-Chlorophyll strongly absorbs red light around 660 nm and blue light around 450 nm. Red-blue combinations support growth, while far-red and green light also influence development.
+The RGB light models a greenhouse switch. Growers also consider the crop, its stage of growth and the hours of daylight it receives. One reading cannot describe an entire day.
 
-Artificial light can extend perceived daylight and change flowering schedules, allowing growers to bring flowering forward or delay it for market timing. Crops have different light requirements; strawberries may use around 300–500 μmol/m²/s. Excess light can waste energy without improving growth.
+### Why might the light flicker?
 
-### 2. LED Plant Factories
+If the lamp shines directly on the LED display, switching on can raise the reading above 100. The program then turns the lamp off. The reading falls and the cycle repeats.
 
-A plant factory is a controlled growing space in which LEDs replace sunlight and nutrient solution can replace soil. Examples include Japan's Spread, the Netherlands' PlantLab, and urban vegetable production in Singapore.
+### Try it: Find a better position
 
-These systems can operate throughout the year, avoid occupying fertile farmland, reduce pesticide needs, and produce many times the output per unit footprint of open fields.
+Slowly shade the display with a card until the lamp turns on. Keep the card still. Aim the lamp at the display and then toward the plants. Compare the results.
 
-### 3. Growing in Special Environments
+Repeat near a window. What should both groups keep the same for a fair comparison?
 
-Red and blue LEDs have supported lettuce growing on the International Space Station, providing fresh food and a connection to living plants. Supplementary lighting can also help polar stations, remote islands and ocean-going vessels reduce dependence on supplies.
-
-Disused factories and underground shelters can become urban farms, reusing spaces within the food system.
-
-### 4. Energy and Sustainability
-
-Electricity can account for around 60–80% of plant-factory costs, making LED efficiency and renewable power important. Electricity emissions must be balanced against reductions in transport and refrigeration; the overall outcome depends on the system.
-
-LED waste heat can be recovered for heating. Closed nutrient-solution loops can reduce water use by more than 90%.
-
-### 5. Future Directions
-
-Tunable spectra may help produce crops with selected characteristics, such as tomatoes rich in lycopene. AI can adjust lighting to measured growth. Small home plant factories may become kitchen appliances.
-
-Supplementary lighting extends the possibilities of sunlight. Making an RGB light respond to darkness is a small experiment in giving plants the light they need.
+</div>

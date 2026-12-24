@@ -1,16 +1,20 @@
 ---
 sidebar_position: 4
 sidebar_label: "案例02：光照感知 · 光线小助手"
-description: "用 micro:bit 内置光敏检测环境光，把光照值显示在 OLED 上；当光线不足时 RGB 彩灯亮黄灯提示\"该补光了\"。"
+description: "用 micro:bit 的 LED 点阵感知环境光，在 OLED 上观察遮光前后的读数变化。"
 ---
 
 # 案例02：光照感知 · 光线小助手
 
+import styles from './_lesson.module.css'
+
+<div className={styles.lesson}>
+
 ## 简介
 
-用 micro:bit 内置光敏检测环境光，把光照值显示在 OLED 上；当光线不足时 RGB 彩灯亮黄灯提示"该补光了"。
+用 micro:bit 的 LED 点阵感知环境光，在 OLED 上观察遮光前后的读数变化。
 
-![智能温室搭建完成](./images/case_02_intro.jpg)
+![智能温室搭建完成](./images/daylight_case_02_intro.jpg)
 
 ## 教学目标
 
@@ -18,25 +22,30 @@ description: "用 micro:bit 内置光敏检测环境光，把光照值显示在 
 
 2. 用 OLED 模块显示数值。
 
-3. 用 RGB 彩灯做状态提示。
+3. 比较遮光前后的光照读数。
 
 ## 教学准备
 
 | 图片 | 名称 | 数量 | 备注 |
 | --- | --- | --- | --- |
-|  | 未来农场套装 | 1 | 含椴木结构件 |
+|  | 未来农场套装 | 1 | 取出花瓣基础扩展板、OLED 显示屏和 1 根四芯线 |
 | ![micro:bit](./images/prep_microbit.png) | micro:bit | 1 | 自行准备 |
-| ![PC](./images/prep_pc.png) | PC | 1 | 自行准备 |
+| ![PC](./images/prep_pc.png) | PC | 1 | 自备电脑和 USB 数据线 |
 
 ## 课程引入
 
-植物靠光进行光合作用。阴天和室内光线弱，作物就"吃不饱"。如果能随时看到光照强度，并在太暗时亮灯提醒，是不是很贴心？
+植物靠光进行光合作用。阴天和室内光线弱，作物就"吃不饱"。温室里哪个位置更亮？我们可以用什么办法比较？
 
 ## 项目制作
 
 ### 硬件连接
 
-按本课「教学准备」表格把对应模块接到 micro:bit 花瓣扩展板指定接口（J1/J2/J3/J4 或 IIC）。
+1. 断开电源，将 micro:bit 的 LED 点阵朝向自己，插入花瓣基础扩展板（Petal:bit）的黑色插槽。
+2. **IIC** 接 OLED 显示屏。
+
+本节用 micro:bit 的 LED 点阵感光，测量时请让点阵朝向光源。无需外接光照传感器或 RGB 彩灯。
+
+![IIC 接 OLED 显示屏](./images/case02-petalbit-connection.png)
 
 ### 编程平台
 
@@ -70,7 +79,7 @@ description: "用 micro:bit 内置光敏检测环境光，把光照值显示在 
 
 ### 编写程序
 
-![案例程序图](./images/program-case-02-white.png)
+<p><a href={require('./images/program-case-02-zh.png').default} target="_blank" rel="noopener noreferrer"><img src={require('./images/program-case-02-zh.png').default} alt="案例 02 的 MakeCode 中文积木程序，点击查看原图" width="563" height="821" loading="lazy" /></a></p>
 
 点击下方预览直接查看/运行完整程序；也可点击链接在 MakeCode 编辑器中打开并改造：
 
@@ -92,84 +101,52 @@ description: "用 micro:bit 内置光敏检测环境光，把光照值显示在 
 
 1. 使用 USB 线连接 PC 和 micro:bit V2。
 
-![USB 连接 micro:bit](./images/download_01_usb.png)
+   ![USB 连接 micro:bit](./images/download_01_usb.gif)
 
 2. 连接成功后，电脑上会识别出一个名为 `MICROBIT` 的盘符。
 
-![MICROBIT 盘符](./images/download_02_microbit_disk.png)
+   ![MICROBIT 盘符](./images/download_02_microbit_disk.png)
 
-3. 在 MakeCode 左下角点 `...` → 选择 **Connect Device**。
+3. 在 MakeCode 左下角点 `...` ![点击左下角的 ...](./images/download_03_dots.png) → 选择 **Connect Device**。
 
-![点击左下角的 ...](./images/download_03_dots.png)
+   ![选择 Connect Device](./images/download_04_connect_device.png)
 
-![选择 Connect Device](./images/download_04_connect_device.png)
+4. 在弹窗里点 **Next** ![Next](./images/download_05_next.png)。
 
-4. 在弹窗里点 **Next**。
+5. 保持 USB 连接，在网页上点 **Pair** ![Pair 按钮](./images/download_07_pair.png)，从列表选 `BBC micro:bit CMSIS-DAP` 后点 **连接**。
 
-![Next](./images/download_05_next.png)
+   ![Pair 弹窗](./images/download_06_pair_popup.png)
 
-5. 在 micro:bit 上按住背面按钮不放，屏幕出现 "PAIRING MODE" 时松开；回到网页点 **Pair**，从列表选 `BBC micro:bit CMSIS-DAP` 后点 **连接**。
+   ![选择 BBC micro:bit CMSIS-DAP](./images/download_08_select_cmsis.png)
 
-![Pair 弹窗](./images/download_06_pair_popup.png)
-
-![Pair 按钮](./images/download_07_pair.png)
-
-![选择 BBC micro:bit CMSIS-DAP](./images/download_08_select_cmsis.png)
-
-![连接成功](./images/download_09_connected.png)
+   ![连接成功](./images/download_09_connected.png)
 
 6. 最后点 **Download** 把程序下载到 micro:bit。
 
-![Download 按钮](./images/download_10_button.png)
+   ![Download 按钮](./images/download_10_button.png)
 
-## 结果
+### 结果
 
-OLED 实时显示当前光照值；当光线不足（< 100 lux）时，RGB 彩灯亮黄色提示。
+OLED 显示 `Light:` 和 0～255 的相对光照值，约每秒更新一次。首次读数为 0，等下一次刷新后，用手遮住 micro:bit 的 LED 点阵，观察数值是否下降。移开手后，数值应回升。
 
 ![案例02 效果演示](./images/case_02_result.gif)
 
 ## 扩展知识
 
-光，是地球上几乎所有生命的能量来源，也是调节人体与生物节律的“隐形时钟”。我们搭建的光照小助手测量的，正是这股维系生命的能量。以下从多个维度解析光环境对人类与生态的影响：
+### 光照读数能告诉我们什么？
 
-一、光对人体生理的深层影响
+靠窗的一排菜苗和墙角的一排菜苗，即使每天同时浇水，长势也可能不同。叶片利用光进行光合作用。如果前排植株长高了，后排就可能有很长一段时间被遮住。只在中午测一次，容易错过这些变化。
 
-昼夜节律：视网膜中的光敏细胞（ipRGC）接收蓝光信号，经视神经直送下丘脑“生物钟”，指挥褪黑素分泌。长期昼夜颠倒会打乱节律，导致失眠、代谢紊乱。
+micro:bit 用正面的 LED 点阵感知明暗。同一块板朝向窗户和背向窗户，读数往往不同。比较两个位置时，要让点阵朝向一致，也要留意自己的身体有没有挡住光。
 
-情绪与认知：冬季日照不足地区（如北欧）季节性抑郁发病率显著升高；充足光照能提升血清素水平，改善情绪与注意力。
+### 植物也需要黑夜吗？
 
-视力健康：自然光促进儿童视网膜发育，研究显示每日户外活动 2 小时可显著降低近视发生率。
+有些植物开花与每天连续的黑暗时长有关。例如，许多品种的菊花在夜晚足够长时才容易开花。如果夜里一直有灯光照着，花期就可能改变。因此，温室里除了控制灯的亮度，还要安排好开灯和关灯的时间。
 
-二、光污染问题
+### 试试看：给菜苗选位置
 
-定义与现状：过度或不当的人工照明即为光污染。全球约 80% 人口生活在“光雾霾”下，三分之一的人已无法用肉眼看见银河。
+选窗边和教室内侧两个位置，保持点阵的高度和朝向相同。等 OLED 刷新几次，每处连续记录三个读数。上午和下午各做一次，把结果写在同一张表里。
 
-生态干扰：海龟幼崽因城市灯光误向内陆爬行而夭折；候鸟在亮塔间迷失撞亡；昆虫趋光聚集，破坏食物链底层。
+哪一处在两个时段都更亮？如果两处的读数差距很大，先看看窗框、树影或书架的位置，再换个时间验证你的猜想。
 
-能源浪费：美国估计每年因不合理户外照明浪费的电力超过 30 亿美元，伴生大量碳排放。
-
-三、植物的光周期现象
-
-长日照与短日照：菊花、大豆属短日照植物，只在昼短夜长时开花；小麦、菠菜属长日照植物，反之开花。
-
-光质差异：红光促茎叶生长，蓝光控株型紧凑，远红光影响种子萌发——这正是本套装“智能补光”一课的科学基础。
-
-农业应用：通过人工调控光照时长与光谱，可实现反季节开花、周年生产。
-
-四、照明节能与绿色用光
-
-LED 革命：相比白炽灯，LED 节能 70%~80%，且可精准调光谱，是植物工厂的首选光源。
-
-智能调光：人体感应、日光补偿等技术让“该亮处亮、该暗处暗”，避免无效耗能。
-
-暗夜保护：多地立法限制夜间溢光，设立“暗夜公园”以恢复生态与观星权利。
-
-五、健康用光建议
-
-白天多接触自然光，尤其上午，有助于校准生物钟。
-
-夜间减少屏幕蓝光，卧室使用暖色低照度光源。
-
-城市夜景宜“见光不见灯”，用截光型灯具减少天空溢光。
-
-总结：光既是养分的源头，也是需要被尊重的生态因子。你用 micro:bit 测量的每一勒克斯，都是理解这庞大光网络的一个支点。正如生态学家所言：“黑暗不是光明的缺失，而是生命另一半的节律。”
+</div>

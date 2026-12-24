@@ -1,16 +1,20 @@
 ---
 sidebar_position: 4
 sidebar_label: "Case 02: Light Sensing · Your Light Assistant"
-description: "Use the micro:bit built-in light sensor to measure ambient light and display the reading on the OLED. When the light is insufficient, the RGB light turns yellow to indicate that supplementary lighting is needed."
+description: "Use the micro:bit LED display to sense light. Watch the reading on the OLED change as you shade the display."
 ---
 
 # Case 02: Light Sensing · Your Light Assistant
 
+import styles from '@site/docs/microbit/petal-series/petal-smart-farm-explorer-kit/_lesson.module.css'
+
+<div className={styles.lesson}>
+
 ## Introduction
 
-Use the micro:bit built-in light sensor to measure ambient light and display the reading on the OLED. When the light is insufficient, the RGB light turns yellow to indicate that supplementary lighting is needed.
+Use the micro:bit LED display to sense light. Watch the reading on the OLED change as you shade the display.
 
-![Case 02 smart greenhouse](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/case_02_intro.jpg)
+![Case 02 smart greenhouse](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/daylight_case_02_intro.jpg)
 
 ## Learning Objectives
 
@@ -18,25 +22,30 @@ Use the micro:bit built-in light sensor to measure ambient light and display the
 
 2. Display a numerical reading on the OLED.
 
-3. Use the RGB light as a status indicator.
+3. Compare readings in bright light and shade.
 
 ## Teaching Preparation
 
 | Image | Item | Quantity | Notes |
 | --- | --- | --- | --- |
-| | Smart Farm Explorer Kit | 1 | Includes basswood structural parts |
+| | Smart Farm Explorer Kit | 1 | Use Petal:bit, the OLED and one 4-pin cable. |
 | ![micro:bit](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/prep_microbit.png) | micro:bit | 1 | Prepare separately |
-| ![PC](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/prep_pc.png) | PC | 1 | Prepare separately |
+| ![PC](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/prep_pc.png) | PC | 1 | Prepare a USB data cable as well. |
 
 ## Lesson Introduction
 
-Plants use light for photosynthesis. On cloudy days or indoors, weak light can leave crops short of energy. Would it help to see the light level at any time and receive a light signal when it is too dark?
+Plants use light for photosynthesis. On cloudy days or indoors, weak light can leave crops short of energy. How could you tell which spot in the greenhouse gets more light?
 
 ## Project Implementation
 
 ### Hardware Connection
 
-Connect the modules listed in Teaching Preparation to the designated Petal:bit ports (J1, J2, J3, J4 or IIC).
+1. Disconnect power. Insert the micro:bit into the black slot on Petal:bit with its LED display facing you.
+2. **IIC** → OLED.
+
+The micro:bit LED display senses light. Keep it uncovered while taking a reading. No external light sensor or RGB module is needed.
+
+![OLED connected to IIC](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/case02-petalbit-connection.png)
 
 ### Programming Platform
 
@@ -70,7 +79,7 @@ Use the graphical programming platform [MakeCode](https://makecode.microbit.org/
 
 ### Write the Program
 
-![Case 02 program blocks](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/program-case-02-white.png)
+<p><a href={require('../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/program-case-02-en.png').default} target="_blank" rel="noopener noreferrer"><img src={require('../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/program-case-02-en.png').default} alt="Case 02 MakeCode blocks in English. Open full-size image" width="832" height="821" loading="lazy" /></a></p>
 
 Use the preview below to view and run the complete program, or open the shared project in MakeCode to edit it.
 
@@ -92,27 +101,21 @@ Use the preview below to view and run the complete program, or open the shared p
 
 1. Connect the PC to your micro:bit V2 with a USB cable.
 
-   ![Connect micro:bit by USB](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_01_usb.png)
+   ![Connect micro:bit by USB](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_01_usb.gif)
 
 2. A drive named `MICROBIT` appears on the computer when the connection succeeds.
 
    ![MICROBIT drive](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_02_microbit_disk.png)
 
-3. Click `...` at the bottom left of MakeCode, then select **Connect Device**.
-
-   ![Click the three dots](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_03_dots.png)
+3. Click `...` ![Click the three dots](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_03_dots.png) at the bottom left of MakeCode, then select **Connect Device**.
 
    ![Select Connect Device](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_04_connect_device.png)
 
-4. Click **Next** in the dialog.
+4. Click **Next** ![Click Next](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_05_next.png) in the dialog.
 
-   ![Click Next](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_05_next.png)
-
-5. Hold the button on the back of the micro:bit until the display shows **PAIRING MODE**, then release it. Return to the webpage and click **Pair**. Select `BBC micro:bit CMSIS-DAP` from the list and click **Connect**.
+5. Keep the USB cable connected and click **Pair** ![Click Pair](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_07_pair.png). Select `BBC micro:bit CMSIS-DAP` from the list and click **Connect**.
 
    ![Pairing dialog](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_06_pair_popup.png)
-
-   ![Click Pair](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_07_pair.png)
 
    ![Select BBC micro:bit CMSIS-DAP](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_08_select_cmsis.png)
 
@@ -122,42 +125,28 @@ Use the preview below to view and run the complete program, or open the shared p
 
    ![Click Download](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_10_button.png)
 
-## Result
+### Result
 
-The OLED displays the current light reading in real time. When light is insufficient (below 100 lux), the RGB light turns yellow.
+The OLED shows `Light:` and a value from 0 to 255. The first reading is 0. Wait for the next update, then shade the micro:bit LED display. The number should drop and rise again when you remove your hand. The screen updates about once a second.
 
 ![Case 02 demonstration](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/case_02_result.gif)
 
 ## Extended Knowledge
 
-Light supplies energy for almost all life on Earth and acts as an invisible clock for people and other organisms. The light assistant measures one part of this life-supporting environment.
+### How much light reaches the leaves?
 
-### 1. Light and Human Physiology
+Seedlings beside a window may grow differently from those near a wall, even with the same watering schedule. Plants use light for photosynthesis. As the front row grows taller, it may shade the plants behind it for part of the day. A single reading at noon could miss that shadow.
 
-Circadian rhythms: Light-sensitive retinal cells called ipRGCs receive blue-light signals and relay them to the body's clock in the hypothalamus, influencing melatonin. Repeated reversal of day and night can disrupt sleep and metabolism.
+The micro:bit senses light with its LED display. Turn it away from the window and watch the reading change. Keep the display facing the same way when you compare locations.
 
-Mood and attention: Regions with little winter daylight, such as northern Europe, have higher rates of seasonal depression. Sufficient light supports serotonin, mood and concentration.
+### Do plants need darkness?
 
-Vision: Natural light supports children's visual development. Studies associate around two hours outdoors each day with a lower risk of developing myopia.
+For many varieties of chrysanthemum, flowering depends on long, uninterrupted nights. A lamp left on overnight can change when the flowers appear. Growers plan when to switch lights off as well as how bright to make them.
 
-### 2. Light Pollution
+### Try it: Choose a spot for seedlings
 
-Excessive or poorly directed artificial lighting creates light pollution. Estimates suggest that about 80% of people live under affected skies and one-third cannot see the Milky Way with the naked eye.
+Compare a windowsill with a spot farther inside the room. Hold the board at the same height and angle. Wait for the OLED to refresh, then write down three readings at each spot. Repeat in the afternoon.
 
-City lighting can misdirect sea turtle hatchlings inland, confuse migrating birds around illuminated towers, and attract insects in ways that disrupt food webs. Poor outdoor lighting has been estimated to waste more than US$3 billion in electricity annually in the United States, together with associated emissions.
+Which spot was brighter both times? Look for shadows cast by a window frame, tree or shelf that might explain your results.
 
-### 3. Plant Photoperiods
-
-Short-day plants, such as chrysanthemums and soybeans, flower with shorter days and longer nights. Long-day plants, such as wheat and spinach, respond differently. Light quality also matters: red light encourages stem and leaf growth, blue affects compact growth, and far-red influences germination.
-
-These responses underpin the kit's automatic lighting lesson. Controlling duration and spectrum can enable off-season flowering and year-round production.
-
-### 4. Efficient, Environmentally Considerate Lighting
-
-LEDs use around 70–80% less energy than incandescent lighting and allow control of spectrum, making them useful in plant factories. Occupancy sensing and daylight compensation reduce unnecessary lighting. Restrictions on spill light and dark-sky parks can protect ecosystems and views of the stars.
-
-### 5. Everyday Lighting Choices
-
-Spend time in natural daylight, particularly in the morning, to support the body clock. Reduce bright screen light at night and use dim, warm bedroom lighting. Shield outdoor fixtures so they illuminate the intended area instead of the sky.
-
-Light is both an energy source and an ecological factor. Each reading from micro:bit offers a starting point for exploring this wider network. Darkness is also part of the rhythm of life.
+</div>

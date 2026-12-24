@@ -1,40 +1,54 @@
 ---
 sidebar_position: 7
 sidebar_label: "Case 05: Automatic Irrigation · Watering by Soil Moisture"
-description: "When soil moisture falls below the threshold, turn on the water pump connected to J2 for a few seconds, then stop it and wait for the water to soak in. This creates an automatic irrigation feedback loop."
+description: "Use soil moisture to decide when to start a pump. Watch the reading on the OLED as water reaches the probe."
 ---
 
 # Case 05: Automatic Irrigation · Watering by Soil Moisture
 
+import styles from '@site/docs/microbit/petal-series/petal-smart-farm-explorer-kit/_lesson.module.css'
+
+<div className={styles.lesson}>
+
 ## Introduction
 
-When soil moisture falls below the threshold, turn on the water pump connected to J2 for a few seconds, then stop it and wait for the water to soak in. This creates an automatic irrigation feedback loop.
+Use soil moisture to decide when to start a pump. Watch the reading on the OLED as water reaches the probe.
 
-![Case 05 smart greenhouse](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/case_05_intro.jpg)
+![Greenhouse with a pump and soil probe](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/daylight_case_05_intro.jpg)
 
 ## Learning Objectives
 
-1. Control the pump with the water pump module J2 on/off blocks.
+1. Read the probe on J1 and control the pump on J2.
 
-2. Implement the feedback sequence: low moisture → watering → waiting → stopping.
+2. Predict when the pump will run and when it will stop.
 
 ## Teaching Preparation
 
 | Image | Item | Quantity | Notes |
 | --- | --- | --- | --- |
-| | Smart Farm Explorer Kit | 1 | Includes basswood structural parts |
+| | Smart Farm Explorer Kit | 1 | See the parts list below. |
 | ![micro:bit](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/prep_microbit.png) | micro:bit | 1 | Prepare separately |
-| ![PC](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/prep_pc.png) | PC | 1 | Prepare separately |
+| ![PC](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/prep_pc.png) | PC | 1 | Prepare a USB data cable as well. |
+
+**Kit parts**　Petal:bit, soil moisture probe, pump kit, OLED and 3 four-pin cables.
 
 ## Lesson Introduction
 
-Farmers must water regularly, while avoiding both root damage from too much water and drought from too little. Let micro:bit become an automatic gardener: water dry soil and stop when there is enough moisture.
+Water takes time to travel from the tube to the probe. What might the program do if the soil at the probe still feels dry after the first burst?
 
 ## Project Implementation
 
 ### Hardware Connection
 
-Connect the modules listed in Teaching Preparation to the designated Petal:bit ports (J1, J2, J3, J4 or IIC).
+Disconnect power. Insert the micro:bit into the black slot on Petal:bit with its LEDs facing you. Use one four-pin cable per module as shown.
+
+1. **J1** → soil moisture probe.
+2. **J2** → pump driver, then plug the two-wire pump lead into the driver.
+3. **IIC** → OLED.
+
+![J1 to soil moisture probe, J2 to pump kit, IIC to OLED](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/case05-petalbit-connection.png)
+
+Insert the probe into the soil. Secure the outlet tube over a collection cup and keep the connectors and boards dry before applying power.
 
 ### Programming Platform
 
@@ -68,7 +82,7 @@ Use the graphical programming platform [MakeCode](https://makecode.microbit.org/
 
 ### Write the Program
 
-![Case 05 program blocks](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/program-case-05-white.png)
+<p><a href={require('../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/program-case-05-en.png').default} target="_blank" rel="noopener noreferrer"><img src={require('../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/program-case-05-en.png').default} alt="Case 05 MakeCode blocks in English. Open full-size image" width="1211" height="1573" loading="lazy" /></a></p>
 
 Use the preview below to view and run the complete program, or open the shared project in MakeCode to edit it.
 
@@ -90,27 +104,21 @@ Use the preview below to view and run the complete program, or open the shared p
 
 1. Connect the PC to your micro:bit V2 with a USB cable.
 
-   ![Connect micro:bit by USB](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_01_usb.png)
+   ![Connect micro:bit by USB](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_01_usb.gif)
 
 2. A drive named `MICROBIT` appears on the computer when the connection succeeds.
 
    ![MICROBIT drive](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_02_microbit_disk.png)
 
-3. Click `...` at the bottom left of MakeCode, then select **Connect Device**.
-
-   ![Click the three dots](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_03_dots.png)
+3. Click `...` ![Click the three dots](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_03_dots.png) at the bottom left of MakeCode, then select **Connect Device**.
 
    ![Select Connect Device](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_04_connect_device.png)
 
-4. Click **Next** in the dialog.
+4. Click **Next** ![Click Next](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_05_next.png) in the dialog.
 
-   ![Click Next](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_05_next.png)
-
-5. Hold the button on the back of the micro:bit until the display shows **PAIRING MODE**, then release it. Return to the webpage and click **Pair**. Select `BBC micro:bit CMSIS-DAP` from the list and click **Connect**.
+5. Keep the USB cable connected and click **Pair** ![Click Pair](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_07_pair.png). Select `BBC micro:bit CMSIS-DAP` from the list and click **Connect**.
 
    ![Pairing dialog](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_06_pair_popup.png)
-
-   ![Click Pair](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_07_pair.png)
 
    ![Select BBC micro:bit CMSIS-DAP](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_08_select_cmsis.png)
 
@@ -120,40 +128,28 @@ Use the preview below to view and run the complete program, or open the shared p
 
    ![Click Download](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_10_button.png)
 
-## Result
+### Result
 
-When soil moisture is below 30, the pump automatically waters for 3 seconds. It then waits 5 seconds for the water to soak in before checking again.
+The OLED shows `Soil` and the reading. Below **30**, the pump runs at **50% power for one second** and the LEDs show a cross. At 30 or above, the pump stops, a check mark appears and the program pauses for one second. Dry soil can trigger another burst on the next pass.
 
 ![Case 05 demonstration](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/case_05_result.gif)
 
 ## Extended Knowledge
 
-Water is the lifeblood of agriculture and an increasingly constrained resource. Soil-controlled automatic watering applies careful use of individual drops to a global challenge.
+### Why does the reading keep rising?
 
-### 1. Global Water Resources
+Water takes time to reach the roots. Even after the pump stops, moisture around the probe may still rise. A probe far from the outlet can report dry soil long enough to trigger another burst.
 
-About 97.5% of Earth's water is saline and only 2.5% is fresh; readily available river and lake water is a small fraction. Around two billion people live in severely water-scarce areas. Earlier UN projections warned that widespread water stress would affect countries by 2025.
+Drip irrigation delivers water near the roots. Tube length, bends and outlet height can all affect how much water reaches a plant during a burst.
 
-Pollution further reduces usable fresh water. Agricultural runoff is one cause of nutrient enrichment in rivers and lakes.
+### How would you choose a threshold?
 
-### 2. Agricultural Demand and Waste
+This example uses 30. Try recording readings just after watering and again when your plant needs water. A different potting mix or plant may call for a different threshold.
 
-Agriculture accounts for about 70% of global freshwater withdrawals, with a higher share in many developing countries. Traditional flood irrigation may use only 40–50% effectively, losing water through evaporation, leakage and runoff.
+### Try it: Measure one burst
 
-Watering by habit can supply too much, waste water, damage roots and encourage disease.
+Secure the tube over a measuring cup. Ask a partner to count pump starts while you record the total volume. Divide the volume by the number of starts.
 
-### 3. Water-Saving Irrigation
+Would you change the tube position or the watering duration first? Explain your choice.
 
-Drip systems deliver water near roots and can exceed 90% efficiency; they have helped support productive agriculture in dry regions such as Israel. Sprinklers and micro-sprinklers imitate rainfall and can save 30–50% compared with flood irrigation.
-
-Sensor-controlled watering, as demonstrated in this kit, starts a pump when moisture is low and supplies water according to need.
-
-### 4. Economic and Ecological Benefits
-
-Automation reduces manual inspections, while fertigation can deliver nutrients with water. Lower river withdrawals and drainage discharges benefit downstream wetlands and fish. Precise irrigation also helps crops withstand critical dry periods and stabilizes yields.
-
-### 5. Everyday Water Conservation
-
-Collect rainwater for suitable gardening uses and reuse appropriate household water. Choose efficient fixtures and shorter showers. Support agricultural products associated with efficient water use.
-
-Each accurately delivered drop improves our use of a shared resource. The simple rule to start the pump when dry and stop when wet illustrates responsibility to future generations.
+</div>

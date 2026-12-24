@@ -1,16 +1,20 @@
 ---
 sidebar_position: 3
 sidebar_label: "Case 01: Smart Greenhouse · First Build"
-description: "Assemble the greenhouse and write your first program: show a farm icon at startup, scroll \"Smart Farm\" when button A is pressed, and display \"Sensors Ready\" when button B is pressed to celebrate completion."
+description: "Assemble the greenhouse and write your first program: show a heart at startup, scroll \"Smart Farm\" when button A is pressed, and display \"Sensors Ready\" when button B is pressed to celebrate completion."
 ---
 
 # Case 01: Smart Greenhouse · First Build
 
+import styles from '@site/docs/microbit/petal-series/petal-smart-farm-explorer-kit/_lesson.module.css'
+
+<div className={styles.lesson}>
+
 ## Introduction
 
-Assemble the greenhouse and write your first program: show a farm icon at startup, scroll "Smart Farm" when button A is pressed, and display "Sensors Ready" when button B is pressed to celebrate completion.
+Assemble the greenhouse and write your first program: show a heart at startup, scroll "Smart Farm" when button A is pressed, and display "Sensors Ready" when button B is pressed to celebrate completion.
 
-![Case 01 smart greenhouse](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/case_01_intro.jpg)
+![Case 01 smart greenhouse](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/daylight_case_01_intro.jpg)
 
 ## Learning Objectives
 
@@ -24,9 +28,9 @@ Assemble the greenhouse and write your first program: show a farm icon at startu
 
 | Image | Item | Quantity | Notes |
 | --- | --- | --- | --- |
-| | Smart Farm Explorer Kit | 1 | Includes basswood structural parts |
+| | Smart Farm Explorer Kit | 1 | Use the wooden parts and Petal:bit. |
 | ![micro:bit](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/prep_microbit.png) | micro:bit | 1 | Prepare separately |
-| ![PC](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/prep_pc.png) | PC | 1 | Prepare separately |
+| ![PC](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/prep_pc.png) | PC | 1 | Prepare a USB data cable as well. |
 
 ## Lesson Introduction
 
@@ -36,9 +40,11 @@ A real farm needs a greenhouse before seeds can be planted. Our smart greenhouse
 
 ### Hardware Connection
 
-Connect the micro:bit to the Petal:bit base expansion board.
+Disconnect power. Hold the micro:bit with the **LED display and buttons A and B facing you**, then slide its gold edge connector into the black slot on Petal:bit. Leave all side and bottom ports empty.
 
-![Connect the micro:bit to Petal:bit](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/case01-microbit-petalbit-connection.png)
+This lesson uses only the LED display and buttons. Pressing B shows the preset message `Sensors Ready` without checking for sensors.
+
+![micro:bit inserted into Petal:bit with all sensor ports empty](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/case01-microbit-petalbit-connection.png)
 
 ### Programming Platform
 
@@ -58,7 +64,9 @@ Use the graphical programming platform [MakeCode](https://makecode.microbit.org/
 
    ![Name the project and click Create](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/setup_03_name_create.png)
 
-### Add the Extension
+### Add the Extension (Optional)
+
+This program uses only built-in blocks. You can skip to **Write the Program** and add the petal extension in Case 02.
 
 1. Click **Extensions** in the MakeCode toolbox.
 
@@ -72,7 +80,7 @@ Use the graphical programming platform [MakeCode](https://makecode.microbit.org/
 
 ### Write the Program
 
-![Case 01 program blocks](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/program-case-01-white.png)
+<p><a href={require('../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/program-case-01-en.png').default} target="_blank" rel="noopener noreferrer"><img src={require('../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/program-case-01-en.png').default} alt="Case 01 MakeCode blocks in English. Open full-size image" width="578" height="860" loading="lazy" /></a></p>
 
 Use the preview below to view and run the complete program, or open the shared project in MakeCode to edit it.
 
@@ -94,27 +102,21 @@ Use the preview below to view and run the complete program, or open the shared p
 
 1. Connect the PC to your micro:bit V2 with a USB cable.
 
-   ![Connect micro:bit by USB](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_01_usb.png)
+   ![Connect micro:bit by USB](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_01_usb.gif)
 
 2. A drive named `MICROBIT` appears on the computer when the connection succeeds.
 
    ![MICROBIT drive](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_02_microbit_disk.png)
 
-3. Click `...` at the bottom left of MakeCode, then select **Connect Device**.
-
-   ![Click the three dots](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_03_dots.png)
+3. Click `...` ![Click the three dots](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_03_dots.png) at the bottom left of MakeCode, then select **Connect Device**.
 
    ![Select Connect Device](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_04_connect_device.png)
 
-4. Click **Next** in the dialog.
+4. Click **Next** ![Click Next](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_05_next.png) in the dialog.
 
-   ![Click Next](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_05_next.png)
-
-5. Hold the button on the back of the micro:bit until the display shows **PAIRING MODE**, then release it. Return to the webpage and click **Pair**. Select `BBC micro:bit CMSIS-DAP` from the list and click **Connect**.
+5. Keep the USB cable connected and click **Pair** ![Click Pair](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_07_pair.png). Select `BBC micro:bit CMSIS-DAP` from the list and click **Connect**.
 
    ![Pairing dialog](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_06_pair_popup.png)
-
-   ![Click Pair](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_07_pair.png)
 
    ![Select BBC micro:bit CMSIS-DAP](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_08_select_cmsis.png)
 
@@ -124,42 +126,26 @@ Use the preview below to view and run the complete program, or open the shared p
 
    ![Click Download](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_10_button.png)
 
-## Result
+### Result
 
-At startup, micro:bit shows the farm icon. Press A to scroll "Smart Farm", or press B to display "Sensors Ready".
+At startup, micro:bit shows a heart. Press A to scroll "Smart Farm", or press B to display "Sensors Ready".
 
 ![Case 01 demonstration](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/case_01_result.gif)
 
 ## Extended Knowledge
 
-The greenhouse is both an ancient and a modern agricultural tool for managing climate. From Roman mica-covered growing spaces to photovoltaic smart greenhouses, it reflects the wish to overcome natural limits and obtain a dependable food supply.
+### Why open a greenhouse window?
 
-### 1. A Brief History of Greenhouses
+On a cool spring morning, sunlight passes through the glass and warms the soil and seedlings. Keeping the windows closed slows the exchange of warm indoor air with cold outdoor air. By noon, the same greenhouse may be too hot. Growers compare indoor and outdoor temperatures before opening a window or drawing a shade.
 
-Early forms: Romans used mica panels to retain warmth while growing cucumbers. The modern greenhouse developed from seventeenth-century European orangeries, which protected citrus trees through winter.
+### Growing food in a city
 
-Industrial development: Cheap glass and steel became available during the Industrial Revolution. London's Crystal Palace of 1851 demonstrated large, light-transmitting structures. In the twentieth century, Dutch multispan glass greenhouses helped lead protected cultivation worldwide.
+Rooftop greenhouses bring fresh vegetables closer to city kitchens. Some farms stack growing trays to save space. The upper trays shade the lower ones, so growers use LED lights to reach the leaves below. Drip irrigation delivers water to the roots. Excess water can be collected, treated and reused.
 
-Today's intelligent greenhouse combines sensors, automatic ventilation, supplementary lighting, and integrated irrigation and fertilization: a building that can respond to its environment.
+Lights, fans and pumps use electricity. How could a grower decide when daylight alone is enough?
 
-### 2. Transforming Crop Growth
+### Try it: What does button B tell you?
 
-Greenhouses extend the growing season, allowing crops such as tomatoes and strawberries to be produced in temperate winters. Yields per unit area can reach five to ten times those of open-field cultivation; Dutch tomato greenhouses can exceed 70 kilograms per square meter annually.
+Press B, cover a window of the model and press B again. Does the message change? Find the block that displays “Sensors Ready”. What would the program need to measure before it could tell you whether the plants need more light?
 
-Closed circulation systems can improve water and fertilizer use by 30–50% and reduce diffuse pollution.
-
-### 3. Urban Agriculture and Food Security
-
-Greenhouses near cities shorten the journey from field to table, reducing transport losses and emissions. Community farms and school greenhouses let residents and students participate in food production and reconnect with its origins. Local production also supports supply-chain resilience during disruptions such as pandemic lockdowns.
-
-### 4. Environmental Benefits and Challenges
-
-Controlled environments can reduce disease and pesticide use. Reliable output can also reduce pressure to clear wild land. Challenges include winter heating, summer cooling, disposable plastic films, and high initial investment.
-
-Photovoltaics, geothermal heating, and recyclable structural materials, including the basswood used in this kit, offer ways to reduce the environmental footprint.
-
-### 5. Future Directions
-
-Vertical farms grow crops on multiple shelves with LED lighting and can achieve high output per unit volume in urban buildings. Plant factories use fully controlled environments; Japan and Singapore have commercial examples. Digital twins model crop growth to help predict and adjust environmental conditions, adding algorithms to farming experience.
-
-Greenhouses have developed from warm shelters into data-driven agricultural systems. Your miniature greenhouse represents this wider change: using protected cultivation to help feed a growing population on limited land.
+</div>

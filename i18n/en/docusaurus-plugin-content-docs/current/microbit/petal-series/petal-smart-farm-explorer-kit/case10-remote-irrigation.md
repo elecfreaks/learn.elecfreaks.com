@@ -1,40 +1,51 @@
 ---
 sidebar_position: 12
 sidebar_label: "Case 10: Remote Irrigation · Watering from the Web"
-description: "Create a remote switch on the SmartIoT web platform and send commands to start or stop the local water pump on J2, even when you are away from the farm."
+description: "Control the pump on J2 with the SmartIoT web switch. Compare the switch position with what the pump actually does."
 ---
 
 # Case 10: Remote Irrigation · Watering from the Web
 
+import styles from '@site/docs/microbit/petal-series/petal-smart-farm-explorer-kit/_lesson.module.css'
+
+<div className={styles.lesson}>
+
 ## Introduction
 
-Create a remote switch on the SmartIoT web platform and send commands to start or stop the local water pump on J2, even when you are away from the farm.
+Control the pump on J2 with the SmartIoT web switch. Compare the switch position with what the pump actually does.
 
-![Case 10 smart greenhouse](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/case_10_intro.jpg)
+![Greenhouse pump controlled through Wi-Fi](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/daylight_case_10_intro.jpg)
 
 ## Learning Objectives
 
-1. Receive platform commands through the WiFi module J3 event handler.
+1. Receive web switch events through the Wi-Fi module on J3.
 
-2. Use incoming commands to turn the J2 water pump on or off.
+2. Compare the LED icons and pump behavior for the two switch events.
 
 ## Teaching Preparation
 
 | Image | Item | Quantity | Notes |
 | --- | --- | --- | --- |
-| | Smart Farm Explorer Kit | 1 | Includes basswood structural parts |
+| | Smart Farm Explorer Kit | 1 | Petal:bit, pump kit, Wi-Fi module and 2 four-pin cables |
 | ![micro:bit](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/prep_microbit.png) | micro:bit | 1 | Prepare separately |
-| ![PC](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/prep_pc.png) | PC | 1 | Prepare separately |
+| ![PC](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/prep_pc.png) | PC | 1 | USB data cable and 2.4 GHz Wi-Fi required. |
 
 ## Lesson Introduction
 
-Forgot to water before going out? Tap a control on a phone or computer webpage and the farm at home can water itself. That is the appeal of remote control.
+When you turn the switch on, does water keep flowing? Ask a partner to watch the tube while you operate the switch.
 
 ## Project Implementation
 
 ### Hardware Connection
 
-Connect the modules listed in Teaching Preparation to the designated Petal:bit ports (J1, J2, J3, J4 or IIC).
+Disconnect power. Insert the micro:bit into the black slot on Petal:bit with its LEDs facing you. Use one four-pin cable per module as shown.
+
+1. **J2** → pump driver, then plug the two-wire pump lead into the driver.
+2. **J3** → Wi-Fi module.
+
+![J2 to pump kit, J3 to Wi-Fi module](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/case10-petalbit-connection.png)
+
+Connect Wi-Fi to the upper right port J3 and leave J4 below it empty. Secure the outlet tube over a collection cup before applying power.
 
 ### Programming Platform
 
@@ -68,7 +79,9 @@ Use the graphical programming platform [MakeCode](https://makecode.microbit.org/
 
 ### Write the Program
 
-![Case 10 program blocks](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/program-case-10-white.png)
+Create a device on [SmartIoT](https://www.smartiot.space/). In your own copy of the project below, enter the 2.4 GHz network name and password, your account’s `User Token` and the device `Topic`. Keep **J3** and **115200 baud**. Do not share a project containing passwords or tokens. See the [SmartIoT Quick Start](https://wiki.elecfreaks.com/en/smartiot/smartiot-quick-start/).
+
+<p><a href={require('../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/program-case-10-en.png').default} target="_blank" rel="noopener noreferrer"><img src={require('../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/program-case-10-en.png').default} alt="Case 10 MakeCode blocks in English. Open full-size image" width="1141" height="1231" loading="lazy" /></a></p>
 
 Use the preview below to view and run the complete program, or open the shared project in MakeCode to edit it.
 
@@ -90,27 +103,21 @@ Use the preview below to view and run the complete program, or open the shared p
 
 1. Connect the PC to your micro:bit V2 with a USB cable.
 
-   ![Connect micro:bit by USB](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_01_usb.png)
+   ![Connect micro:bit by USB](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_01_usb.gif)
 
 2. A drive named `MICROBIT` appears on the computer when the connection succeeds.
 
    ![MICROBIT drive](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_02_microbit_disk.png)
 
-3. Click `...` at the bottom left of MakeCode, then select **Connect Device**.
-
-   ![Click the three dots](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_03_dots.png)
+3. Click `...` ![Click the three dots](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_03_dots.png) at the bottom left of MakeCode, then select **Connect Device**.
 
    ![Select Connect Device](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_04_connect_device.png)
 
-4. Click **Next** in the dialog.
+4. Click **Next** ![Click Next](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_05_next.png) in the dialog.
 
-   ![Click Next](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_05_next.png)
-
-5. Hold the button on the back of the micro:bit until the display shows **PAIRING MODE**, then release it. Return to the webpage and click **Pair**. Select `BBC micro:bit CMSIS-DAP` from the list and click **Connect**.
+5. Keep the USB cable connected and click **Pair** ![Click Pair](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_07_pair.png). Select `BBC micro:bit CMSIS-DAP` from the list and click **Connect**.
 
    ![Pairing dialog](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_06_pair_popup.png)
-
-   ![Click Pair](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_07_pair.png)
 
    ![Select BBC micro:bit CMSIS-DAP](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_08_select_cmsis.png)
 
@@ -120,36 +127,28 @@ Use the preview below to view and run the complete program, or open the shared p
 
    ![Click Download](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_10_button.png)
 
-## Result
+### Result
 
-Send "pump_on" or "pump_off" commands from the SmartIoT webpage. The micro:bit receives them and starts or stops the pump on J2.
+Switch on to show a large heart and run the pump at **100% power for two seconds**. It then stops automatically. Switching off shows a small heart and sends a stop command. Switch off and on again for another trial.
 
 ![Case 10 demonstration](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/case_10_result.gif)
 
 ## Extended Knowledge
 
-Remote control lets people act without standing beside the equipment. Web-controlled watering moves one part of farm work from the field to a phone or computer.
+### Does the switch match the water flow?
 
-### 1. Technical Foundations
+Switching on sends one event. The pump runs for two seconds, so the water may stop while the switch still looks on. Compare the switch, the heart icon and the flow.
 
-A command travels from a webpage or phone to the cloud, then to the device. The device executes it and reports its state, completing a command-response loop.
+A dashboard cannot tell you whether a tube is bent or water reached the pot.
 
-Reliable networks and low latency support dependable control. A local fallback is needed when connectivity fails. Authentication and signed commands help prevent unauthorized or mistaken control.
+### Where should you check first?
 
-### 2. Real-World Farm Applications
+If the icon stays the same, check the device and network. If it changes but no water appears, disconnect power before checking the driver, pump plug and tube.
 
-Jiansanjiang in Heilongjiang, China, demonstrates automation across rice transplanting, fertilization and harvesting, allowing one operator to oversee a large area. Dutch greenhouse clusters support remote management of light, water, nutrients and climate. Remote feeding, cleaning and environmental control in livestock farming can also reduce unnecessary contact and disease transmission.
+### Try it: Time a watering cycle
 
-### 3. Changing the Farmer's Role
+One person calls out the click time. A partner notes when the icon changes and when water starts and stops. Reset the switch after each trial.
 
-Work shifts toward monitoring, decisions and maintenance. Reading data, using apps and basic troubleshooting become useful skills. Experienced farmers' knowledge can be recorded digitally and applied across larger areas.
+Repeat three times. Which is more consistent, the delay before water appears or the duration of flow? Suggest a reason.
 
-### 4. The Digital Divide
-
-Poor network access, limited equipment and insufficient training can exclude smallholders. Hardware and communication costs can remain difficult for low-income farmers. Affordable kits, interfaces in local languages, and community training can help close these gaps.
-
-### 5. The Future Agricultural Workforce
-
-People can set strategies while machines execute tasks. Technology may attract more young people and women to rural opportunities. Flexible remote scheduling can help farms respond to extreme weather or sudden market changes.
-
-Remote control expands what an individual farmer can manage. A click to start a pump illustrates the wider shift from physically intensive work toward knowledge-intensive agriculture.
+</div>

@@ -6,11 +6,15 @@ description: "Read air temperature and humidity with the IIC temperature and RH 
 
 # Case 03: Greenhouse Weather Station · Temperature and Humidity
 
+import styles from '@site/docs/microbit/petal-series/petal-smart-farm-explorer-kit/_lesson.module.css'
+
+<div className={styles.lesson}>
+
 ## Introduction
 
 Read air temperature and humidity with the IIC temperature and RH sensor and display both readings on the OLED to build a miniature weather station.
 
-![Case 03 smart greenhouse](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/case_03_intro.jpg)
+![Case 03 smart greenhouse](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/daylight_case_03_intro.jpg)
 
 ## Learning Objectives
 
@@ -22,9 +26,9 @@ Read air temperature and humidity with the IIC temperature and RH sensor and dis
 
 | Image | Item | Quantity | Notes |
 | --- | --- | --- | --- |
-| | Smart Farm Explorer Kit | 1 | Includes basswood structural parts |
+| | Smart Farm Explorer Kit | 1 | Use Petal:bit, the temperature and humidity sensor, the OLED and two 4-pin cables. |
 | ![micro:bit](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/prep_microbit.png) | micro:bit | 1 | Prepare separately |
-| ![PC](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/prep_pc.png) | PC | 1 | Prepare separately |
+| ![PC](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/prep_pc.png) | PC | 1 | Prepare a USB data cable as well. |
 
 ## Lesson Introduction
 
@@ -34,7 +38,13 @@ Temperature and humidity are two important numbers to watch in a greenhouse. Exc
 
 ### Hardware Connection
 
-Connect the modules listed in Teaching Preparation to the designated Petal:bit ports (J1, J2, J3, J4 or IIC).
+1. Disconnect power. Insert the micro:bit into the black slot on Petal:bit with its LED display facing you.
+2. **IIC** → temperature and humidity sensor.
+3. **IIC** → OLED.
+
+Leave J1–J4 empty.
+
+![Temperature and humidity sensor and OLED connected to IIC](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/case03-petalbit-connection.png)
 
 ### Programming Platform
 
@@ -68,7 +78,7 @@ Use the graphical programming platform [MakeCode](https://makecode.microbit.org/
 
 ### Write the Program
 
-![Case 03 program blocks](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/program-case-03-white.png)
+<p><a href={require('../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/program-case-03-en.png').default} target="_blank" rel="noopener noreferrer"><img src={require('../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/program-case-03-en.png').default} alt="Case 03 MakeCode blocks in English. Open full-size image" width="1154" height="1080" loading="lazy" /></a></p>
 
 Use the preview below to view and run the complete program, or open the shared project in MakeCode to edit it.
 
@@ -90,27 +100,21 @@ Use the preview below to view and run the complete program, or open the shared p
 
 1. Connect the PC to your micro:bit V2 with a USB cable.
 
-   ![Connect micro:bit by USB](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_01_usb.png)
+   ![Connect micro:bit by USB](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_01_usb.gif)
 
 2. A drive named `MICROBIT` appears on the computer when the connection succeeds.
 
    ![MICROBIT drive](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_02_microbit_disk.png)
 
-3. Click `...` at the bottom left of MakeCode, then select **Connect Device**.
-
-   ![Click the three dots](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_03_dots.png)
+3. Click `...` ![Click the three dots](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_03_dots.png) at the bottom left of MakeCode, then select **Connect Device**.
 
    ![Select Connect Device](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_04_connect_device.png)
 
-4. Click **Next** in the dialog.
+4. Click **Next** ![Click Next](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_05_next.png) in the dialog.
 
-   ![Click Next](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_05_next.png)
-
-5. Hold the button on the back of the micro:bit until the display shows **PAIRING MODE**, then release it. Return to the webpage and click **Pair**. Select `BBC micro:bit CMSIS-DAP` from the list and click **Connect**.
+5. Keep the USB cable connected and click **Pair** ![Click Pair](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_07_pair.png). Select `BBC micro:bit CMSIS-DAP` from the list and click **Connect**.
 
    ![Pairing dialog](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_06_pair_popup.png)
-
-   ![Click Pair](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_07_pair.png)
 
    ![Select BBC micro:bit CMSIS-DAP](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_08_select_cmsis.png)
 
@@ -120,38 +124,28 @@ Use the preview below to view and run the complete program, or open the shared p
 
    ![Click Download](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_10_button.png)
 
-## Result
+### Result
 
-The OLED shows temperature at the top and humidity at the bottom, refreshing once every second.
+The OLED shows `Temperature` (°C) above `Humidity` (% RH). The program pauses for one second after each update.
 
 ![Case 03 demonstration](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/case_03_result.gif)
 
 ## Extended Knowledge
 
-Weather is a diary of Earth's atmosphere. Temperature and humidity are two entries closely connected to people and agriculture. Our greenhouse station is a miniature climate observatory.
+### Why read both numbers?
 
-### 1. Temperature, Humidity and Comfort
+On a cool morning, droplets often hang inside a greenhouse. Air next to the cover cools overnight. If it gets cold enough, water vapor condenses into droplets.
 
-Building and health discussions often describe air temperatures around 20–25°C and relative humidity around 40% as comfortable conditions. Urban heat islands can substantially change the local experience of these conditions.
+The OLED shows relative humidity. As air cools, relative humidity can rise even when no extra water enters the air.
 
-### 2. Weather and Agriculture
+### What might a grower miss?
 
-Frost, prolonged rain, and hot dry winds are major agricultural hazards. Advance knowledge of temperature and humidity trends can help farmers bring harvests forward, cover crops or improve drainage.
+Damp leaves can favor disease. A reading at noon may miss a humid spell at dawn. Growers compare overnight readings with outdoor conditions to decide when to ventilate.
 
-Crops require accumulated warmth to mature. Rice, for example, may require about 2,000–3,000°C·days over its growing period; weather records help calculate agricultural timing. High humidity favors fungi, so weather data can also support warnings of powdery or downy mildew.
+### Try it: Track an open door
 
-### 3. Extreme Weather and Climate Change
+Keep the sensor in a shaded spot away from water droplets. Record the time, temperature and relative humidity before opening the model door. Open it and record both values every minute for five minutes without moving the sensor.
 
-Heavy rain, drought and heatwaves have become more intense or frequent in recent decades. IPCC assessments identify human activity as a principal driver. Around one-third of food-producing regions face climate risks, with smallholders particularly exposed.
+Which reading changes first? If neither changes much, compare conditions inside and outside the model. When could you try again?
 
-Stress-tolerant varieties, water-conserving cultivation and climate-smart agriculture (CSA) are approaches to adaptation.
-
-### 4. The Development of Weather Monitoring
-
-Observation has progressed from clouds, seasonal signs and experience to networks of ground stations, radar and weather satellites. Small sensor modules make measurement affordable enough for students and citizen science. Open meteorological data also supports applications for planting, travel and energy.
-
-### 5. Personal and Community Responses
-
-Household temperature and humidity meters can help people notice conditions in rooms used by children or older adults, including dry winter air or damp rainy seasons. Communities can improve drainage and shade to reduce heat effects. School weather corners develop data literacy.
-
-Lower-emission transport and energy conservation contribute to climate mitigation. Recording weather is more than collecting numbers: it is a way to understand how people coexist with the atmosphere.
+</div>

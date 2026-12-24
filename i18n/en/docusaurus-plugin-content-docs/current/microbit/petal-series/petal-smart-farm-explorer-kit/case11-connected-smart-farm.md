@@ -1,40 +1,57 @@
 ---
 sidebar_position: 13
 sidebar_label: "Case 11: Complete Smart Farm · Cloud Integration"
-description: "Combine lessons 9 and 10 with local automation, cloud data uploads and remote web control to build a complete IoT smart farm."
+description: "Display air temperature, relative humidity and soil moisture on the OLED and send all three readings to SmartIoT. Local readings control the pump and light."
 ---
 
 # Case 11: Complete Smart Farm · Cloud Integration
 
+import styles from '@site/docs/microbit/petal-series/petal-smart-farm-explorer-kit/_lesson.module.css'
+
+<div className={styles.lesson}>
+
 ## Introduction
 
-Combine lessons 9 and 10 with local automation, cloud data uploads and remote web control to build a complete IoT smart farm.
+Display air temperature, relative humidity and soil moisture on the OLED and send all three readings to SmartIoT. Local readings control the pump and light.
 
-![Case 11 smart greenhouse](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/case_11_intro.jpg)
+![Smart farm with local controls and Wi-Fi](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/daylight_case_11_intro.jpg)
 
 ## Learning Objectives
 
-1. Integrate local feedback control with cloud communication.
+1. Compare the readings on the OLED and the dashboard.
 
-2. Understand how automatic and remote control modes coexist.
+2. Identify the two control variables and distinguish data uploads from remote commands.
 
 ## Teaching Preparation
 
 | Image | Item | Quantity | Notes |
 | --- | --- | --- | --- |
-| | Smart Farm Explorer Kit | 1 | Includes basswood structural parts |
+| | Smart Farm Explorer Kit | 1 | See the parts list below. |
 | ![micro:bit](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/prep_microbit.png) | micro:bit | 1 | Prepare separately |
-| ![PC](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/prep_pc.png) | PC | 1 | Prepare separately |
+| ![PC](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/prep_pc.png) | PC | 1 | USB data cable and 2.4 GHz Wi-Fi required. |
+
+**Kit parts**　Petal:bit, soil moisture probe, pump kit, Wi-Fi module, RGB light, temperature and humidity sensor, OLED and 6 four-pin cables.
 
 ## Lesson Introduction
 
-You have learned each function separately. Now make them work together: the farm normally cares for itself, while you can intervene through the platform whenever needed.
+If the dashboard shows soil moisture, can it also start the pump? Look for the upload blocks and the condition that starts watering.
 
 ## Project Implementation
 
 ### Hardware Connection
 
-Connect the modules listed in Teaching Preparation to the designated Petal:bit ports (J1, J2, J3, J4 or IIC).
+Disconnect power. Insert the micro:bit into the black slot on Petal:bit with its LEDs facing you. Use one four-pin cable per module as shown.
+
+1. **J1** → soil moisture probe.
+2. **J2** → pump driver, then plug the two-wire pump lead into the driver.
+3. **J3** → Wi-Fi module.
+4. **J4** → RGB light.
+5. **IIC** → temperature and humidity sensor.
+6. **IIC** → OLED.
+
+![J1 to soil moisture probe, J2 to pump kit, J3 to Wi-Fi module, J4 to RGB light, IIC to temperature and humidity sensor, IIC to OLED](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/case11-petalbit-connection.png)
+
+Check J1–J4 on the sides first, then the IIC connections. Secure the outlet tube over a collection cup.
 
 ### Programming Platform
 
@@ -68,7 +85,9 @@ Use the graphical programming platform [MakeCode](https://makecode.microbit.org/
 
 ### Write the Program
 
-![Case 11 program blocks](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/program-case-11-white.png)
+Create a device on [SmartIoT](https://www.smartiot.space/). In your own copy of the project below, enter the 2.4 GHz network name and password, your account’s `User Token` and the device `Topic`. Keep **J3** and **115200 baud**. Do not share a project containing passwords or tokens. See the [SmartIoT Quick Start](https://wiki.elecfreaks.com/en/smartiot/smartiot-quick-start/).
+
+<p><a href={require('../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/program-case-11-en.png').default} target="_blank" rel="noopener noreferrer"><img src={require('../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/program-case-11-en.png').default} alt="Case 11 MakeCode blocks in English. Open full-size image" width="1406" height="3481" loading="lazy" /></a></p>
 
 Use the preview below to view and run the complete program, or open the shared project in MakeCode to edit it.
 
@@ -90,27 +109,21 @@ Use the preview below to view and run the complete program, or open the shared p
 
 1. Connect the PC to your micro:bit V2 with a USB cable.
 
-   ![Connect micro:bit by USB](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_01_usb.png)
+   ![Connect micro:bit by USB](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_01_usb.gif)
 
 2. A drive named `MICROBIT` appears on the computer when the connection succeeds.
 
    ![MICROBIT drive](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_02_microbit_disk.png)
 
-3. Click `...` at the bottom left of MakeCode, then select **Connect Device**.
-
-   ![Click the three dots](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_03_dots.png)
+3. Click `...` ![Click the three dots](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_03_dots.png) at the bottom left of MakeCode, then select **Connect Device**.
 
    ![Select Connect Device](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_04_connect_device.png)
 
-4. Click **Next** in the dialog.
+4. Click **Next** ![Click Next](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_05_next.png) in the dialog.
 
-   ![Click Next](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_05_next.png)
-
-5. Hold the button on the back of the micro:bit until the display shows **PAIRING MODE**, then release it. Return to the webpage and click **Pair**. Select `BBC micro:bit CMSIS-DAP` from the list and click **Connect**.
+5. Keep the USB cable connected and click **Pair** ![Click Pair](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_07_pair.png). Select `BBC micro:bit CMSIS-DAP` from the list and click **Connect**.
 
    ![Pairing dialog](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_06_pair_popup.png)
-
-   ![Click Pair](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_07_pair.png)
 
    ![Select BBC micro:bit CMSIS-DAP](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_08_select_cmsis.png)
 
@@ -120,38 +133,32 @@ Use the preview below to view and run the complete program, or open the shared p
 
    ![Click Download](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_10_button.png)
 
-## Result
+### Result
 
-Combine local automatic control, cloud uploads and remote web control: soil-controlled irrigation, light-controlled supplementary lighting, temperature and humidity display and alarms, with cloud monitoring and control.
+The OLED and dashboard show temperature, humidity and soil moisture in that order. Below a soil reading of **40**, the pump runs at full power for two seconds. Below **25 °C**, the RGB light shines white.
 
-![Case 11 demonstration](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/case_08_result.gif)
+This program uploads data without listening for web switch events. Case 12 adds remote watering.
+
+The clip from Case 08 illustrates the local hardware only. Check this project’s cloud readings on the SmartIoT device page.
+
+![Local hardware demonstration from Case 08](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/case_08_result.gif)
 
 ## Extended Knowledge
 
-When sensing, control, networking and decisions work together, individual devices become a connected system. The complete smart farm is a small example of this integration.
+### Where do the readings go?
 
-### 1. The Value of Integration
+The program sends the same temperature, air humidity and soil readings to the cloud and OLED. Soil moisture controls the pump. Temperature controls the light. Air humidity appears in both displays but does not control watering.
 
-Separate technologies have limited value in isolation. Linking their data and decisions can make the whole more effective than its parts. A single dashboard for irrigation, lighting, ventilation and alarms reduces the burden on operators.
+If the lamp behaves unexpectedly, check temperature first. If the pump starts too often, check the probe position and soil reading.
 
-Local automatic control provides a dependable foundation, while cloud coordination can improve broader decisions.
+### Can the dashboard send a command?
 
-### 2. The Smart Agriculture Supply Chain
+Uploading readings and responding to a switch require different blocks. Compare this project with Case 10. Which one listens for switch events?
 
-Upstream suppliers make sensors, chips, communication modules and intelligent equipment. Platform and algorithm companies provide data and decision services. Growers, cooperatives, retailers and consumers participate downstream in a more transparent supply chain.
+### Try it: Compare two records
 
-Subsidies, insurance and carbon markets can provide policy and financial support.
+Read the three OLED values aloud while a partner records the latest dashboard values and timestamp. Repeat after two cycles.
 
-### 3. Supporting Sustainable Agriculture
+If the screen changes first, how could you distinguish a delay from swapped labels? Compare channel names and changes over the same period.
 
-Precise use of water and fertilizer reduces waste and pollution. Photovoltaic agriculture and recirculating hydroponics can reduce environmental impacts, while market premiums for greener produce can support farmers. Local, intelligent production can strengthen resilience to disruptions.
-
-### 4. Policy and Standards
-
-Many countries connect smart agriculture with food security and rural development. Shared data interfaces, communication protocols and security standards are necessary to reduce data silos. Demonstration sites in agricultural parks and schools can help develop approaches that others can adopt.
-
-### 5. Lessons from Global Examples
-
-The Netherlands combines glass greenhouses with data-driven cultivation for high productivity per unit area. Israel combines drip irrigation and IoT in arid agriculture and exports related technology. China applies BeiDou positioning, 5G and drones at scale.
-
-A smart farm is an interacting system rather than a pile of equipment. Your integrated miniature farm models the move toward understanding, using and adapting to environmental conditions.
+</div>

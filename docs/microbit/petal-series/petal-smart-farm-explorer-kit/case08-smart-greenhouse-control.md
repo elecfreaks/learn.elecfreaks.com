@@ -1,40 +1,56 @@
 ---
 sidebar_position: 10
 sidebar_label: "案例08：综合环境管家 · 本地闭环智能温室"
-description: "整合前 7 课：土壤→自动灌溉、光→自动补光、温湿度→显示+警报，形成纯本地全自动温室。"
+description: "让一块 micro:bit 同时管理浇水、灯光和温湿度显示。水泵看土壤湿度，彩虹灯看温度，OLED 在满足警报条件时显示提示。"
 ---
 
 # 案例08：综合环境管家 · 本地闭环智能温室
 
+import styles from './_lesson.module.css'
+
+<div className={styles.lesson}>
+
 ## 简介
 
-整合前 7 课：土壤→自动灌溉、光→自动补光、温湿度→显示+警报，形成纯本地全自动温室。
+让一块 micro:bit 同时管理浇水、灯光和温湿度显示。水泵看土壤湿度，彩虹灯看温度，OLED 在满足警报条件时显示提示。
 
-![智能温室搭建完成](./images/case_08_intro.jpg)
+![连接灌溉装置、传感器、彩虹灯和显示屏的温室](./images/daylight_case_08_intro.jpg)
 
 ## 教学目标
 
-1. 把多个独立案例合并为一个程序。
+1. 把土壤湿度、温度和空气湿度分配给不同的判断条件。
 
-2. 理解多任务在 `forever` 中的协调。
+2. 按循环顺序追踪读数、动作和屏幕变化。
 
 ## 教学准备
 
 | 图片 | 名称 | 数量 | 备注 |
 | --- | --- | --- | --- |
-|  | 未来农场套装 | 1 | 含椴木结构件 |
+|  | 未来农场套装 | 1 | 本节用到的配件见下方清单 |
 | ![micro:bit](./images/prep_microbit.png) | micro:bit | 1 | 自行准备 |
-| ![PC](./images/prep_pc.png) | PC | 1 | 自行准备 |
+| ![PC](./images/prep_pc.png) | PC | 1 | 自备电脑和 USB 数据线 |
+
+**本节配件**　花瓣基础扩展板、土壤湿度传感器、水泵套件、RGB 彩虹灯、温湿度传感器、OLED 显示屏及 5 根四芯线。
 
 ## 课程引入
 
-单个功能像器官，组合起来才是"生命"。今天我们把眼（传感器）、手（执行器）、脑（程序）连起来，温室真正"活"了。
+土壤很干，但空气很湿，水泵会开吗？先分别找出水泵和警报读取的变量，再对照屏幕判断。
 
 ## 项目制作
 
 ### 硬件连接
 
-按本课「教学准备」表格把对应模块接到 micro:bit 花瓣扩展板指定接口（J1/J2/J3/J4 或 IIC）。
+断开电源，将 micro:bit 的 LED 点阵朝向自己，插入花瓣基础扩展板（Petal:bit）的黑色插槽。按下图用四芯线连接模块。
+
+1. **J1** 接土壤湿度传感器。
+2. **J2** 接水泵驱动板，再把水泵的两芯插头接到驱动板。
+3. **J4** 接 RGB 彩虹灯。
+4. **IIC** 接温湿度传感器。
+5. **IIC** 接 OLED 显示屏。
+
+![J1 接土壤湿度传感器，J2 接水泵套件，J4 接 RGB 彩虹灯，IIC 接温湿度传感器，IIC 接 OLED 显示屏](./images/case08-petalbit-connection.png)
+
+让土壤探针接触基质，温湿度传感器留在空气中。固定水管，把出水口对准接水杯。灯光由温度控制，遮住点阵不会触发补光。
 
 ### 编程平台
 
@@ -68,7 +84,7 @@ description: "整合前 7 课：土壤→自动灌溉、光→自动补光、温
 
 ### 编写程序
 
-![案例程序图](./images/program-case-08-white.png)
+<p><a href={require('./images/program-case-08-zh.png').default} target="_blank" rel="noopener noreferrer"><img src={require('./images/program-case-08-zh.png').default} alt="案例 08 的 MakeCode 中文积木程序，点击查看原图" width="1411" height="2606" loading="lazy" /></a></p>
 
 点击下方预览直接查看/运行完整程序；也可点击链接在 MakeCode 编辑器中打开并改造：
 
@@ -90,84 +106,54 @@ description: "整合前 7 课：土壤→自动灌溉、光→自动补光、温
 
 1. 使用 USB 线连接 PC 和 micro:bit V2。
 
-![USB 连接 micro:bit](./images/download_01_usb.png)
+   ![USB 连接 micro:bit](./images/download_01_usb.gif)
 
 2. 连接成功后，电脑上会识别出一个名为 `MICROBIT` 的盘符。
 
-![MICROBIT 盘符](./images/download_02_microbit_disk.png)
+   ![MICROBIT 盘符](./images/download_02_microbit_disk.png)
 
-3. 在 MakeCode 左下角点 `...` → 选择 **Connect Device**。
+3. 在 MakeCode 左下角点 `...` ![点击左下角的 ...](./images/download_03_dots.png) → 选择 **Connect Device**。
 
-![点击左下角的 ...](./images/download_03_dots.png)
+   ![选择 Connect Device](./images/download_04_connect_device.png)
 
-![选择 Connect Device](./images/download_04_connect_device.png)
+4. 在弹窗里点 **Next** ![Next](./images/download_05_next.png)。
 
-4. 在弹窗里点 **Next**。
+5. 保持 USB 连接，在网页上点 **Pair** ![Pair 按钮](./images/download_07_pair.png)，从列表选 `BBC micro:bit CMSIS-DAP` 后点 **连接**。
 
-![Next](./images/download_05_next.png)
+   ![Pair 弹窗](./images/download_06_pair_popup.png)
 
-5. 在 micro:bit 上按住背面按钮不放，屏幕出现 "PAIRING MODE" 时松开；回到网页点 **Pair**，从列表选 `BBC micro:bit CMSIS-DAP` 后点 **连接**。
+   ![选择 BBC micro:bit CMSIS-DAP](./images/download_08_select_cmsis.png)
 
-![Pair 弹窗](./images/download_06_pair_popup.png)
-
-![Pair 按钮](./images/download_07_pair.png)
-
-![选择 BBC micro:bit CMSIS-DAP](./images/download_08_select_cmsis.png)
-
-![连接成功](./images/download_09_connected.png)
+   ![连接成功](./images/download_09_connected.png)
 
 6. 最后点 **Download** 把程序下载到 micro:bit。
 
-![Download 按钮](./images/download_10_button.png)
+   ![Download 按钮](./images/download_10_button.png)
 
-## 结果
+### 结果
 
-土壤过干自动灌溉、光照不足自动补光、温湿度实时显示、异常自动警报——一个会自我调节的温室。
+土壤读数低于 **30** 时，水泵以 100% 功率运行 2 秒。程序先用上轮温度判断是否亮白灯（低于 **25 °C** 亮，初值为 0），再读取并显示本轮温湿度。
 
-![案例08 效果演示](./images/case_08_result.gif)
+温度高于 **35 °C** 或相对湿度低于 **80%** 时，OLED 显示 `Warning`，暂停 0.5 秒。
+
+![案例 08 效果演示](./images/case_08_result.gif)
 
 ## 扩展知识
 
-自动化的核心，是让机器替我们“看—想—做”的循环持续运转。我们的综合环境管家，正是把多个传感器与执行器连成一张会自我调整的网。以下从多个维度解析闭环控制与自动化：
+### 水泵怎样知道该停了？
 
-一、什么是闭环控制
+在本节的温室里，探头先测土壤湿度，程序再决定要不要浇水。水渗到探头附近后，下一次读数随之改变，水泵也会作出新的响应。这种把动作结果再送回判断过程的做法叫作反馈。
 
-开环与闭环：开环“发了指令就完事”（如老式定时器）；闭环则“发了指令还看结果”，用反馈不断纠偏。
+水从管口流到探头需要时间。如果出水口太远，水还在路上，程序可能已经开始下一次判断。观察水泵连续启动的次数，有助于检查探头位置是否合适。
 
-经典结构：传感器测量→与设定值比较→控制器决策→执行器动作→再测量，形成回路。
+### 同一轮里的读数一样新吗？
 
-生活例子：空调恒温、电饭煲保压、汽车定速巡航，全是闭环。
+程序先判断灯光，再读取本轮温度。开机时，温度变量的初值为 0。即使教室里已经很暖，灯也可能先亮一下。看懂执行顺序，就能解释这个短暂的现象。
 
-二、自动化在农业的应用
+### 试试看：在纸上跑两轮
 
-环境调控：温室依温湿度自动通风、补光、灌溉，恒稳在最适区间。
+假设两轮温度都为 28 °C，空气相对湿度为 85%，土壤读数先是 25，后来变成 42。画两行表格，依次填入水泵状态、判断灯光时的温度、灯光状态和屏幕提示。
 
-精准作业：无人机巡田、自动播种、机器人采摘，降低人工依赖。
+比较两行，找出哪一次动作取决于上一轮的数据。若把读取温度移到控灯之前，第一轮会有什么变化？
 
-全产业链：从育苗、种养到分拣、溯源，自动化贯穿始终。
-
-三、反馈机制的科学
-
-负反馈维稳：偏离目标就反向修正（太热则降温），是系统稳定的基石。
-
-正反馈放大：少数场景会“越偏越远”（如病虫爆发），需人工干预打断。
-
-延迟与震荡：浇水后土壤渗水有延迟，若采样太频繁会反复启停——“等待渗透”的设计正是为消除震荡。
-
-四、自动化的利弊权衡
-
-利：稳定、省工、可夜间值守、数据可追溯。
-
-弊：初期投入高、依赖供电与网络、故障可能“ silently 失控”。
-
-人文：过度自动化可能削弱劳作与自然的连接，需把握“辅助而非替代”。
-
-五、未来自动化
-
-边缘智能：数据本地即时处理，断网也能自治。
-
-集群协同：多温室、多农场联网，统一调度水肥与能源。
-
-人机共融：人定目标、机器执行，把决策权留在人手中。
-
-总结：闭环不是冰冷的循环，而是把人的经验“写进”了系统。你让温室自己决定何时浇水、何时通风，本质上是在训练一个永不疲倦的“数字园丁”。正如控制论之父维纳所言：“有效的行为，来自对环境的有效反馈。”
+</div>

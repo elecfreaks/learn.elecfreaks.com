@@ -1,0 +1,136 @@
+/* Shared only by the twelve bilingual Smart Farm lessons. */
+:global(.theme-doc-markdown):has(> .lesson) > h1 {
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  line-height: 1.35;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  margin-block-end: 1.5rem;
+}
+
+.lesson {
+  max-width: 52rem;
+  overflow-wrap: anywhere;
+  line-height: 1.8;
+  --ifm-paragraph-margin-bottom: 0.9rem;
+}
+
+.lesson h2 {
+  margin: 2.4rem 0 1rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--ifm-color-emphasis-200);
+  font-size: 1.625rem;
+  line-height: 1.4;
+}
+
+.lesson h2:first-child { margin-top: 0; }
+
+.lesson h3 {
+  font-size: 1.25rem;
+  line-height: 1.5;
+  margin: 1.65rem 0 0.7rem;
+}
+
+.lesson h2 + h3 { margin-top: 1rem; }
+.lesson ol { padding-inline-start: 1.65rem; }
+.lesson li::marker { font-weight: 600; }
+.lesson li > p:last-child { margin-bottom: 0; }
+.lesson li + li { margin-top: 0.45rem; }
+
+.lesson img {
+  max-width: 100%;
+  height: auto;
+  vertical-align: middle;
+}
+
+.lesson p > img:only-child {
+  display: block;
+  margin: 1rem auto 1.4rem;
+  max-width: min(100%, 46rem);
+}
+
+.lesson > p > img[src*="_intro-"] { width: 100%; max-width: 50rem; }
+/* Keep wiring compact while allowing room for the additional modules. */
+.lesson p > img[src*="petalbit-connection"] {
+  width: 19rem;
+  max-width: 100%;
+  background: white;
+  border-radius: 0.35rem;
+}
+.lesson p > img[src*="case01-microbit-petalbit-connection"] { width: 13rem; }
+.lesson p > img[src*="case03-petalbit-connection"] { width: 25rem; }
+.lesson h2:last-of-type ~ h3:last-of-type {
+  border-top: 1px solid var(--ifm-color-emphasis-200);
+  padding-top: 1.15rem;
+}
+.lesson p > a:has(> img[src*="program-case-"]) {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 1rem auto 1.4rem;
+  cursor: zoom-in;
+}
+.lesson p > a > img[src*="program-case-"] {
+  display: block;
+  width: 40rem;
+  max-width: 100%;
+  height: auto;
+}
+.lesson p > a > img:is([src*="program-case-01-"], [src*="program-case-02-zh"]) { width: 21rem; }
+.lesson p > a > img:is([src*="program-case-02-en"], [src*="program-case-03-zh"], [src*="program-case-04-"], [src*="program-case-09-zh"]) { width: 31rem; }
+.lesson li img[src*="download_01_usb"] { width: 300px; }
+.lesson li img[src*="setup_04_extensions"] { width: 12rem; }
+.lesson li p > img:not(:only-child) {
+  height: 1.5em;
+  width: auto;
+  margin: 0 0.2rem;
+}
+
+.lesson table {
+  width: 100%;
+  display: table;
+  table-layout: fixed;
+  font-size: 0.9375rem;
+}
+
+.lesson :is(th, td) {
+  text-align: center;
+  padding: 0.6rem 0.75rem;
+  vertical-align: middle;
+}
+
+.lesson th { background: var(--ifm-color-emphasis-100); }
+.lesson th:first-child { width: 27%; }
+.lesson th:nth-child(3) { width: 16%; }
+.lesson td img { width: 8.75rem; height: 6.25rem; object-fit: contain; }
+.lesson div:has(> iframe) { min-height: 20rem; }
+.lesson iframe { inset: 0; }
+
+@media (max-width: 600px) {
+  .lesson h2 { font-size: 1.375rem; margin-top: 2rem; }
+  .lesson h3 { font-size: 1.125rem; margin-top: 1.3rem; }
+  .lesson table { font-size: 0.875rem; line-height: 1.5; }
+  .lesson :is(th, td) { padding: 0.45rem 0.2rem; }
+  .lesson td img { height: 3.75rem; }
+  .lesson ol { padding-inline-start: 1.35rem; }
+  .lesson code { white-space: normal; }
+}
+.lesson p > img[src*="case04-petalbit-connection"] { width: 16rem; }
+.lesson p > img[src*="case05-petalbit-connection"] { width: 25rem; }
+.lesson p > img[src*="case06-petalbit-connection"] { width: 21rem; }
+.lesson p > img[src*="case07-petalbit-connection"] { width: 28rem; }
+.lesson p > img[src*="case08-petalbit-connection"] { width: 30rem; }
+.lesson p > img[src*="case09-petalbit-connection"] { width: 26rem; }
+.lesson p > img[src*="case10-petalbit-connection"] { width: 22rem; }
+.lesson p > img[src*="case11-petalbit-connection"] { width: 34rem; }
+.lesson p > img[src*="case12-petalbit-connection"] { width: 34rem; }
+
+.lesson p > a > img:is([src*="program-case-06-"], [src*="program-case-07-"], [src*="program-case-08-"], [src*="program-case-11-"], [src*="program-case-12-"]) {
+  width: 46rem;
+}
+.lesson :is(p,li) strong { overflow-wrap: anywhere; }
+.lesson th:nth-child(3) { width: 16%; }
+@media (max-width: 600px) {
+  .lesson th:nth-child(3) { width: 20%; }
+  .lesson th:first-child { width: 22%; }
+}

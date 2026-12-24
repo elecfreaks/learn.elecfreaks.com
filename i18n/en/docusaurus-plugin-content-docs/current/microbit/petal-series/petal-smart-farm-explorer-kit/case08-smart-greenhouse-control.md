@@ -1,40 +1,56 @@
 ---
 sidebar_position: 10
 sidebar_label: "Case 08: Integrated Environment Manager · Local Greenhouse Control"
-description: "Combine the first seven lessons: soil moisture controls irrigation, light controls supplementary lighting, and temperature and humidity drive the display and alarms. Build a fully automatic greenhouse that works locally."
+description: "Use one micro:bit to control irrigation, lighting and a warning display. Soil moisture controls the pump and air temperature controls the RGB light."
 ---
 
 # Case 08: Integrated Environment Manager · Local Greenhouse Control
 
+import styles from '@site/docs/microbit/petal-series/petal-smart-farm-explorer-kit/_lesson.module.css'
+
+<div className={styles.lesson}>
+
 ## Introduction
 
-Combine the first seven lessons: soil moisture controls irrigation, light controls supplementary lighting, and temperature and humidity drive the display and alarms. Build a fully automatic greenhouse that works locally.
+Use one micro:bit to control irrigation, lighting and a warning display. Soil moisture controls the pump and air temperature controls the RGB light.
 
-![Case 08 smart greenhouse](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/case_08_intro.jpg)
+![Greenhouse with irrigation, sensors, light and display](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/daylight_case_08_intro.jpg)
 
 ## Learning Objectives
 
-1. Merge several independent examples into one program.
+1. Identify which reading controls each output.
 
-2. Understand how multiple tasks coordinate inside `forever`.
+2. Trace readings, actions and screen updates through a loop.
 
 ## Teaching Preparation
 
 | Image | Item | Quantity | Notes |
 | --- | --- | --- | --- |
-| | Smart Farm Explorer Kit | 1 | Includes basswood structural parts |
+| | Smart Farm Explorer Kit | 1 | See the parts list below. |
 | ![micro:bit](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/prep_microbit.png) | micro:bit | 1 | Prepare separately |
-| ![PC](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/prep_pc.png) | PC | 1 | Prepare separately |
+| ![PC](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/prep_pc.png) | PC | 1 | Prepare a USB data cable as well. |
+
+**Kit parts**　Petal:bit, soil moisture probe, pump kit, RGB light, temperature and humidity sensor, OLED and 5 four-pin cables.
 
 ## Lesson Introduction
 
-Individual functions are like organs; together they form a living system. Connect the greenhouse eyes (sensors), hands (actuators), and brain (program) to bring the whole greenhouse to life.
+If the soil is dry but the air is humid, will the pump start? Find the variables used for watering and for the warning before predicting the result.
 
 ## Project Implementation
 
 ### Hardware Connection
 
-Connect the modules listed in Teaching Preparation to the designated Petal:bit ports (J1, J2, J3, J4 or IIC).
+Disconnect power. Insert the micro:bit into the black slot on Petal:bit with its LEDs facing you. Use one four-pin cable per module as shown.
+
+1. **J1** → soil moisture probe.
+2. **J2** → pump driver, then plug the two-wire pump lead into the driver.
+3. **J4** → RGB light.
+4. **IIC** → temperature and humidity sensor.
+5. **IIC** → OLED.
+
+![J1 to soil moisture probe, J2 to pump kit, J4 to RGB light, IIC to temperature and humidity sensor, IIC to OLED](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/case08-petalbit-connection.png)
+
+Place the soil probe in the pot and leave the air sensor exposed. Secure the tube over a collection cup. The light responds to temperature, so shading the LED display will not trigger it.
 
 ### Programming Platform
 
@@ -68,7 +84,7 @@ Use the graphical programming platform [MakeCode](https://makecode.microbit.org/
 
 ### Write the Program
 
-![Case 08 program blocks](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/program-case-08-white.png)
+<p><a href={require('../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/program-case-08-en.png').default} target="_blank" rel="noopener noreferrer"><img src={require('../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/program-case-08-en.png').default} alt="Case 08 MakeCode blocks in English. Open full-size image" width="1420" height="2606" loading="lazy" /></a></p>
 
 Use the preview below to view and run the complete program, or open the shared project in MakeCode to edit it.
 
@@ -90,27 +106,21 @@ Use the preview below to view and run the complete program, or open the shared p
 
 1. Connect the PC to your micro:bit V2 with a USB cable.
 
-   ![Connect micro:bit by USB](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_01_usb.png)
+   ![Connect micro:bit by USB](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_01_usb.gif)
 
 2. A drive named `MICROBIT` appears on the computer when the connection succeeds.
 
    ![MICROBIT drive](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_02_microbit_disk.png)
 
-3. Click `...` at the bottom left of MakeCode, then select **Connect Device**.
-
-   ![Click the three dots](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_03_dots.png)
+3. Click `...` ![Click the three dots](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_03_dots.png) at the bottom left of MakeCode, then select **Connect Device**.
 
    ![Select Connect Device](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_04_connect_device.png)
 
-4. Click **Next** in the dialog.
+4. Click **Next** ![Click Next](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_05_next.png) in the dialog.
 
-   ![Click Next](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_05_next.png)
-
-5. Hold the button on the back of the micro:bit until the display shows **PAIRING MODE**, then release it. Return to the webpage and click **Pair**. Select `BBC micro:bit CMSIS-DAP` from the list and click **Connect**.
+5. Keep the USB cable connected and click **Pair** ![Click Pair](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_07_pair.png). Select `BBC micro:bit CMSIS-DAP` from the list and click **Connect**.
 
    ![Pairing dialog](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_06_pair_popup.png)
-
-   ![Click Pair](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_07_pair.png)
 
    ![Select BBC micro:bit CMSIS-DAP](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_08_select_cmsis.png)
 
@@ -120,38 +130,30 @@ Use the preview below to view and run the complete program, or open the shared p
 
    ![Click Download](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_10_button.png)
 
-## Result
+### Result
 
-The greenhouse waters dry soil automatically, adds light when needed, displays temperature and humidity in real time, and raises alarms for abnormal conditions.
+Below a soil reading of **30**, the pump runs at full power for two seconds. The light shines white if the previous temperature is below **25 °C**. The starting value is zero. The program then reads and displays the current temperature and humidity.
+
+If temperature exceeds **35 °C** or relative humidity falls below **80%**, the OLED displays `Warning` and the program pauses for half a second.
 
 ![Case 08 demonstration](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/case_08_result.gif)
 
 ## Extended Knowledge
 
-Automation keeps the cycle of observing, deciding and acting running. Our integrated environment manager connects sensors and actuators into a system that adjusts its own behavior.
+### How does the pump know when to stop?
 
-### 1. Closed-Loop Control
+The probe measures the soil before the program decides whether to water. Water reaching the probe changes the next reading and affects the next decision. This is feedback.
 
-An open-loop controller sends a command without checking its result, like a simple timer. A closed-loop controller measures the result and corrects its actions using feedback.
+If water travels slowly, another cycle may begin before the reading rises. Count consecutive bursts to check whether the probe is too far from the outlet.
 
-The sequence is: measure with a sensor → compare with a target → decide in the controller → act through an actuator → measure again. Thermostatic air conditioning, pressure regulation in a rice cooker, and car cruise control illustrate this pattern.
+### How old is the temperature reading?
 
-### 2. Agricultural Automation
+The light uses the temperature saved before the current measurement. At startup that variable holds zero. The lamp may therefore come on briefly even in a warm room.
 
-Greenhouses can adjust ventilation, lighting and irrigation according to measured conditions. Drones inspect fields, automated machines sow seeds, and robots harvest crops. Automation can extend from seedlings and cultivation to sorting and traceability.
+### Try it: Trace two passes
 
-### 3. The Science of Feedback
+Assume a temperature of 28 °C and relative humidity of 85% throughout. The soil reading starts at 25 and rises to 42. For each pass, record the pump state, temperature used for lighting, lamp state and screen message.
 
-Negative feedback opposes a deviation from a target, such as cooling an overheated space, and helps maintain stability. Positive feedback amplifies a change; an escalating pest outbreak may require intervention to interrupt it.
+Which action uses an older reading? What would change if the program read temperature before controlling the lamp?
 
-Delays matter. Water takes time to soak into soil. Checking too often can cause repeated switching or excessive watering, so a waiting period helps prevent oscillation.
-
-### 4. Benefits and Trade-Offs
-
-Automation can improve consistency, reduce labor, operate overnight and retain records. It also requires investment, power and sometimes networking, while faults may develop unnoticed. Designs should support people and preserve their connection with work and nature.
-
-### 5. Future Automation
-
-Edge intelligence processes data locally and can continue working without a network. Connected greenhouses or farms can coordinate water, fertilizer and energy. In human-machine collaboration, people set goals and machines carry out tasks while decision-making responsibility stays with people.
-
-A feedback loop embeds human experience in a system. Teaching a greenhouse when to water creates a tireless digital gardener: effective action depends on useful feedback from its environment.
+</div>

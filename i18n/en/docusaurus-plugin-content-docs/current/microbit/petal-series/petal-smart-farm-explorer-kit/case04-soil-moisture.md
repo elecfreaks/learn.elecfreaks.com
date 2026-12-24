@@ -1,40 +1,51 @@
 ---
 sidebar_position: 6
 sidebar_label: "Case 04: Soil Monitoring · The Soil Thirst Index"
-description: "Insert the soil moisture sensor connected to J1 into the growing medium. Read its moisture value from 0 to 100 and display it on the OLED to see whether the crop needs water."
+description: "Insert the soil moisture probe into the potting mix. Compare the readings on the OLED before and after watering."
 ---
 
 # Case 04: Soil Monitoring · The Soil Thirst Index
 
+import styles from '@site/docs/microbit/petal-series/petal-smart-farm-explorer-kit/_lesson.module.css'
+
+<div className={styles.lesson}>
+
 ## Introduction
 
-Insert the soil moisture sensor connected to J1 into the growing medium. Read its moisture value from 0 to 100 and display it on the OLED to see whether the crop needs water.
+Insert the soil moisture probe into the potting mix. Compare the readings on the OLED before and after watering.
 
-![Case 04 smart greenhouse](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/case_04_intro.jpg)
+![Greenhouse with a soil moisture probe and OLED](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/daylight_case_04_intro.jpg)
 
 ## Learning Objectives
 
-1. Read `soil moisture sensor J1 value (0–100)`.
+1. Read soil moisture on J1 and display the value on the OLED.
 
-2. Understand how moisture readings relate to dry and wet soil.
+2. Compare dry and damp soil using the same probe.
 
 ## Teaching Preparation
 
 | Image | Item | Quantity | Notes |
 | --- | --- | --- | --- |
-| | Smart Farm Explorer Kit | 1 | Includes basswood structural parts |
+| | Smart Farm Explorer Kit | 1 | Petal:bit, soil moisture probe, OLED and 2 four-pin cables |
 | ![micro:bit](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/prep_microbit.png) | micro:bit | 1 | Prepare separately |
-| ![PC](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/prep_pc.png) | PC | 1 | Prepare separately |
+| ![PC](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/prep_pc.png) | PC | 1 | Prepare a USB data cable as well. |
 
 ## Lesson Introduction
 
-People drink when thirsty; crops wilt when their soil becomes too dry. Touch alone cannot precisely indicate moisture, while a sensor provides a numerical reading. Compare readings before and after watering to understand this soil thirst index.
+The top of a pot can look dry while the roots are still damp. How long does it take water to reach the probe after you water the pot?
 
 ## Project Implementation
 
 ### Hardware Connection
 
-Connect the modules listed in Teaching Preparation to the designated Petal:bit ports (J1, J2, J3, J4 or IIC).
+Disconnect power. Insert the micro:bit into the black slot on Petal:bit with its LEDs facing you. Use one four-pin cable per module as shown.
+
+1. **J1** → soil moisture probe.
+2. **IIC** → OLED.
+
+![J1 to soil moisture probe, IIC to OLED](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/case04-petalbit-connection.png)
+
+Insert only the sensing end into the soil. Keep the connector above the surface.
 
 ### Programming Platform
 
@@ -68,7 +79,7 @@ Use the graphical programming platform [MakeCode](https://makecode.microbit.org/
 
 ### Write the Program
 
-![Case 04 program blocks](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/program-case-04-white.png)
+<p><a href={require('../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/program-case-04-en.png').default} target="_blank" rel="noopener noreferrer"><img src={require('../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/program-case-04-en.png').default} alt="Case 04 MakeCode blocks in English. Open full-size image" width="979" height="821" loading="lazy" /></a></p>
 
 Use the preview below to view and run the complete program, or open the shared project in MakeCode to edit it.
 
@@ -90,27 +101,21 @@ Use the preview below to view and run the complete program, or open the shared p
 
 1. Connect the PC to your micro:bit V2 with a USB cable.
 
-   ![Connect micro:bit by USB](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_01_usb.png)
+   ![Connect micro:bit by USB](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_01_usb.gif)
 
 2. A drive named `MICROBIT` appears on the computer when the connection succeeds.
 
    ![MICROBIT drive](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_02_microbit_disk.png)
 
-3. Click `...` at the bottom left of MakeCode, then select **Connect Device**.
-
-   ![Click the three dots](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_03_dots.png)
+3. Click `...` ![Click the three dots](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_03_dots.png) at the bottom left of MakeCode, then select **Connect Device**.
 
    ![Select Connect Device](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_04_connect_device.png)
 
-4. Click **Next** in the dialog.
+4. Click **Next** ![Click Next](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_05_next.png) in the dialog.
 
-   ![Click Next](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_05_next.png)
-
-5. Hold the button on the back of the micro:bit until the display shows **PAIRING MODE**, then release it. Return to the webpage and click **Pair**. Select `BBC micro:bit CMSIS-DAP` from the list and click **Connect**.
+5. Keep the USB cable connected and click **Pair** ![Click Pair](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_07_pair.png). Select `BBC micro:bit CMSIS-DAP` from the list and click **Connect**.
 
    ![Pairing dialog](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_06_pair_popup.png)
-
-   ![Click Pair](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_07_pair.png)
 
    ![Select BBC micro:bit CMSIS-DAP](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_08_select_cmsis.png)
 
@@ -120,42 +125,28 @@ Use the preview below to view and run the complete program, or open the shared p
 
    ![Click Download](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_10_button.png)
 
-## Result
+### Result
 
-The OLED displays soil moisture from 0 to 100 in real time. Compare the reading before and after watering.
+The OLED shows `Soil` and a relative reading from 0 to 100 about once a second. Add a little water near the probe. The value should rise as water reaches it.
 
 ![Case 04 demonstration](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/case_04_result.gif)
 
 ## Extended Knowledge
 
-Soil is a thin, valuable skin covering Earth's surface. It forms slowly—only a few millimeters per century under natural conditions—yet supports about 95% of our food. Reading its moisture is a first step toward understanding its health.
+### Why do two spots give different readings?
 
-### 1. Formation and Irreplaceable Value
+Water reaches the soil below the tube first. It may then seep between grains or run down the side of the pot. A probe directly under the outlet can give a high reading while roots across the pot are still dry.
 
-One centimeter of fertile topsoil can take centuries to form, while a storm or inappropriate cultivation can remove it rapidly. Soil microorganisms represent about one-quarter of Earth's biodiversity and help decompose organic matter, cycle nutrients and clean water.
+A probe samples only the soil around it. Check where most roots grow before choosing a depth. If you replace the potting mix, compare readings before and after watering again.
 
-Soil holds roughly twice as much carbon as the atmosphere. Healthy soils are therefore important carbon stores.
+### What does 60 mean?
 
-### 2. Global Soil Degradation
+The program converts the signal to a relative scale from 0 to 100. Higher readings indicate wetter soil. A reading of 60 cannot tell you how many milliliters of water the pot contains.
 
-FAO estimates have placed about 33% of the world's soils in moderately or severely degraded condition. Annual losses of cultivable soil have been compared with the cultivated area of Ukraine.
+### Try it: Follow the water
 
-Over-cultivation, excessive fertilizer use, deforestation and overgrazing contribute to erosion, compaction, salinization and acidification. Degradation threatens food security; projections have called for about 60% more production by 2050 to meet demand.
+Mark a depth on the probe. Measure near the rim and in the center at that depth. Add a little water near the rim. Measure both spots after one minute and again a few minutes later.
 
-### 3. How Soil Moisture Monitoring Works
+Did the gap narrow? Where would you place a probe to control a pump?
 
-Moisture indicates water available to roots. Too little causes wilting; too much restricts oxygen and can damage roots. Suitable levels differ between crops; many vegetables grow well at around 60–80% of field capacity.
-
-Low-cost resistive or capacitive sensors infer moisture from soil electrical properties. Continuous readings create a moisture curve that can guide irrigation rather than relying on touch alone.
-
-### 4. Soil Management in Precision Agriculture
-
-Soil testing allows fertilizer to be supplied according to nutrient needs, reducing waste and diffuse pollution. No-till practices, cover crops and crop rotation can build organic matter and improve water and nutrient retention.
-
-Sensors and remote sensing can create digital soil maps for decisions suited to individual areas of a field.
-
-### 5. Protecting Soil
-
-Reduce disposable materials and unnecessary chemical dependence. Compost suitable kitchen waste to return organic matter to soil. Support ecological farming and take part in school or community soil education.
-
-Soil is a foundation of civilization. The moisture reading on your micro:bit connects a small experiment to the wider challenge of caring for the land that sustains us.
+</div>

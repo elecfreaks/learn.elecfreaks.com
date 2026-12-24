@@ -1,40 +1,57 @@
 ---
 sidebar_position: 14
 sidebar_label: "Case 12: My Smart Farm · Creative Final Showcase"
-description: "Apply the first eleven lessons in a group project. Integrate and debug the system, troubleshoot faults, add creative features, and present your project."
+description: "Test your farm as a team. Demonstrate data uploads, automatic watering, temperature-controlled lighting and remote watering. Explain what triggered each action."
 ---
 
 # Case 12: My Smart Farm · Creative Final Showcase
 
+import styles from '@site/docs/microbit/petal-series/petal-smart-farm-explorer-kit/_lesson.module.css'
+
+<div className={styles.lesson}>
+
 ## Introduction
 
-Apply the first eleven lessons in a group project. Integrate and debug the system, troubleshoot faults, add creative features, and present your project.
+Test your farm as a team. Demonstrate data uploads, automatic watering, temperature-controlled lighting and remote watering. Explain what triggered each action.
 
-![Case 12 smart greenhouse](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/case_12_intro.jpg)
+![Smart farm ready for a group demonstration](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/daylight_case_12_intro.jpg)
 
 ## Learning Objectives
 
-1. Integrate all functions and debug the complete system.
+1. Test automatic watering separately from the web switch.
 
-2. Practice teamwork, troubleshooting and presentation skills.
+2. Use the wiring diagram and readings to explain how you diagnosed a fault.
 
 ## Teaching Preparation
 
 | Image | Item | Quantity | Notes |
 | --- | --- | --- | --- |
-| | Smart Farm Explorer Kit | 1 | Includes basswood structural parts |
+| | Smart Farm Explorer Kit | 1 | See the parts list below. |
 | ![micro:bit](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/prep_microbit.png) | micro:bit | 1 | Prepare separately |
-| ![PC](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/prep_pc.png) | PC | 1 | Prepare separately |
+| ![PC](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/prep_pc.png) | PC | 1 | USB data cable and 2.4 GHz Wi-Fi required. |
+
+**Kit parts**　Petal:bit, soil moisture probe, pump kit, Wi-Fi module, RGB light, temperature and humidity sensor, OLED and 6 four-pin cables.
 
 ## Lesson Introduction
 
-Across twelve lessons, you have moved from assembling parts to writing IoT programs and built a farm that can care for itself. The final step is to give it your own style.
+The pump starts. Did the soil get too dry, or did a teammate click the switch? Plan two demonstrations that let the audience tell the difference.
 
 ## Project Implementation
 
 ### Hardware Connection
 
-Connect the modules listed in Teaching Preparation to the designated Petal:bit ports (J1, J2, J3, J4 or IIC).
+Disconnect power. Insert the micro:bit into the black slot on Petal:bit with its LEDs facing you. Use one four-pin cable per module as shown.
+
+1. **J1** → soil moisture probe.
+2. **J2** → pump driver, then plug the two-wire pump lead into the driver.
+3. **J3** → Wi-Fi module.
+4. **J4** → RGB light.
+5. **IIC** → temperature and humidity sensor.
+6. **IIC** → OLED.
+
+![J1 to soil moisture probe, J2 to pump kit, J3 to Wi-Fi module, J4 to RGB light, IIC to temperature and humidity sensor, IIC to OLED](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/case12-petalbit-connection.png)
+
+Keep the wiring from Case 11. Secure the outlet tube over a collection cup. Start with a soil reading of at least 40 to isolate the web switch.
 
 ### Programming Platform
 
@@ -68,7 +85,9 @@ Use the graphical programming platform [MakeCode](https://makecode.microbit.org/
 
 ### Write the Program
 
-![Case 12 program blocks](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/program-case-12-white.png)
+Create a device on [SmartIoT](https://www.smartiot.space/). In your own copy of the project below, enter the 2.4 GHz network name and password, your account’s `User Token` and the device `Topic`. Keep **J3** and **115200 baud**. Do not share a project containing passwords or tokens. See the [SmartIoT Quick Start](https://wiki.elecfreaks.com/en/smartiot/smartiot-quick-start/).
+
+<p><a href={require('../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/program-case-12-en.png').default} target="_blank" rel="noopener noreferrer"><img src={require('../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/program-case-12-en.png').default} alt="Case 12 MakeCode blocks in English. Open full-size image" width="1406" height="4226" loading="lazy" /></a></p>
 
 Use the preview below to view and run the complete program, or open the shared project in MakeCode to edit it.
 
@@ -90,27 +109,21 @@ Use the preview below to view and run the complete program, or open the shared p
 
 1. Connect the PC to your micro:bit V2 with a USB cable.
 
-   ![Connect micro:bit by USB](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_01_usb.png)
+   ![Connect micro:bit by USB](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_01_usb.gif)
 
 2. A drive named `MICROBIT` appears on the computer when the connection succeeds.
 
    ![MICROBIT drive](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_02_microbit_disk.png)
 
-3. Click `...` at the bottom left of MakeCode, then select **Connect Device**.
-
-   ![Click the three dots](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_03_dots.png)
+3. Click `...` ![Click the three dots](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_03_dots.png) at the bottom left of MakeCode, then select **Connect Device**.
 
    ![Select Connect Device](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_04_connect_device.png)
 
-4. Click **Next** in the dialog.
+4. Click **Next** ![Click Next](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_05_next.png) in the dialog.
 
-   ![Click Next](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_05_next.png)
-
-5. Hold the button on the back of the micro:bit until the display shows **PAIRING MODE**, then release it. Return to the webpage and click **Pair**. Select `BBC micro:bit CMSIS-DAP` from the list and click **Connect**.
+5. Keep the USB cable connected and click **Pair** ![Click Pair](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_07_pair.png). Select `BBC micro:bit CMSIS-DAP` from the list and click **Connect**.
 
    ![Pairing dialog](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_06_pair_popup.png)
-
-   ![Click Pair](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_07_pair.png)
 
    ![Select BBC micro:bit CMSIS-DAP](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_08_select_cmsis.png)
 
@@ -120,34 +133,32 @@ Use the preview below to view and run the complete program, or open the shared p
 
    ![Click Download](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/download_10_button.png)
 
-## Result
+### Result
 
-Use what you learned in the first eleven lessons to combine sensors and actuators, debug the system, and demonstrate a complete creative farm project.
+The dashboard receives temperature, humidity and soil moisture in order. The OLED briefly writes temperature and humidity, then clears and shows `Soil Moisture` and its value. The light shines white below **25 °C**.
 
-![Case 12 demonstration](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/case_08_result.gif)
+A soil reading below **40** or a switch-on event can trigger two seconds of watering at full power. Switching on scrolls `Watering`. Switching off shows a small heart and stops the pump. Dry soil can trigger it again on the next pass.
+
+The clip from Case 08 illustrates the local hardware only. Check this project’s cloud readings on the SmartIoT device page.
+
+![Local hardware demonstration from Case 08](../../../../../../../docs/microbit/petal-series/petal-smart-farm-explorer-kit/images/case_08_result.gif)
 
 ## Extended Knowledge
 
-Across twelve lessons, you have turned a micro:bit into a responsive farm. Completing the course is a starting point for exploring the future of agriculture and education.
+### Why did the pump start?
 
-### 1. Real Agricultural Challenges
+A soil reading below 40 and a web switch event can both start watering. If they happen together, your audience may struggle to identify the cause.
 
-Projections have placed the global population near 9.7 billion in 2050, while cultivable land faces pressure and yield gains become harder. Water, fertilizer and labor constraints combine with climate variability. Food systems must provide nutrition, quality and diversity as well as enough calories.
+Keep the reading at 40 or above and use the switch. Then switch off and test a drier sample. Record the LED message, pump action and dashboard values each time.
 
-### 2. Directions for Innovation
+### How can you explain a fault?
 
-Genomic breeding can develop stress-tolerant, productive and nutritious crop varieties. Alternative and synthetic proteins may reduce pressure on land and emissions from livestock. AI and robots can support tasks from field inspection to harvesting and help address labor shortages. Vertical and marine agriculture explore additional growing spaces.
+Choose an unexpected result. Record the wiring, readings and sequence of actions. Change one condition and repeat the test. Explain how the change affected the outcome.
 
-### 3. STEM Education and Agricultural Skills
+### Try it: Swap instructions
 
-Working on a real problem connects science, technology, engineering and mathematics through practice. Agriculture naturally combines biology, data, mechanics and business, encouraging systems thinking. Growing a living plant or making a program work can also inspire a future career.
+Give another team your diagram and test notes. Ask them to demonstrate both watering modes without spoken hints. Watch where they pause and ask what information they needed.
 
-### 4. Ways Young People Can Participate
+Revise your instructions. Name one improvement for your next version and a test that would show whether it worked.
 
-Build a small school greenhouse, observe it over time and record data as citizen science. Use sensors to solve nearby problems, such as caring for classroom plants or studying cafeteria food waste. Share learning through videos and exhibitions to draw attention to food and land.
-
-### 5. Imagining 2050
-
-Small kitchen farms might produce fresh vegetables on demand. Fields could operate as distributed data systems in which individual crops are monitored and understood. Technology can become a bridge reconnecting people with land rather than separating them from nature.
-
-Each line of code and each carefully delivered drop of water contributes to that future. Agriculture needs creators who understand both software and soil, and who help make useful innovations available more widely.
+</div>

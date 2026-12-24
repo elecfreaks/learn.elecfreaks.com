@@ -10,8 +10,7 @@ sidebar_position: 2
 
 教室里靠窗的位置与走廊为什么亮度不同？在相同时间，不同地点的光照读数是否一样？本案例使用 **Nezha For ESP32 Board** 的板载光敏传感器采集环境光照，并在屏幕上显示读数。学生通过定点测量与记录，比较不同区域的光照差异，学习用数据描述身边的环境。
 
-<!-- 图片占位符：城市光照观察器成品图 -->
-<!-- 建议文件名：./images/urban-light-observer.png -->
+![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-case01-001.png)
 
 ## 教学准备
 

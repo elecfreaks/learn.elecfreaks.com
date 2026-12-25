@@ -48,6 +48,7 @@ MicroBlocks 是一个图形化编程平台，可通过拖拽积木编写并运�
 
 <!-- 图片占位符：积木搭建步骤图，可按步骤 1、步骤 2……依次插入 -->
 <!-- 建议文件名：./images/automatic-cooling-fan-build-01.png 等 -->
+<embed src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/files/nezha-esp32-climate-action-kit-case05-Automatic-Cooling-Fan.pdf" type="application/pdf" width="100%" height="600px" />
 
 ## 硬件连接
 

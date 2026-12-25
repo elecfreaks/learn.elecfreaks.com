@@ -6,4 +6,4 @@ sidebar_position: 3
 
 # First Color Recognition
 
-<!-- 待补充：相关内容。 -->
+<video src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/i18n/en/docusaurus-plugin-content-docs/current/microbit/sensor/planet-x-sensors/ai-lens-pro/vedio/ai-lens-pro-first-color-recognition-en.mp4" controls width="100%"></video>

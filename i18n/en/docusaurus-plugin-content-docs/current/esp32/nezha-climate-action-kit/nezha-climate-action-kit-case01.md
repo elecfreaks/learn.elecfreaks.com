@@ -12,8 +12,7 @@ Why do a classroom window area and a corridor have different brightness levels? 
 
 Students build, program, and test a model, then use their observations and recorded data to explain how it works. The project connects classroom science with engineering design and invites students to suggest improvements for their school or community.
 
-<!-- Image placeholder: finished Urban Light Monitor model -->
-<!-- Suggested filename: ./images/urban-light-observer.png -->
+![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-case01-001.png)
 
 ## Materials and Preparation
 
@@ -66,8 +65,7 @@ Check the following as you build:
 - Leave space around the sensor so that blocks and cables do not obstruct it.
 - Use the same height and orientation for every measurement.
 
-<!-- Image placeholder: building steps; insert images for Step 1, Step 2, and so on -->
-<!-- Suggested filename: ./images/urban-light-observer-build-01.png and so on -->
+<embed src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/files/nezha-esp32-climate-action-kit-case01-Urban-Light-Monitor.pdf" type="application/pdf" width="100%" height="600px" />
 
 ## Hardware Connections
 
@@ -80,12 +78,17 @@ Turn off the power, then connect the modules as shown below:
 
 Onboard functions require no external wiring. For external modules, confirm compatible ports against the final program; for IIC modules, also check the bus addresses. Align connectors correctly, and do not connect or disconnect modules while the device is powered on.
 
-<!-- Image placeholder: hardware wiring diagram -->
-<!-- Suggested filename: ./images/urban-light-observer-wiring.png -->
+![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-hardware-connections-case01.png)
 
 ## Program Design
 
 See [Case 01 programming blocks](./index.mdx#case-01-code) for the block functions used in this project.
+
+![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/i18n/en/docusaurus-plugin-content-docs/current/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-en-case01-003.png)
+
+Urban Light Monitor UBP File[DOWNLOAD](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/files/nezha-esp32-climate-action-kit-case01.ubp)
+
+【将ubp文件拖入Microblocks编程平台即可自动加载】
 
 Plan the program in two parts: setup steps that run once at startup, and a main loop that repeats while the model is running.
 

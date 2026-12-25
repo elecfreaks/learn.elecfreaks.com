@@ -10,8 +10,7 @@ sidebar_position: 12
 
 阳光下、树荫里和建筑旁的环境温度是否相同？本案例搭建移动式环境探测车，携带温湿度与紫外线传感器，并使用 **Nezha For ESP32 Board** 的板载光敏传感器，在多个位置停车采样。学生记录地点与测量条件，比较校园微环境，初步探究与热岛现象有关的问题。
 
-<!-- 图片占位符：城市热岛探测车成品图 -->
-<!-- 建议文件名：./images/urban-heat-island-rover.png -->
+![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-case11-001.png)
 
 ## 教学准备
 
@@ -77,8 +76,7 @@ sidebar_position: 12
 
 板载功能无需外接线。外接模块应按最终程序确认兼容接口；使用 IIC 模块时还应核对总线地址。接线时请对准接口方向，不要在设备通电时插拔模块。
 
-<!-- 图片占位符：硬件连接示意图 -->
-<!-- 建议文件名：./images/urban-heat-island-rover-wiring.png -->
+![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-hardware-connections-case11.png)
 
 ## 程序设计
 

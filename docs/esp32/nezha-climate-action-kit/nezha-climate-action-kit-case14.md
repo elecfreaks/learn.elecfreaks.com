@@ -53,6 +53,9 @@ sidebar_position: 15
 
 接线前断电；测试前确认实际端口、供电、积木库和电机安全行程。
 
+
+![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-hardware-connections-case14.png)
+
 ## 软件准备
 
 参考 [Nezha For ESP32 Board 连接与编程说明](../nezha-for-esp32-board/index.md)，使用当前官方 MicroBlocks 连接及库导入流程。

@@ -91,8 +91,7 @@ Turn off the power, then connect the modules as shown below:
 
 The RFID sensor uses the IIC interface. Align connectors correctly, and do not connect or disconnect modules while the device is powered on.
 
-<!-- Image placeholder: hardware wiring diagram -->
-<!-- Suggested filename: ./images/smart-low-carbon-bus-stop-wiring.png -->
+![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-hardware-connections-case10.png)
 
 ## Program Design
 

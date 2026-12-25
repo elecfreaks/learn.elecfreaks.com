@@ -51,6 +51,7 @@ Build a tower with a UV sensor on top, a dial and motor-driven pointer in the mi
 
 Disconnect power before wiring. Confirm the actual port, supply, library and safe motor range before testing.
 
+![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-hardware-connections-case13.png)
 ## Software Setup
 
 Follow the [Nezha For ESP32 Board setup](../nezha-for-esp32-board/index.md) for the current official MicroBlocks connection and library instructions.

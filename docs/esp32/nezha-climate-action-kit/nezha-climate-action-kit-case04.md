@@ -76,8 +76,7 @@ sidebar_position: 5
 
 板载功能无需外接线。外接模块应按最终程序确认兼容接口；使用 IIC 模块时还应核对总线地址。接线时请对准接口方向，不要在设备通电时插拔模块。
 
-<!-- 图片占位符：硬件连接示意图 -->
-<!-- 建议文件名：./images/iot-urban-microenvironment-dashboard-wiring.png -->
+![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-hardware-connections-case04.png)
 
 ## 程序设计
 

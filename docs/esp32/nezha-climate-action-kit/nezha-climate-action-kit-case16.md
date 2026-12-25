@@ -11,8 +11,7 @@ sidebar_position: 17
 
 当城市同时面临高温、强光与积水时，一个模型如何协同响应？城市气候安全站整合温湿度、水位、光照、气压、姿态与 RFID 互动，在 **Nezha For ESP32 Board** 的协调下完成显示、风扇降温、遮阳与积水警戒，并可将数据上传至 SmartIoT。学生综合运用前面案例的知识，设计一套可解释、可测试的系统。
 
-<!-- 图片占位符：城市气候安全站成品图 -->
-<!-- 建议文件名：./images/urban-climate-safety-station.png -->
+![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-case16-001.png)
 
 ## 教学准备
 
@@ -82,8 +81,7 @@ sidebar_position: 17
 
 板载功能无需外接线。外接模块应按最终程序确认兼容接口；使用 IIC 模块时还应核对总线地址。接线时请对准接口方向，不要在设备通电时插拔模块。
 
-<!-- 图片占位符：硬件连接示意图 -->
-<!-- 建议文件名：./images/urban-climate-safety-station-wiring.png -->
+![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-hardware-connections-case16.png)
 
 ## 程序设计
 

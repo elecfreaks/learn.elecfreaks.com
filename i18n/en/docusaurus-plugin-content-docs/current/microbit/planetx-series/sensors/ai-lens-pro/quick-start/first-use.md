@@ -9,6 +9,8 @@ slug: /microbit/planetx-series/sensors/ai-lens-pro/quick-start
 
 Get started with AI Lens Pro!
 
+<video src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/i18n/en/docusaurus-plugin-content-docs/current/microbit/sensor/planet-x-sensors/ai-lens-pro/vedio/ai-lens-pro-first-use-en.mp4" controls width="100%"></video>
+
 
 ## **Instructions**
 
@@ -29,11 +31,11 @@ Get started with AI Lens Pro!
 - Using the MicroBlocks platform (coming soon)
 
     - Open the platform link: https://microblocks.fun/run/microblocks.html
-      
+
     - Click **Add Library** in the left panel, then follow the path **"Elecfreaks - PlanetX - AI Lens Pro"**, and click **Confirm** to add it.
-      
+
     - Find the **AI Lens Pro** library tab in the left panel, and drag blocks to use them.
-      
+
     - After programming, connect the Nezha ESP32 controller, then click Run in the top-right corner of the page or click a block to run the program.
 
 

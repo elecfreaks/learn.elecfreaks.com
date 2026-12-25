@@ -57,8 +57,7 @@ sidebar_position: 2
 - 保留传感器周围的空隙，避免积木或线材遮挡。
 - 为每次测量确定相同的摆放高度与朝向。
 
-<!-- 图片占位符：积木搭建步骤图，可按步骤 1、步骤 2……依次插入 -->
-<!-- 建议文件名：./images/urban-light-observer-build-01.png 等 -->
+<embed src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/files/nezha-esp32-climate-action-kit-case01-Urban-Light-Monitor.pdf" type="application/pdf" width="100%" height="600px" />
 
 ## 硬件连接
 
@@ -71,12 +70,18 @@ sidebar_position: 2
 
 板载功能无需外接线。外接模块应按最终程序确认兼容接口；使用 IIC 模块时还应核对总线地址。接线时请对准接口方向，不要在设备通电时插拔模块。
 
-<!-- 图片占位符：硬件连接示意图 -->
-<!-- 建议文件名：./images/urban-light-observer-wiring.png -->
+![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-hardware-connections-case01.png)
 
 ## 程序设计
 
 本案例使用的积木功能见[案例 01 编程积木](./index.mdx#case-01-code)。
+
+![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-case01-003.png)
+
+城市光照观察器ubp文件[点击下载](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/files/nezha-esp32-climate-action-kit-case01.ubp)
+
+【将ubp文件拖入Microblocks编程平台即可自动加载】
+
 
 程序分为“启动初始化”和“循环运行”两个部分。
 

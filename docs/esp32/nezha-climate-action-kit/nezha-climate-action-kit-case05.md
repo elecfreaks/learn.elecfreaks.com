@@ -10,8 +10,7 @@ sidebar_position: 6
 
 炎热天气里，风扇能否在需要时自动运行？本案例使用温湿度传感器读取环境温度，由 **Nezha For ESP32 Board** 判断是否超过设定阈值，再控制风扇启停。学生通过调整阈值和比较运行状态，理解“感知—判断—执行”的自动控制过程。
 
-<!-- 图片占位符：自动降温风扇成品图 -->
-<!-- 建议文件名：./images/automatic-cooling-fan.png -->
+![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-case05-001.png)
 
 ## 教学准备
 
@@ -74,8 +73,7 @@ sidebar_position: 6
 
 板载功能无需外接线。外接模块应按最终程序确认兼容接口；使用 IIC 模块时还应核对总线地址。接线时请对准接口方向，不要在设备通电时插拔模块。
 
-<!-- 图片占位符：硬件连接示意图 -->
-<!-- 建议文件名：./images/automatic-cooling-fan-wiring.png -->
+![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-hardware-connections-case05.png)
 
 ## 程序设计
 

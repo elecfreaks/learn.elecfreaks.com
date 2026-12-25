@@ -87,8 +87,7 @@ sidebar_position: 11
 
 RFID 接口与总线须按实际模块确认。接线时请对准接口方向，不要在设备通电时插拔模块。
 
-<!-- 图片占位符：硬件连接示意图 -->
-<!-- 建议文件名：./images/smart-low-carbon-bus-stop-wiring.png -->
+![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-hardware-connections-case10.png)
 
 ## 程序设计
 

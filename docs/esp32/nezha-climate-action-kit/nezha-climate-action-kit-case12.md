@@ -58,6 +58,9 @@ sidebar_position: 13
 
 接线前断电。使用前核对 RFID 模块、接口、供电和当前 MicroBlocks 扩展；不要仅凭 J1–J4 标号推断外接模块类型。
 
+
+![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-hardware-connections-case12.png)
+
 ## 软件准备
 
 参考 [Nezha For ESP32 Board 连接与编程说明](../nezha-for-esp32-board/index.md)，使用正式 MicroBlocks 平台和对应扩展。本案例使用的积木功能和模块资料见[案例 12 编程积木](./index.mdx#case-12-code)。

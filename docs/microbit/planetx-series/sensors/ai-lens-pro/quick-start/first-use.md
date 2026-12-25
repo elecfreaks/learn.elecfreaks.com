@@ -20,6 +20,9 @@ slug: /microbit/planetx-series/sensors/ai-lens-pro/quick-start
 
 ## 第一次观察
 
+<video src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/sensor/planet-x-sensors/ai-lens-pro/vedio/ai-lens-pro-first-use.mp4" controls width="100%"></video>
+
+
 1. 找到摄像头、屏幕和电源键，按电源键开机。
 2. 把积木模型放在镜头前，观察屏幕上的画面。移动模型，看看它在画面中的位置如何变化。
 3. 尝试只改变距离，观察模型在画面中的大小；再把模型放回原处，试着改变角度。

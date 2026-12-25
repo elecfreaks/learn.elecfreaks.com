@@ -12,8 +12,7 @@ Can a fan run automatically when needed in hot weather? This project reads ambie
 
 Students build, program, and test a model, then use their observations and recorded data to explain how it works. The project connects classroom science with engineering design and invites students to suggest improvements for their school or community.
 
-<!-- Image placeholder: finished Automatic Cooling Fan model -->
-<!-- Suggested filename: ./images/automatic-cooling-fan.png -->
+![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-case05-001.png)
 
 ## Materials and Preparation
 
@@ -82,8 +81,7 @@ Turn off the power, then connect the modules as shown below:
 
 Onboard functions require no external wiring. For external modules, confirm compatible ports against the final program; for IIC modules, also check the bus addresses. Align connectors correctly, and do not connect or disconnect modules while the device is powered on.
 
-<!-- Image placeholder: hardware wiring diagram -->
-<!-- Suggested filename: ./images/automatic-cooling-fan-wiring.png -->
+![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-hardware-connections-case05.png)
 
 ## Program Design
 

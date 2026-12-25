@@ -10,8 +10,7 @@ sidebar_position: 9
 
 暴雨后道路低洼处可能出现积水，模型如何提醒人们注意？本案例用水位传感器读取积水状态，**Nezha For ESP32 Board** 在读数超过警戒阈值时使警戒杆移动到遮挡道路的位置，并通过屏幕和提示音提醒。学生通过模拟实验理解阈值判断与安全状态联动。
 
-<!-- 图片占位符：积水警戒闸门成品图 -->
-<!-- 建议文件名：./images/flood-warning-gate.png -->
+![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-case08-001.png)
 
 ## 教学准备
 
@@ -75,8 +74,7 @@ sidebar_position: 9
 
 板载功能无需外接线。外接模块应按最终程序确认兼容接口；使用 IIC 模块时还应核对总线地址。接线时请对准接口方向，不要在设备通电时插拔模块。
 
-<!-- 图片占位符：硬件连接示意图 -->
-<!-- 建议文件名：./images/flood-warning-gate-wiring.png -->
+![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-hardware-connections-case08.png)
 
 ## 程序设计
 

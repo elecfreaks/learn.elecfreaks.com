@@ -8,55 +8,38 @@ sidebar_position: 12
 
 ## Project Introduction
 
-Are ambient temperatures the same in sunlight, under trees, and beside buildings? This project builds a mobile environmental exploration vehicle carrying a temperature and humidity sensor and using the light sensor of **Nezha ESP32**. It stops at several locations to sample data. Students record locations and measurement conditions, compare nearby air conditions in different parts of the school, and begin exploring questions related to heat islands.
+Build an environmental rover that stops at different locations to record temperature, humidity, relative light and UV readings.
 
-Students build, program, and test a model, then use their observations and recorded data to explain how it works. The project connects classroom science with engineering design and invites students to suggest improvements for their school or community.
-
-![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-case11-001.png)
-
-## Materials and Preparation
-
-| Item | Quantity | Purpose |
-| --- | ---: | --- |
-| UV sensor and closed-loop drive motors | 1 sensor, 2 motors | Sample relative UV at stops; drive the vehicle |
-| Climate Action Kit | 1 set | Build the Urban Heat Island Explorer model |
-| Nezha ESP32 | 1 | Run the program, read data, and display information |
-| Kit temperature and humidity sensor | As required by the build | Measure the air near the sensor at each stop |
-| Optional SmartIoT network access | As arranged by the teacher | Share location-labeled readings on a dashboard |
-| RJ11 cables | As needed | Connect compatible external modules; onboard-only functions require no external connections |
-| Computer and data cable | 1 set | Write, download, and debug the program |
-
-<!-- Image placeholder: preparation / kit and main modules -->
-<!-- Suggested filename: ./images/urban-heat-island-rover-materials.png -->
+<img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-case11-001.png" width="600"/>
 
 ## Learning Objectives
 
-**Fair comparison:** keep the measurement method, sensor height, and other conditions as similar as possible when comparing locations.
-
-After completing this project, students will be able to:
+In this project, you will:
 
 1. Move the vehicle safely and stop at designated sampling locations.
 2. Record temperature, humidity, and relative UV and light readings, then compare multiple locations.
-3. Distinguish local environmental differences from conclusions about urban-scale heat islands.
-4. Use test results to improve the design through a cycle of designing, programming, testing, and improving.
 
-## Lesson Starter
+## Materials and Preparation
 
-Ask students to recall how shade and concrete surfaces feel in summer and predict which locations might be hotter. Plan a short route and compare predictions with measurements. Discuss how measurements vary between locations around the school.
+| Item | Image | Quantity | Purpose |
+| --- | --- | ---: | --- |
+| Nezha ESP32 controller | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/images/nezha-for-esp32-board-101.png" alt="Nezha ESP32 controller" width="100"/> | 1 | Run the program, read data and display results |
+| Temperature and humidity sensor | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/sensor/planet-x-sensors/images/05004_01.png" alt="Temperature and humidity sensor" width="100"/> | 1 | Measure temperature and humidity |
+| UV sensor | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/sensor/planet-x-sensors/images/05021_01.png" alt="UV sensor" width="100"/> | 1 | Read relative UV values |
+| Planet X smart brick motor | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/building-blocks/microbit-space-science-kit/images/microbit-space-science-kit-introduction-05.png" alt="Planet X smart brick motor" width="100"/> | 2 | Drive the rover |
+| RJ11 cables | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/images/nezha-for-esp32-board-104.gif" alt="RJ11 cable connection" width="100"/> | As needed | Connect external modules (image shows connection) |
+| Building blocks | — | As needed | Build the model |
 
-In this lesson, we will act as urban environment designers, build the Urban Heat Island Explorer, and test our design through real observations.
+Also prepare a computer and a USB data cable for programming and downloading.
 
-**Project connection:** Extend the fair-comparison methods from [Case 01](./nezha-climate-action-kit-case01.md) and the temperature measurements from [Case 05](./nezha-climate-action-kit-case05.md). Use [the IoT dashboard](./nezha-climate-action-kit-case04.md) to share results if a network is available.
+MicroBlocks is a visual programming platform where you can build and run programs by dragging blocks; [open the temporary platform](https://www.smartiot.space/microblocks).
 
-## Explore and Discuss
+For optional data upload, prepare a compatible wireless network and a SmartIoT project.
 
-Before building, discuss the following questions in groups:
+Confirm whether the UV sensor is included in the kit and whether its interface and blocks are compatible.
 
-1. How does measuring while moving differ from measuring after stopping and waiting?
-2. Does direct sunlight on the sensor affect its temperature reading?
-3. Can data measured by different groups at different times be compared directly?
-4. What conditions and results will you record to check whether your design works as expected?
-5. What else would need to be tested before a design like this could be used outside the classroom?
+<!-- Image placeholder: preparation / kit and main modules -->
+<!-- Suggested filename: ./images/urban-heat-island-rover-materials.png -->
 
 ## Build the Model
 
@@ -84,9 +67,28 @@ Turn off the power, then connect the modules as shown below:
 
 Onboard functions require no external wiring. For external modules, confirm compatible ports against the final program; for IIC modules, also check the bus addresses. Align connectors correctly, and do not connect or disconnect modules while the device is powered on.
 
-![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-hardware-connections-case11.png)
+<img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-hardware-connections-case11.png" width="600"/>
 
 ## Program Design
+
+Move to each measurement point, stop and wait for readings to stabilize, then record the environmental data.
+
+See [Case 11 programming blocks](./index.mdx#case-11-code); detailed steps follow below.
+
+## Project Demonstration
+
+When the program runs, the Urban Heat Island Explorer can demonstrate the following results:
+
+- The vehicle moves, turns, and stops as intended in the designated test area.
+- At each sampling stop, students wait for stable readings before recording the location, time, temperature, humidity, and light.
+- Repeated measurements let the group compare nearby air conditions while explaining sunlight, sensor placement, and other influences.
+
+![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-case11-001.gif)
+
+<!-- Image placeholder: project in operation or animated demonstration -->
+<!-- Suggested filename: ./images/urban-heat-island-rover-demo.gif -->
+
+## Detailed Program Design
 
 See [Case 11 programming blocks](./index.mdx#case-11-code) for the block functions used in this project.
 
@@ -166,18 +168,38 @@ If temperature readings are consistently high, check whether the probe is in dir
 
 If the vehicle moves in the wrong direction, check left and right motor wiring and forward/reverse definitions, then verify the stop command again.
 
-## Project Demonstration
+## Teaching Notes
 
-When the program runs, the Urban Heat Island Explorer can demonstrate the following results:
+Use the following material for classroom discussion and extension activities.
 
-- The vehicle moves, turns, and stops as intended in the designated test area.
-- At each sampling stop, students wait for stable readings before recording the location, time, temperature, humidity, and light.
-- Repeated measurements let the group compare nearby air conditions while explaining sunlight, sensor placement, and other influences.
+## Detailed Learning Objectives
 
-![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-case11-001.gif)
+**Fair comparison:** keep the measurement method, sensor height, and other conditions as similar as possible when comparing locations.
 
-<!-- Image placeholder: project in operation or animated demonstration -->
-<!-- Suggested filename: ./images/urban-heat-island-rover-demo.gif -->
+After completing this project, students will be able to:
+
+1. Move the vehicle safely and stop at designated sampling locations.
+2. Record temperature, humidity, and relative UV and light readings, then compare multiple locations.
+3. Distinguish local environmental differences from conclusions about urban-scale heat islands.
+4. Use test results to improve the design through a cycle of designing, programming, testing, and improving.
+
+## Lesson Starter
+
+Ask students to recall how shade and concrete surfaces feel in summer and predict which locations might be hotter. Plan a short route and compare predictions with measurements. Discuss how measurements vary between locations around the school.
+
+In this lesson, we will act as urban environment designers, build the Urban Heat Island Explorer, and test our design through real observations.
+
+**Project connection:** Extend the fair-comparison methods from [Case 01](./nezha-climate-action-kit-case01.md) and the temperature measurements from [Case 05](./nezha-climate-action-kit-case05.md). Use [the IoT dashboard](./nezha-climate-action-kit-case04.md) to share results if a network is available.
+
+## Explore and Discuss
+
+Before building, discuss the following questions in groups:
+
+1. How does measuring while moving differ from measuring after stopping and waiting?
+2. Does direct sunlight on the sensor affect its temperature reading?
+3. Can data measured by different groups at different times be compared directly?
+4. What conditions and results will you record to check whether your design works as expected?
+5. What else would need to be tested before a design like this could be used outside the classroom?
 
 ## Reflection and Sharing
 

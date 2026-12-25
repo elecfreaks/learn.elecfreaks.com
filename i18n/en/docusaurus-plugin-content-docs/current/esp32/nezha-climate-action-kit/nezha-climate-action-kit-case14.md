@@ -8,35 +8,29 @@ sidebar_position: 15
 
 ## Introduction
 
-How can a building model adjust ventilation as conditions change? This project combines a temperature/humidity sensor, an opening window, and a fan to explore staged control. Suggested duration: 90–120 minutes.
-
-## Lesson Starter
-
-Discuss how buildings respond to rising temperatures and distinguish natural ventilation from airflow produced by a fan. Propose staged behavior: keep the normal state at comfortable readings, open a window after a sustained rise, and use the fan only at a higher condition.
-
-## Explore and Discuss
-
-1. Why can one temperature/humidity sensor not provide both indoor and outdoor temperatures?
-2. How can hysteresis reduce repeated switching near a threshold?
-3. Do an open window and a fan guarantee that room temperature will fall?
-4. How can light indicate day or night without disabling necessary ventilation?
+Combine a temperature and humidity sensor, a movable window and a fan to explore staged ventilation. Suggested duration: 90–120 minutes.
 
 ## Learning Objectives
 
+In this project, you will:
+
 1. Coordinate window and fan actions using temperature ranges.
 2. Use hysteresis and hold times to reduce rapid switching.
-3. Compare fan runtime and environmental readings under different strategies.
 
 ## Materials
 
-| Item | Quantity | Purpose |
-| --- | ---: | --- |
-| Climate Action Kit | 1 set | Build the green-building model |
-| Nezha For ESP32 Board | 1 | Read sensors and coordinate outputs |
-| Temperature/humidity sensor | 1 | Provide environmental readings |
-| Fan module | 1 | Simulate airflow |
-| Nezha ESP32 motor | 1; port to be checked | Drive the linked window |
-| Building blocks, computer, and data cable | As needed | Build and program the model |
+| Item | Image | Quantity | Purpose |
+| --- | --- | ---: | --- |
+| Nezha ESP32 controller | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/images/nezha-for-esp32-board-101.png" alt="Nezha ESP32 controller" width="100"/> | 1 | Run the program, read data and display results |
+| Temperature and humidity sensor | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/sensor/planet-x-sensors/images/05004_01.png" alt="Temperature and humidity sensor" width="100"/> | 1 | Measure temperature and humidity |
+| Fan module | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/sensor/planet-x-sensors/images/05014_01.png" alt="Fan module" width="100"/> | 1 | Simulate airflow |
+| Planet X smart brick motor | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/building-blocks/microbit-space-science-kit/images/microbit-space-science-kit-introduction-05.png" alt="Planet X smart brick motor" width="100"/> | 1 | Drive the model mechanism |
+| RJ11 cables | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/images/nezha-for-esp32-board-104.gif" alt="RJ11 cable connection" width="100"/> | As needed | Connect external modules (image shows connection) |
+| Building blocks | — | As needed | Build the model |
+
+Also prepare a computer and a USB data cable for programming and downloading.
+
+MicroBlocks is a visual programming platform where you can build and run programs by dragging blocks; [open the temporary platform](https://www.smartiot.space/microblocks).
 
 ## Build the Model
 
@@ -51,12 +45,23 @@ Build a house frame, pitched roof, linked window, fan mount and sensing area. On
 
 Disconnect power before wiring. Confirm the actual port, supply, library and safe motor range before testing.
 
-![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-hardware-connections-case14.png)
+<img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-hardware-connections-case14.png" width="600"/>
+
 ## Software Setup
 
 Follow the [Nezha For ESP32 Board setup](../nezha-for-esp32-board/index.md) for the current official MicroBlocks connection and library instructions.
 
 ## Programming
+
+Open the window and start the fan in stages as temperature rises; use reset thresholds to reverse the actions as it falls.
+
+See [Case 14 programming blocks](./index.mdx#case-14-code); detailed steps follow below.
+
+## Project Demonstration
+
+Use recorded readings or controlled input to demonstrate normal, moderately warm, and high-temperature states. Explain that the fan promotes airflow.
+
+## Detailed Program Design
 
 Keep the fan off at normal temperature. Open the window after a mild rise persists; start the fan if temperature continues to rise or crosses a second threshold. On cooling, use lower reset thresholds and hold times to stop the fan and close the window in stages. Display temperature, humidity and day/night; do not suppress needed ventilation at night. The fan promotes airflow.
 
@@ -84,9 +89,26 @@ See [Case 14 programming blocks](./index.mdx#case-14-code) for the block functio
 
 Check the following behavior: Check low, middle and high ranges and staged reset, stability near thresholds, safe window travel and fan stop after recovery.
 
-## Project Demonstration
+## Teaching Notes
 
-Use recorded readings or controlled input to demonstrate normal, moderately warm, and high-temperature states. Explain that the fan promotes airflow.
+Use the following material for classroom discussion and extension activities.
+
+## Detailed Learning Objectives
+
+1. Coordinate window and fan actions using temperature ranges.
+2. Use hysteresis and hold times to reduce rapid switching.
+3. Compare fan runtime and environmental readings under different strategies.
+
+## Lesson Starter
+
+Discuss how buildings respond to rising temperatures and distinguish natural ventilation from airflow produced by a fan. Propose staged behavior: keep the normal state at comfortable readings, open a window after a sustained rise, and use the fan only at a higher condition.
+
+## Explore and Discuss
+
+1. Why can one temperature/humidity sensor not provide both indoor and outdoor temperatures?
+2. How can hysteresis reduce repeated switching near a threshold?
+3. Do an open window and a fan guarantee that room temperature will fall?
+4. How can light indicate day or night without disabling necessary ventilation?
 
 ## Reflection and Sharing
 

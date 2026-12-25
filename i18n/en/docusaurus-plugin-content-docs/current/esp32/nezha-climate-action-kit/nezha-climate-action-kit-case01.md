@@ -8,52 +8,30 @@ sidebar_position: 2
 
 ## Project Introduction
 
-Why do a classroom window area and a corridor have different brightness levels? Do different locations give the same light readings at the same time? This project uses the onboard light sensor of **Nezha ESP32** to measure ambient light and display the readings on screen. By taking and recording measurements at fixed locations, students compare light conditions in different areas and learn to describe their surroundings using data.
+Use the onboard light sensor to compare light at different locations and display relative readings.
 
-Students build, program, and test a model, then use their observations and recorded data to explain how it works. The project connects classroom science with engineering design and invites students to suggest improvements for their school or community.
-
-![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-case01-001.png)
-
-## Materials and Preparation
-
-| Item | Quantity | Purpose |
-| --- | ---: | --- |
-| Climate Action Kit | 1 set | Build the Urban Light Monitor model |
-| Nezha ESP32 | 1 | Run the program, read data, and display information |
-| RJ11 cables | As needed | Connect compatible external modules; onboard-only functions require no external connections |
-| Computer and data cable | 1 set | Write, download, and debug the program |
-
-<!-- Image placeholder: preparation / kit and main modules -->
-<!-- Suggested filename: ./images/urban-light-observer-materials.png -->
+<img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-case01-001.png" width="600"/>
 
 ## Learning Objectives
 
-Use relative light readings for comparison; calibration is required before reporting physical illuminance.
-
-After completing this project, students will be able to:
+In this project, you will:
 
 1. Read light data and understand how readings change with environmental brightness.
 2. Store data in variables and display labeled measurement results on screen.
-3. Control measurement conditions, compare readings from multiple locations, and explain differences.
-4. Use test results to improve the design through a cycle of designing, programming, testing, and improving.
 
-## Lesson Starter
+## Materials and Preparation
 
-Light affects reading, activities, and plant growth. Ask students to observe the classroom, predict its brightest and darkest locations, and verify their predictions with the sensor. Remind them that perception and measurement may differ, and conclusions should be supported by repeated observations.
+| Item | Image | Quantity | Purpose |
+| --- | --- | ---: | --- |
+| Nezha ESP32 controller | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/images/nezha-for-esp32-board-101.png" alt="Nezha ESP32 controller" width="100"/> | 1 | Run the program, read data and display results |
+| Building blocks | — | As needed | Build the model |
 
-In this lesson, we will act as urban environment designers, build the Urban Light Monitor, and test our design through real observations.
+Also prepare a computer and a USB data cable for programming and downloading.
 
-**Project connection:** Use your light readings again in [Case 06: Smart Shade Station](./nezha-climate-action-kit-case06.md), where a sensor reading will control a moving shade.
+MicroBlocks is a visual programming platform where you can build and run programs by dragging blocks; [open the temporary platform](https://www.smartiot.space/microblocks).
 
-## Explore and Discuss
-
-Before building, discuss the following questions in groups:
-
-1. Why should you avoid covering the sensor with your hand during measurement?
-2. Will readings at the same location be identical in the morning and afternoon?
-3. Can a single reading represent the light conditions of an entire location?
-4. What conditions and results will you record to check whether your design works as expected?
-5. What else would need to be tested before a design like this could be used outside the classroom?
+<!-- Image placeholder: preparation / kit and main modules -->
+<!-- Suggested filename: ./images/urban-light-observer-materials.png -->
 
 ## Build the Model
 
@@ -78,17 +56,36 @@ Turn off the power, then connect the modules as shown below:
 
 Onboard functions require no external wiring. For external modules, confirm compatible ports against the final program; for IIC modules, also check the bus addresses. Align connectors correctly, and do not connect or disconnect modules while the device is powered on.
 
-![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-hardware-connections-case01.png)
+<img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-hardware-connections-case01.png" width="600"/>
 
 ## Program Design
 
-See [Case 01 programming blocks](./index.mdx#case-01-code) for the block functions used in this project.
+Initialize the display, then repeatedly read and show the onboard light value.
+
+See [Case 01 programming blocks](./index.mdx#case-01-code); detailed steps follow below.
 
 ![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/i18n/en/docusaurus-plugin-content-docs/current/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-en-case01-003.png)
 
 Urban Light Monitor UBP File[DOWNLOAD](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/files/nezha-esp32-climate-action-kit-case01.ubp)
 
-【将ubp文件拖入Microblocks编程平台即可自动加载】
+Drag the UBP file into MicroBlocks to load it.
+
+## Project Demonstration
+
+When the program runs, the Urban Light Monitor can demonstrate the following results:
+
+- The screen updates as the light sensor is covered and uncovered.
+- Measurements from the window, classroom center, and corridor can be compared using the recorded times and repeated readings.
+- A return visit to the first location helps the group check whether conditions have changed.
+
+<!-- Image placeholder: project in operation or animated demonstration -->
+<!-- Suggested filename: ./images/urban-light-observer-demo.gif -->
+
+## Detailed Program Design
+
+See [Case 01 programming blocks](./index.mdx#case-01-code) for the block functions used in this project.
+
+
 
 Plan the program in two parts: setup steps that run once at startup, and a main loop that repeats while the model is running.
 
@@ -153,16 +150,38 @@ If readings change very little, check that blocks are not covering the sensor an
 
 If the screen flickers or old digits remain, reduce the refresh rate; use a fixed display area or erase the previous value.
 
-## Project Demonstration
+## Teaching Notes
 
-When the program runs, the Urban Light Monitor can demonstrate the following results:
+Use the following material for classroom discussion and extension activities.
 
-- The screen updates as the light sensor is covered and uncovered.
-- Measurements from the window, classroom center, and corridor can be compared using the recorded times and repeated readings.
-- A return visit to the first location helps the group check whether conditions have changed.
+## Detailed Learning Objectives
 
-<!-- Image placeholder: project in operation or animated demonstration -->
-<!-- Suggested filename: ./images/urban-light-observer-demo.gif -->
+Use relative light readings for comparison; calibration is required before reporting physical illuminance.
+
+After completing this project, students will be able to:
+
+1. Read light data and understand how readings change with environmental brightness.
+2. Store data in variables and display labeled measurement results on screen.
+3. Control measurement conditions, compare readings from multiple locations, and explain differences.
+4. Use test results to improve the design through a cycle of designing, programming, testing, and improving.
+
+## Lesson Starter
+
+Light affects reading, activities, and plant growth. Ask students to observe the classroom, predict its brightest and darkest locations, and verify their predictions with the sensor. Remind them that perception and measurement may differ, and conclusions should be supported by repeated observations.
+
+In this lesson, we will act as urban environment designers, build the Urban Light Monitor, and test our design through real observations.
+
+**Project connection:** Use your light readings again in [Case 06: Smart Shade Station](./nezha-climate-action-kit-case06.md), where a sensor reading will control a moving shade.
+
+## Explore and Discuss
+
+Before building, discuss the following questions in groups:
+
+1. Why should you avoid covering the sensor with your hand during measurement?
+2. Will readings at the same location be identical in the morning and afternoon?
+3. Can a single reading represent the light conditions of an entire location?
+4. What conditions and results will you record to check whether your design works as expected?
+5. What else would need to be tested before a design like this could be used outside the classroom?
 
 ## Reflection and Sharing
 

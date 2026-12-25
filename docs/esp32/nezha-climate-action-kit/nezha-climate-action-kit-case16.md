@@ -9,49 +9,46 @@ sidebar_position: 17
 
 ## 案例简介
 
-当城市同时面临高温、强光与积水时，一个模型如何协同响应？城市气候安全站整合温湿度、水位、光照、气压、姿态与 RFID 互动，在 **Nezha For ESP32 Board** 的协调下完成显示、风扇降温、遮阳与积水警戒，并可将数据上传至 SmartIoT。学生综合运用前面案例的知识，设计一套可解释、可测试的系统。
+组合多种传感器、风扇和电机，模拟城市环境监测、遮阳与积水警戒，并可上传数据到 SmartIoT。
 
-![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-case16-001.png)
-
-## 教学准备
-
-| 名称 | 数量 | 用途 |
-| --- | ---: | --- |
-| 紫外线传感器 | 1 个 | 接口和积木确认后增加相对紫外线监测 |
-| 城市气候守护套装 | 1 套 | 搭建城市气候安全站模型 |
-| Nezha For ESP32 Board | 1 个 | 运行程序、读取数据并显示信息 |
-| 温湿度、水位、紫外线、气压及 RFID 模块与兼容卡片 | 按实际配置 | 完成本案例对应的检测、控制或联网任务 |
-| 风扇、遮阳与警戒机构及配套电机 | 按实际配置 | 完成本案例对应的检测、控制或联网任务 |
-| 可选兼容无线网络和 SmartIoT 项目 | 按实际配置 | 完成本案例对应的检测、控制或联网任务 |
-| RJ11 连接线 | 按实际需要 | 连接兼容的外接模块；纯板载功能无需外接 |
-| 电脑及数据线 | 1 套 | 编写、下载和调试程序 |
-
-<!-- 图片占位符：教学准备 / 套装与主要模块合照 -->
-<!-- 建议文件名：./images/urban-climate-safety-station-materials.png -->
+<img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-case16-001.png" width="600"/>
 
 ## 教学目标
 
-完成本案例后，学生能够：
+完成本案例后，你将能够：
 
 1. 梳理多个输入、判断规则和执行输出之间的对应关系。
 2. 为共享执行器设计优先级，避免命令冲突。
-3. 使用状态与计时方法协调多个任务。
-4. 制定组合测试计划，并用记录解释系统表现。
-5. 根据测试结果调整参数，经历“设计—编程—测试—改进”的工程实践过程。
 
-## 课程引入
+## 教学准备
 
-请各小组扮演城市设施设计团队：同一站点可能出现高温、强光、积水和刷卡请求。列出系统需要完成的任务，讨论哪些任务应优先，再将方案画成输入—规则—输出表。
+| 名称 | 图片 | 数量 | 用途 |
+| --- | --- | ---: | --- |
+| Nezha ESP32 主控盒 | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/images/nezha-for-esp32-board-101.png" alt="Nezha ESP32 主控盒" width="100"/> | 1 个 | 运行程序、读取数据并显示结果 |
+| 温湿度传感器 | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/sensor/planet-x-sensors/images/05004_01.png" alt="温湿度传感器" width="100"/> | 1 个 | 测量环境温度和湿度 |
+| 水位传感器 | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/sensor/planet-x-sensors/images/05023_01.png" alt="水位传感器" width="100"/> | 1 个 | 检测水位变化 |
+| 紫外线传感器 | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/sensor/planet-x-sensors/images/05021_01.png" alt="紫外线传感器" width="100"/> | 1 个 | 读取相对紫外线值 |
+| 气压传感器 | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/sensor/planet-x-sensors/images/05022_01.png" alt="气压传感器" width="100"/> | 1 个 | 测量气压 |
+| RFID 传感器与兼容卡片 | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/sensor/planet-x-sensors/images/05047_01.png" alt="RFID 传感器" width="100"/> | 1 套 | 识别 RFID 卡片 |
+| 风扇模块 | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/sensor/planet-x-sensors/images/05014_01.png" alt="风扇模块" width="100"/> | 1 个 | 模拟通风 |
+| 行星智能积木马达 | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/building-blocks/microbit-space-science-kit/images/microbit-space-science-kit-introduction-05.png" alt="行星智能积木马达" width="100"/> | 按方案配置 | 驱动遮阳和警戒机构 |
+| RJ11 连接线 | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/images/nezha-for-esp32-board-104.gif" alt="RJ11 接线示意" width="100"/> | 按需 | 连接外接模块（图片为连接示意） |
+| 积木结构件 | — | 若干 | 搭建案例模型 |
 
-## 学习探究
+另需电脑和支持数据传输的 USB 数据线，用于编写和下载程序。
 
-在开始搭建前，可以分组讨论以下问题：
+MicroBlocks 是一个图形化编程平台，可通过拖拽积木编写并运行程序；[访问临时平台](https://www.smartiot.space/microblocks)。
 
-1. 积水警戒与刷卡开闸同时发生，谁优先？
-2. 一个动作等待几秒时，其他传感器还能及时更新吗？
-3. 所有模块能否同时连接并由当前电源稳定供电？
-4. 你会怎样记录测试条件，说明结果是否符合预期？
-5. 如果把模型应用到真实环境，还需要考虑哪些因素？
+水位实验另需浅水容器、少量清水和干燥垫；保持主控、电源及接口远离水。
+
+如需上传数据，还需兼容的无线网络及 SmartIoT 项目。
+
+紫外线传感器是否随套装提供，以及接口和积木兼容性，须按实物确认。
+
+综合方案所需马达数量、接口和供电应按实际模型确认；条件不足时可分阶段演示。
+
+<!-- 图片占位符：教学准备 / 套装与主要模块合照 -->
+<!-- 建议文件名：./images/urban-climate-safety-station-materials.png -->
 
 ## 搭建步骤
 
@@ -81,9 +78,28 @@ sidebar_position: 17
 
 板载功能无需外接线。外接模块应按最终程序确认兼容接口；使用 IIC 模块时还应核对总线地址。接线时请对准接口方向，不要在设备通电时插拔模块。
 
-![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-hardware-connections-case16.png)
+<img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-hardware-connections-case16.png" width="600"/>
 
 ## 程序设计
+
+定时读取各传感器并协调风扇、遮阳和警戒状态；共享执行器时让警戒优先，联网可用时上传数据。
+
+查看[案例 16 编程积木](./index.mdx#case-16-code)；详细步骤见后文。
+
+## 案例演示
+
+程序运行后，城市气候安全站可以呈现以下效果：
+
+- 每个子系统独立运行，状态与动作一致。
+- 遮阳与风扇均能响应，屏幕持续更新。
+- 共享执行器按约定优先级工作，不被普通事件覆盖。
+- 本地判断仍运行，平台恢复后继续接收新数据。
+- 计数与状态符合约定，机构无意外持续动作。
+
+<!-- 图片占位符：案例运行效果图或演示动图 -->
+<!-- 建议文件名：./images/urban-climate-safety-station-demo.gif -->
+
+## 详细程序设计
 
 本案例使用的积木功能见[案例 16 编程积木](./index.mdx#case-16-code)。
 
@@ -167,18 +183,33 @@ sidebar_position: 17
 
 如果出现“同一电机来回动作”，检查是否由多个子任务同时控制，统一输出并设置优先级。
 
-## 案例演示
+## 教学参考
 
-程序运行后，城市气候安全站可以呈现以下效果：
+以下内容可用于课堂引导、讨论和延伸学习。
 
-- 每个子系统独立运行，状态与动作一致。
-- 遮阳与风扇均能响应，屏幕持续更新。
-- 共享执行器按约定优先级工作，不被普通事件覆盖。
-- 本地判断仍运行，平台恢复后继续接收新数据。
-- 计数与状态符合约定，机构无意外持续动作。
+## 详细教学目标
 
-<!-- 图片占位符：案例运行效果图或演示动图 -->
-<!-- 建议文件名：./images/urban-climate-safety-station-demo.gif -->
+完成本案例后，学生能够：
+
+1. 梳理多个输入、判断规则和执行输出之间的对应关系。
+2. 为共享执行器设计优先级，避免命令冲突。
+3. 使用状态与计时方法协调多个任务。
+4. 制定组合测试计划，并用记录解释系统表现。
+5. 根据测试结果调整参数，经历“设计—编程—测试—改进”的工程实践过程。
+
+## 课程引入
+
+请各小组扮演城市设施设计团队：同一站点可能出现高温、强光、积水和刷卡请求。列出系统需要完成的任务，讨论哪些任务应优先，再将方案画成输入—规则—输出表。
+
+## 学习探究
+
+在开始搭建前，可以分组讨论以下问题：
+
+1. 积水警戒与刷卡开闸同时发生，谁优先？
+2. 一个动作等待几秒时，其他传感器还能及时更新吗？
+3. 所有模块能否同时连接并由当前电源稳定供电？
+4. 你会怎样记录测试条件，说明结果是否符合预期？
+5. 如果把模型应用到真实环境，还需要考虑哪些因素？
 
 ## 总结分享
 

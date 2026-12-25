@@ -8,46 +8,35 @@ sidebar_position: 9
 
 ## 案例简介
 
-暴雨后道路低洼处可能出现积水，模型如何提醒人们注意？本案例用水位传感器读取积水状态，**Nezha For ESP32 Board** 在读数超过警戒阈值时使警戒杆移动到遮挡道路的位置，并通过屏幕和提示音提醒。学生通过模拟实验理解阈值判断与安全状态联动。
+用水位传感器模拟道路积水检测，达到警戒条件时移动警戒杆并提示。
 
-![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-case08-001.png)
-
-## 教学准备
-
-| 名称 | 数量 | 用途 |
-| --- | ---: | --- |
-| 城市气候守护套装 | 1 套 | 搭建积水警戒闸门模型 |
-| Nezha For ESP32 Board | 1 个 | 运行程序、读取数据并显示信息 |
-| 套装水位传感器 | 按实际配置 | 完成本案例对应的检测、控制或联网任务 |
-| 浅水容器、少量清水与干燥垫 | 按实际配置 | 完成本案例对应的检测、控制或联网任务 |
-| RJ11 连接线 | 按实际需要 | 连接兼容的外接模块；纯板载功能无需外接 |
-| 电脑及数据线 | 1 套 | 编写、下载和调试程序 |
-
-<!-- 图片占位符：教学准备 / 套装与主要模块合照 -->
-<!-- 建议文件名：./images/flood-warning-gate-materials.png -->
+<img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-case08-001.png" width="600"/>
 
 ## 教学目标
 
-完成本案例后，学生能够：
+完成本案例后，你将能够：
 
 1. 观察水位传感器读数与浸水状态的关系。
 2. 建立正常与警戒两种状态，并控制闸门模型。
-3. 设计安全的测试流程并识别模型局限。
-4. 根据测试结果调整参数，经历“设计—编程—测试—改进”的工程实践过程。
 
-## 课程引入
+## 教学准备
 
-提出情境：校园模型中的一段低洼道路积水了，如何提醒经过的人？先让学生描述警戒装置的形状和状态含义，设计警戒杆在警戒时遮挡模拟道路、在复位时离开道路，并标明两种状态。
+| 名称 | 图片 | 数量 | 用途 |
+| --- | --- | ---: | --- |
+| Nezha ESP32 主控盒 | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/images/nezha-for-esp32-board-101.png" alt="Nezha ESP32 主控盒" width="100"/> | 1 个 | 运行程序、读取数据并显示结果 |
+| 水位传感器 | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/sensor/planet-x-sensors/images/05023_01.png" alt="水位传感器" width="100"/> | 1 个 | 检测水位变化 |
+| 行星智能积木马达 | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/building-blocks/microbit-space-science-kit/images/microbit-space-science-kit-introduction-05.png" alt="行星智能积木马达" width="100"/> | 1 个 | 驱动模型机构 |
+| RJ11 连接线 | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/images/nezha-for-esp32-board-104.gif" alt="RJ11 接线示意" width="100"/> | 按需 | 连接外接模块（图片为连接示意） |
+| 积木结构件 | — | 若干 | 搭建案例模型 |
 
-## 学习探究
+另需电脑和支持数据传输的 USB 数据线，用于编写和下载程序。
 
-在开始搭建前，可以分组讨论以下问题：
+MicroBlocks 是一个图形化编程平台，可通过拖拽积木编写并运行程序；[访问临时平台](https://www.smartiot.space/microblocks)。
 
-1. 同样的浸水深度，不同水质的读数会一样吗？
-2. 如何让警戒杆的位置清楚表示警戒或放行？
-3. 为什么水位下降后也应确认环境安全？
-4. 你会怎样记录测试条件，说明结果是否符合预期？
-5. 如果把模型应用到真实环境，还需要考虑哪些因素？
+水位实验另需浅水容器、少量清水和干燥垫；保持主控、电源及接口远离水。
+
+<!-- 图片占位符：教学准备 / 套装与主要模块合照 -->
+<!-- 建议文件名：./images/flood-warning-gate-materials.png -->
 
 ## 搭建步骤
 
@@ -74,9 +63,28 @@ sidebar_position: 9
 
 板载功能无需外接线。外接模块应按最终程序确认兼容接口；使用 IIC 模块时还应核对总线地址。接线时请对准接口方向，不要在设备通电时插拔模块。
 
-![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-hardware-connections-case08.png)
+<img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-hardware-connections-case08.png" width="600"/>
 
 ## 程序设计
+
+读取水位并判断警戒状态；状态变化时移动警戒杆，屏幕显示结果。
+
+查看[案例 08 编程积木](./index.mdx#case-08-code)；详细步骤见后文。
+
+## 案例演示
+
+程序运行后，积水警戒闸门可以呈现以下效果：
+
+- 显示正常，警戒杆处于复位位置。
+- 达到警戒条件后动作并提醒。
+- 记录复位行为，测试结束断电清洁。
+
+  ![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-case08-001.gif)
+
+<!-- 图片占位符：案例运行效果图或演示动图 -->
+<!-- 建议文件名：./images/flood-warning-gate-demo.gif -->
+
+## 详细程序设计
 
 本案例使用的积木功能见[案例 08 编程积木](./index.mdx#case-08-code)。
 
@@ -151,18 +159,32 @@ sidebar_position: 9
 
 如果出现“水位变化但无响应”，检查探测区域、兼容接口和读取方式。
 
-## 案例演示
+## 教学参考
 
-程序运行后，积水警戒闸门可以呈现以下效果：
+以下内容可用于课堂引导、讨论和延伸学习。
 
-- 显示正常，警戒杆处于复位位置。
-- 达到警戒条件后动作并提醒。
-- 记录复位行为，测试结束断电清洁。
+## 详细教学目标
 
-  ![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-case08-001.gif)
+完成本案例后，学生能够：
 
-<!-- 图片占位符：案例运行效果图或演示动图 -->
-<!-- 建议文件名：./images/flood-warning-gate-demo.gif -->
+1. 观察水位传感器读数与浸水状态的关系。
+2. 建立正常与警戒两种状态，并控制闸门模型。
+3. 设计安全的测试流程并识别模型局限。
+4. 根据测试结果调整参数，经历“设计—编程—测试—改进”的工程实践过程。
+
+## 课程引入
+
+提出情境：校园模型中的一段低洼道路积水了，如何提醒经过的人？先让学生描述警戒装置的形状和状态含义，设计警戒杆在警戒时遮挡模拟道路、在复位时离开道路，并标明两种状态。
+
+## 学习探究
+
+在开始搭建前，可以分组讨论以下问题：
+
+1. 同样的浸水深度，不同水质的读数会一样吗？
+2. 如何让警戒杆的位置清楚表示警戒或放行？
+3. 为什么水位下降后也应确认环境安全？
+4. 你会怎样记录测试条件，说明结果是否符合预期？
+5. 如果把模型应用到真实环境，还需要考虑哪些因素？
 
 ## 总结分享
 

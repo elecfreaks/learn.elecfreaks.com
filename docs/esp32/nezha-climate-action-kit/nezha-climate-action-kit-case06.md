@@ -8,46 +8,33 @@ sidebar_position: 7
 
 ## 案例简介
 
-公共休息区域的遮阳棚能否随着光照变化自动展开？本案例通过 **Nezha For ESP32 Board** 的板载光敏传感器感知环境明暗，控制电机带动遮阳结构展开或收回。学生将传感器判断与机械动作结合，探索自动遮阳模型的设计方法。
+利用板载光敏传感器检测明暗，控制电机展开或收回遮阳棚。
 
 <!-- 图片占位符：智能遮阳站成品图 -->
 <!-- 建议文件名：./images/smart-shading-station.png -->
 
-## 教学准备
-
-| 名称 | 数量 | 用途 |
-| --- | ---: | --- |
-| 城市气候守护套装 | 1 套 | 搭建智能遮阳站模型 |
-| Nezha For ESP32 Board | 1 个 | 运行程序、读取数据并显示信息 |
-| 配套电机及遮阳传动结构 | 按实际配置 | 完成本案例对应的检测、控制或联网任务 |
-| RJ11 连接线 | 按实际需要 | 连接兼容的外接模块；纯板载功能无需外接 |
-| 电脑及数据线 | 1 套 | 编写、下载和调试程序 |
-
-<!-- 图片占位符：教学准备 / 套装与主要模块合照 -->
-<!-- 建议文件名：./images/smart-shading-station-materials.png -->
-
 ## 教学目标
 
-完成本案例后，学生能够：
+完成本案例后，你将能够：
 
 1. 比较相对光照读数与课堂阈值，设置遮阳条件。
 2. 识别电机类型及其对应的控制方法。
-3. 调试机械行程，保证遮阳结构在安全范围内运动。
-4. 根据测试结果调整参数，经历“设计—编程—测试—改进”的工程实践过程。
 
-## 课程引入
+## 教学准备
 
-请学生观察候车站或窗边遮阳设施，讨论固定遮阳与可调遮阳各适合什么情境。提出任务：设计一座能根据光照变化调整遮阳棚的模型。
+| 名称 | 图片 | 数量 | 用途 |
+| --- | --- | ---: | --- |
+| Nezha ESP32 主控盒 | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/images/nezha-for-esp32-board-101.png" alt="Nezha ESP32 主控盒" width="100"/> | 1 个 | 运行程序、读取数据并显示结果 |
+| 行星智能积木马达 | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/building-blocks/microbit-space-science-kit/images/microbit-space-science-kit-introduction-05.png" alt="行星智能积木马达" width="100"/> | 1 个 | 驱动模型机构 |
+| RJ11 连接线 | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/images/nezha-for-esp32-board-104.gif" alt="RJ11 接线示意" width="100"/> | 按需 | 连接外接模块（图片为连接示意） |
+| 积木结构件 | — | 若干 | 搭建案例模型 |
 
-## 学习探究
+另需电脑和支持数据传输的 USB 数据线，用于编写和下载程序。
 
-在开始搭建前，可以分组讨论以下问题：
+MicroBlocks 是一个图形化编程平台，可通过拖拽积木编写并运行程序；[访问临时平台](https://www.smartiot.space/microblocks)。
 
-1. 棚展开后会不会遮住光敏传感器？
-2. 普通直流电机能否直接用角度积木控制？
-3. 为什么要先手动检查机械行程再通电？
-4. 你会怎样记录测试条件，说明结果是否符合预期？
-5. 如果把模型应用到真实环境，还需要考虑哪些因素？
+<!-- 图片占位符：教学准备 / 套装与主要模块合照 -->
+<!-- 建议文件名：./images/smart-shading-station-materials.png -->
 
 ## 搭建步骤
 
@@ -73,9 +60,26 @@ sidebar_position: 7
 
 板载功能无需外接线。外接模块应按最终程序确认兼容接口；使用 IIC 模块时还应核对总线地址。接线时请对准接口方向，不要在设备通电时插拔模块。
 
-![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-hardware-connections-case06.png)
+<img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-hardware-connections-case06.png" width="600"/>
 
 ## 程序设计
+
+读取光照并判断目标状态，仅在状态变化时驱动遮阳电机到安全位置。
+
+查看[案例 06 编程积木](./index.mdx#case-06-code)；详细步骤见后文。
+
+## 案例演示
+
+程序运行后，智能遮阳站可以呈现以下效果：
+
+- 棚体按设定规则展开或收回。
+- 电机不反复顶住终点或持续运转。
+- 运动平顺，传感器不因棚体遮挡造成来回动作。
+
+<!-- 图片占位符：案例运行效果图或演示动图 -->
+<!-- 建议文件名：./images/smart-shading-station-demo.gif -->
+
+## 详细程序设计
 
 本案例使用的积木功能见[案例 06 编程积木](./index.mdx#case-06-code)。
 
@@ -150,16 +154,32 @@ sidebar_position: 7
 
 如果出现“在阈值附近反复开合”，检查自身遮挡，并增加回差或连续判断。
 
-## 案例演示
+## 教学参考
 
-程序运行后，智能遮阳站可以呈现以下效果：
+以下内容可用于课堂引导、讨论和延伸学习。
 
-- 棚体按设定规则展开或收回。
-- 电机不反复顶住终点或持续运转。
-- 运动平顺，传感器不因棚体遮挡造成来回动作。
+## 详细教学目标
 
-<!-- 图片占位符：案例运行效果图或演示动图 -->
-<!-- 建议文件名：./images/smart-shading-station-demo.gif -->
+完成本案例后，学生能够：
+
+1. 比较相对光照读数与课堂阈值，设置遮阳条件。
+2. 识别电机类型及其对应的控制方法。
+3. 调试机械行程，保证遮阳结构在安全范围内运动。
+4. 根据测试结果调整参数，经历“设计—编程—测试—改进”的工程实践过程。
+
+## 课程引入
+
+请学生观察候车站或窗边遮阳设施，讨论固定遮阳与可调遮阳各适合什么情境。提出任务：设计一座能根据光照变化调整遮阳棚的模型。
+
+## 学习探究
+
+在开始搭建前，可以分组讨论以下问题：
+
+1. 棚展开后会不会遮住光敏传感器？
+2. 普通直流电机能否直接用角度积木控制？
+3. 为什么要先手动检查机械行程再通电？
+4. 你会怎样记录测试条件，说明结果是否符合预期？
+5. 如果把模型应用到真实环境，还需要考虑哪些因素？
 
 ## 总结分享
 

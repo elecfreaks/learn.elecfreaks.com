@@ -9,57 +9,46 @@ sidebar_position: 17
 
 ## Project Introduction
 
-How can one model coordinate responses to heat, intense sunlight, and flooding at the same time? The Urban Climate Safety Station integrates temperature and humidity, water level, light, air pressure, orientation, and RFID interactions. Coordinated by **Nezha ESP32**, it provides displays, fan cooling, shading, and flood warnings, and can upload data to SmartIoT. Students apply knowledge from earlier projects to design a system whose behavior can be explained and tested.
+Combine sensors, a fan and motors to model environmental monitoring, shading and flood warnings, with optional SmartIoT upload.
 
-Students build, program, and test a model, then use their observations and recorded data to explain how it works. The project connects classroom science with engineering design and invites students to suggest improvements for their school or community.
-
-![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-case16-001.png)
-
-## Materials and Preparation
-
-| Item | Quantity | Purpose |
-| --- | ---: | --- |
-| UV sensor | 1 | Add relative UV monitoring when the interface and library are verified |
-| Climate Action Kit | 1 set | Build the Urban Climate Safety Station model |
-| Nezha ESP32 | 1 | Run the program, read data, and display information |
-| Temperature and humidity, water level, air pressure, and RFID modules with compatible cards | As required by the tested design | Collect environmental readings and identify classroom cards |
-| Fan, shade and warning mechanisms, and matching motors | As required by the tested design | Provide airflow, shading, and a visible warning |
-| Optional compatible wireless network and SmartIoT project | As arranged by the teacher | Record and display data remotely |
-| RJ11 cables | As needed | Connect compatible external modules; onboard-only functions require no external connections |
-| Computer and data cable | 1 set | Write, download, and debug the program |
-
-<!-- Image placeholder: preparation / kit and main modules -->
-<!-- Suggested filename: ./images/urban-climate-safety-station-materials.png -->
+<img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-case16-001.png" width="600"/>
 
 ## Learning Objectives
 
-**Priority:** a rule for deciding which task takes control when two tasks request different actions from the same device.
-
-After completing this project, students will be able to:
+In this project, you will:
 
 1. Map the relationships between multiple inputs, decision rules, and actuator outputs.
 2. Set priorities for shared actuators to prevent conflicting commands.
-3. Coordinate multiple tasks using states and timing.
-4. Create a combined test plan and explain system performance using records.
-5. Use test results to improve the design through a cycle of designing, programming, testing, and improving.
 
-## Lesson Starter
+## Materials and Preparation
 
-Ask each group to act as an urban facilities design team. One station may face high temperatures, intense light, flooding, and card requests simultaneously. List the required tasks, discuss their priorities, and draw an input–rule–output table for the design.
+| Item | Image | Quantity | Purpose |
+| --- | --- | ---: | --- |
+| Nezha ESP32 controller | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/images/nezha-for-esp32-board-101.png" alt="Nezha ESP32 controller" width="100"/> | 1 | Run the program, read data and display results |
+| Temperature and humidity sensor | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/sensor/planet-x-sensors/images/05004_01.png" alt="Temperature and humidity sensor" width="100"/> | 1 | Measure temperature and humidity |
+| Water-level sensor | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/sensor/planet-x-sensors/images/05023_01.png" alt="Water-level sensor" width="100"/> | 1 | Detect changes in water level |
+| UV sensor | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/sensor/planet-x-sensors/images/05021_01.png" alt="UV sensor" width="100"/> | 1 | Read relative UV values |
+| Air pressure sensor | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/sensor/planet-x-sensors/images/05022_01.png" alt="Air pressure sensor" width="100"/> | 1 | Measure air pressure |
+| RFID sensor and compatible cards | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/sensor/planet-x-sensors/images/05047_01.png" alt="RFID sensor" width="100"/> | 1 set | Identify RFID cards |
+| Fan module | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/sensor/planet-x-sensors/images/05014_01.png" alt="Fan module" width="100"/> | 1 | Simulate airflow |
+| Planet X smart brick motor | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/building-blocks/microbit-space-science-kit/images/microbit-space-science-kit-introduction-05.png" alt="Planet X smart brick motor" width="100"/> | As required | Drive shade and warning mechanisms |
+| RJ11 cables | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/images/nezha-for-esp32-board-104.gif" alt="RJ11 cable connection" width="100"/> | As needed | Connect external modules (image shows connection) |
+| Building blocks | — | As needed | Build the model |
 
-In this lesson, we will act as urban environment designers, build the Urban Climate Safety Station, and test our design through real observations.
+Also prepare a computer and a USB data cable for programming and downloading.
 
-**Project connection:** Build on [the Smart Low-Carbon Bus Stop](./nezha-climate-action-kit-case10.md), then add [flood warnings](./nezha-climate-action-kit-case08.md), [tilt warnings](./nezha-climate-action-kit-case03.md), and [weather records](./nezha-climate-action-kit-case09.md) in stages. Use only hardware combinations that you have checked.
+MicroBlocks is a visual programming platform where you can build and run programs by dragging blocks; [open the temporary platform](https://www.smartiot.space/microblocks).
 
-## Explore and Discuss
+For the water-level test, also prepare a shallow container, a little clean water and a dry mat; keep the controller, power supply and connectors away from water.
 
-Before building, discuss the following questions in groups:
+For optional data upload, prepare a compatible wireless network and a SmartIoT project.
 
-1. If a flood warning and a card-triggered gate-opening request occur together, which has priority?
-2. Can other sensors still update promptly while one action waits for several seconds?
-3. Can all modules be connected simultaneously and powered reliably by the current supply?
-4. What conditions and results will you record to check whether your design works as expected?
-5. What else would need to be tested before a design like this could be used outside the classroom?
+Confirm whether the UV sensor is included in the kit and whether its interface and blocks are compatible.
+
+Confirm motor count, available ports and power for the chosen design; demonstrate in stages if necessary.
+
+<!-- Image placeholder: preparation / kit and main modules -->
+<!-- Suggested filename: ./images/urban-climate-safety-station-materials.png -->
 
 ## Build the Model
 
@@ -89,9 +78,28 @@ Turn off the power, then connect the modules as shown below:
 
 Onboard functions require no external wiring. For external modules, confirm compatible ports against the final program; for IIC modules, also check the bus addresses. Align connectors correctly, and do not connect or disconnect modules while the device is powered on.
 
-![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-hardware-connections-case16.png)
+<img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-hardware-connections-case16.png" width="600"/>
 
 ## Program Design
+
+Sample sensors and coordinate fan, shade and warning states. Give warnings priority when an actuator is shared; upload data when connected.
+
+See [Case 16 programming blocks](./index.mdx#case-16-code); detailed steps follow below.
+
+## Project Demonstration
+
+When the program runs, the Urban Climate Safety Station can demonstrate the following results:
+
+- Each tested subsystem responds to its own input with the expected screen status and action.
+- The fan and shade respond together while the display keeps updating.
+- During a warning, a shared gate follows the agreed priority instead of opening for an ordinary card request.
+- Local decisions continue while offline, and new uploads resume after reconnection.
+- After restart, counts and states follow the agreed design, without unintended continuous movement.
+
+<!-- Image placeholder: project in operation or animated demonstration -->
+<!-- Suggested filename: ./images/urban-climate-safety-station-demo.gif -->
+
+## Detailed Program Design
 
 See [Case 16 programming blocks](./index.mdx#case-16-code) for the block functions used in this project.
 
@@ -176,18 +184,39 @@ If alarms cannot respond promptly during movement, reduce long blocking waits an
 
 If one motor moves back and forth, check whether several subtasks control it simultaneously; coordinate the output and define priorities.
 
-## Project Demonstration
+## Teaching Notes
 
-When the program runs, the Urban Climate Safety Station can demonstrate the following results:
+Use the following material for classroom discussion and extension activities.
 
-- Each tested subsystem responds to its own input with the expected screen status and action.
-- The fan and shade respond together while the display keeps updating.
-- During a warning, a shared gate follows the agreed priority instead of opening for an ordinary card request.
-- Local decisions continue while offline, and new uploads resume after reconnection.
-- After restart, counts and states follow the agreed design, without unintended continuous movement.
+## Detailed Learning Objectives
 
-<!-- Image placeholder: project in operation or animated demonstration -->
-<!-- Suggested filename: ./images/urban-climate-safety-station-demo.gif -->
+**Priority:** a rule for deciding which task takes control when two tasks request different actions from the same device.
+
+After completing this project, students will be able to:
+
+1. Map the relationships between multiple inputs, decision rules, and actuator outputs.
+2. Set priorities for shared actuators to prevent conflicting commands.
+3. Coordinate multiple tasks using states and timing.
+4. Create a combined test plan and explain system performance using records.
+5. Use test results to improve the design through a cycle of designing, programming, testing, and improving.
+
+## Lesson Starter
+
+Ask each group to act as an urban facilities design team. One station may face high temperatures, intense light, flooding, and card requests simultaneously. List the required tasks, discuss their priorities, and draw an input–rule–output table for the design.
+
+In this lesson, we will act as urban environment designers, build the Urban Climate Safety Station, and test our design through real observations.
+
+**Project connection:** Build on [the Smart Low-Carbon Bus Stop](./nezha-climate-action-kit-case10.md), then add [flood warnings](./nezha-climate-action-kit-case08.md), [tilt warnings](./nezha-climate-action-kit-case03.md), and [weather records](./nezha-climate-action-kit-case09.md) in stages. Use only hardware combinations that you have checked.
+
+## Explore and Discuss
+
+Before building, discuss the following questions in groups:
+
+1. If a flood warning and a card-triggered gate-opening request occur together, which has priority?
+2. Can other sensors still update promptly while one action waits for several seconds?
+3. Can all modules be connected simultaneously and powered reliably by the current supply?
+4. What conditions and results will you record to check whether your design works as expected?
+5. What else would need to be tested before a design like this could be used outside the classroom?
 
 ## Reflection and Sharing
 

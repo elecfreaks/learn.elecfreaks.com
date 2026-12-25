@@ -8,46 +8,33 @@ sidebar_position: 6
 
 ## 案例简介
 
-炎热天气里，风扇能否在需要时自动运行？本案例使用温湿度传感器读取环境温度，由 **Nezha For ESP32 Board** 判断是否超过设定阈值，再控制风扇启停。学生通过调整阈值和比较运行状态，理解“感知—判断—执行”的自动控制过程。
+使用温湿度传感器监测温度，达到设定条件时自动启动风扇。
 
-![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-case05-001.png)
-
-## 教学准备
-
-| 名称 | 数量 | 用途 |
-| --- | ---: | --- |
-| 城市气候守护套装 | 1 套 | 搭建自动降温风扇模型 |
-| Nezha For ESP32 Board | 1 个 | 运行程序、读取数据并显示信息 |
-| 套装温湿度传感器 | 按实际配置 | 完成本案例对应的检测、控制或联网任务 |
-| 套装风扇模块 | 按实际配置 | 完成本案例对应的检测、控制或联网任务 |
-| RJ11 连接线 | 按实际需要 | 连接兼容的外接模块；纯板载功能无需外接 |
-| 电脑及数据线 | 1 套 | 编写、下载和调试程序 |
-
-<!-- 图片占位符：教学准备 / 套装与主要模块合照 -->
-<!-- 建议文件名：./images/automatic-cooling-fan-materials.png -->
+<img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-case05-001.png" width="600"/>
 
 ## 教学目标
 
-完成本案例后，学生能够：
+完成本案例后，你将能够：
 
 1. 读取温度数据，区分温度与湿度的作用。
 2. 使用条件分支控制风扇启停。
-3. 通过测试调整阈值，并认识频繁切换的问题。
-4. 根据测试结果调整参数，经历“设计—编程—测试—改进”的工程实践过程。
 
-## 课程引入
+## 教学准备
 
-从“离开房间忘记关闭风扇”引入，讨论如何让设备按环境条件运行。先由学生描述规则，再将规则转化为程序。风扇通常通过促进空气流动改善体感，不意味着它一定降低环境温度。
+| 名称 | 图片 | 数量 | 用途 |
+| --- | --- | ---: | --- |
+| Nezha ESP32 主控盒 | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/images/nezha-for-esp32-board-101.png" alt="Nezha ESP32 主控盒" width="100"/> | 1 个 | 运行程序、读取数据并显示结果 |
+| 温湿度传感器 | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/sensor/planet-x-sensors/images/05004_01.png" alt="温湿度传感器" width="100"/> | 1 个 | 测量环境温度和湿度 |
+| 风扇模块 | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/sensor/planet-x-sensors/images/05014_01.png" alt="风扇模块" width="100"/> | 1 个 | 模拟通风 |
+| RJ11 连接线 | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/images/nezha-for-esp32-board-104.gif" alt="RJ11 接线示意" width="100"/> | 按需 | 连接外接模块（图片为连接示意） |
+| 积木结构件 | — | 若干 | 搭建案例模型 |
 
-## 学习探究
+另需电脑和支持数据传输的 USB 数据线，用于编写和下载程序。
 
-在开始搭建前，可以分组讨论以下问题：
+MicroBlocks 是一个图形化编程平台，可通过拖拽积木编写并运行程序；[访问临时平台](https://www.smartiot.space/microblocks)。
 
-1. 温度等于阈值时，风扇应该怎样运行？
-2. 为什么传感器不应紧贴主控或电机？
-3. 温度在阈值附近波动时会发生什么？
-4. 你会怎样记录测试条件，说明结果是否符合预期？
-5. 如果把模型应用到真实环境，还需要考虑哪些因素？
+<!-- 图片占位符：教学准备 / 套装与主要模块合照 -->
+<!-- 建议文件名：./images/automatic-cooling-fan-materials.png -->
 
 ## 搭建步骤
 
@@ -73,9 +60,28 @@ sidebar_position: 6
 
 板载功能无需外接线。外接模块应按最终程序确认兼容接口；使用 IIC 模块时还应核对总线地址。接线时请对准接口方向，不要在设备通电时插拔模块。
 
-![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-hardware-connections-case05.png)
+<img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-hardware-connections-case05.png" width="600"/>
 
 ## 程序设计
+
+读取温度并按开启、关闭阈值控制风扇；读取失败时停止风扇并提示。
+
+查看[案例 05 编程积木](./index.mdx#case-05-code)；详细步骤见后文。
+
+## 案例演示
+
+程序运行后，自动降温风扇可以呈现以下效果：
+
+- 风扇停止。
+- 风扇启动，显示状态与输出一致。
+- 记录切换情况；测试结束停止风扇。
+
+![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-case05-001.gif)
+
+<!-- 图片占位符：案例运行效果图或演示动图 -->
+<!-- 建议文件名：./images/automatic-cooling-fan-demo.gif -->
+
+## 详细程序设计
 
 本案例使用的积木功能见[案例 05 编程积木](./index.mdx#case-05-code)。
 
@@ -146,18 +152,32 @@ sidebar_position: 6
 
 如果出现“反复启停”，适当延长判断间隔，或使用不同的开启与关闭阈值。
 
-## 案例演示
+## 教学参考
 
-程序运行后，自动降温风扇可以呈现以下效果：
+以下内容可用于课堂引导、讨论和延伸学习。
 
-- 风扇停止。
-- 风扇启动，显示状态与输出一致。
-- 记录切换情况；测试结束停止风扇。
+## 详细教学目标
 
-![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-case05-001.gif)
+完成本案例后，学生能够：
 
-<!-- 图片占位符：案例运行效果图或演示动图 -->
-<!-- 建议文件名：./images/automatic-cooling-fan-demo.gif -->
+1. 读取温度数据，区分温度与湿度的作用。
+2. 使用条件分支控制风扇启停。
+3. 通过测试调整阈值，并认识频繁切换的问题。
+4. 根据测试结果调整参数，经历“设计—编程—测试—改进”的工程实践过程。
+
+## 课程引入
+
+从“离开房间忘记关闭风扇”引入，讨论如何让设备按环境条件运行。先由学生描述规则，再将规则转化为程序。风扇通常通过促进空气流动改善体感，不意味着它一定降低环境温度。
+
+## 学习探究
+
+在开始搭建前，可以分组讨论以下问题：
+
+1. 温度等于阈值时，风扇应该怎样运行？
+2. 为什么传感器不应紧贴主控或电机？
+3. 温度在阈值附近波动时会发生什么？
+4. 你会怎样记录测试条件，说明结果是否符合预期？
+5. 如果把模型应用到真实环境，还需要考虑哪些因素？
 
 ## 总结分享
 

@@ -8,54 +8,34 @@ sidebar_position: 8
 
 ## Project Introduction
 
-How can walking, cycling, and public transport be incorporated into school activities? This project uses RFID cards to represent travel modes. **Nezha ESP32** reads card information, displays results, counts valid check-ins, and operates a model gate. Students learn to recognize card information, store a count in a variable, and trigger an action once for each new card presentation.
-
-Students build, program, and test a model, then use their observations and recorded data to explain how it works. The project connects classroom science with engineering design and invites students to suggest improvements for their school or community.
+Use RFID cards to simulate green-travel check-ins and display the travel type, count and simulated points.
 
 <!-- Image placeholder: finished Low-Carbon Travel Check-In Station model -->
 <!-- Suggested filename: ./images/low-carbon-travel-check-in.png -->
 
-## Materials and Preparation
-
-| Item | Quantity | Purpose |
-| --- | ---: | --- |
-| Climate Action Kit | 1 set | Build the Low-Carbon Travel Check-In Station model |
-| Nezha ESP32 | 1 | Run the program, read data, and display information |
-| RFID reader/writer module and compatible cards | As required by the activity | Identify classroom travel cards |
-| RJ11 cables | As needed | Connect compatible external modules; onboard-only functions require no external connections |
-| Computer and data cable | 1 set | Write, download, and debug the program |
-
-<!-- Image placeholder: preparation / kit and main modules -->
-<!-- Suggested filename: ./images/low-carbon-travel-check-in-materials.png -->
-
 ## Learning Objectives
 
-**RFID (radio-frequency identification):** a reader uses radio signals to identify a compatible card. A variable stores the number of accepted check-ins.
-
-After completing this project, students will be able to:
+In this project, you will:
 
 1. Distinguish a card identifier from data written to the card.
 2. Use conditional logic to identify valid cards and update a counter.
-3. Design a process in which each card presentation triggers only once.
-4. Use test results to improve the design through a cycle of designing, programming, testing, and improving.
 
-## Lesson Starter
+## Materials and Preparation
 
-Use a class green travel activity as the setting and ask students to design bus, bicycle, and walking check-in cards. Discuss what the records mean: presenting a card may represent participation, but it does not prove actual travel distance or emissions reductions.
+| Item | Image | Quantity | Purpose |
+| --- | --- | ---: | --- |
+| Nezha ESP32 controller | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/images/nezha-for-esp32-board-101.png" alt="Nezha ESP32 controller" width="100"/> | 1 | Run the program, read data and display results |
+| RFID sensor and compatible cards | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/sensor/planet-x-sensors/images/05047_01.png" alt="RFID sensor" width="100"/> | 1 set | Identify RFID cards |
+| Planet X smart brick motor (optional) | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/building-blocks/microbit-space-science-kit/images/microbit-space-science-kit-introduction-05.png" alt="Planet X smart brick motor (optional)" width="100"/> | 1 | Optionally drive the gate |
+| RJ11 cables | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/images/nezha-for-esp32-board-104.gif" alt="RJ11 cable connection" width="100"/> | As needed | Connect external modules (image shows connection) |
+| Building blocks | — | As needed | Build the model |
 
-In this lesson, we will act as urban environment designers, build the Low-Carbon Travel Check-In Station, and test our design through real observations.
+Also prepare a computer and a USB data cable for programming and downloading.
 
-**Project connection:** This project adds event counting to the motor control explored in [Case 06](./nezha-climate-action-kit-case06.md). Reuse the card-removal check in [the bus stop project](./nezha-climate-action-kit-case10.md).
+MicroBlocks is a visual programming platform where you can build and run programs by dragging blocks; [open the temporary platform](https://www.smartiot.space/microblocks).
 
-## Explore and Discuss
-
-Before building, discuss the following questions in groups:
-
-1. Are a card number and a travel mode the same information?
-2. How many times should a card count if left on the reader?
-3. How should an unknown card be handled?
-4. What conditions and results will you record to check whether your design works as expected?
-5. What else would need to be tested before a design like this could be used outside the classroom?
+<!-- Image placeholder: preparation / kit and main modules -->
+<!-- Suggested filename: ./images/low-carbon-travel-check-in-materials.png -->
 
 ## Build the Model
 
@@ -81,9 +61,26 @@ Turn off the power, then connect the modules as shown below:
 
 Onboard functions require no external wiring. For external modules, confirm compatible ports against the final program; for IIC modules, also check the bus addresses. Align connectors correctly, and do not connect or disconnect modules while the device is powered on.
 
-![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-hardware-connections-case07.png)
+<img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-hardware-connections-case07.png" width="600"/>
 
 ## Program Design
+
+Read an RFID card and update the check-in count; require card removal before counting again. An optional gate moves within safe limits.
+
+See [Case 07 programming blocks](./index.mdx#case-07-code); detailed steps follow below.
+
+## Project Demonstration
+
+When the program runs, the Low-Carbon Travel Check-In Station can demonstrate the following results:
+
+- A recognized card increases the counter once and triggers one gate-opening sequence.
+- Removing the card allows the next presentation to be counted.
+- An unknown card produces a message, leaves the count unchanged, and keeps the gate closed.
+
+<!-- Image placeholder: project in operation or animated demonstration -->
+<!-- Suggested filename: ./images/low-carbon-travel-check-in-demo.gif -->
+
+## Detailed Program Design
 
 See [Case 07 programming blocks](./index.mdx#case-07-code) for the block functions used in this project.
 
@@ -163,16 +160,38 @@ If one card is counted many times, use a variable to remember that the card has 
 
 If a card is detected but its travel mode is wrong, check the UID mapping, data area, encoding, and stored contents.
 
-## Project Demonstration
+## Teaching Notes
 
-When the program runs, the Low-Carbon Travel Check-In Station can demonstrate the following results:
+Use the following material for classroom discussion and extension activities.
 
-- A recognized card increases the counter once and triggers one gate-opening sequence.
-- Removing the card allows the next presentation to be counted.
-- An unknown card produces a message, leaves the count unchanged, and keeps the gate closed.
+## Detailed Learning Objectives
 
-<!-- Image placeholder: project in operation or animated demonstration -->
-<!-- Suggested filename: ./images/low-carbon-travel-check-in-demo.gif -->
+**RFID (radio-frequency identification):** a reader uses radio signals to identify a compatible card. A variable stores the number of accepted check-ins.
+
+After completing this project, students will be able to:
+
+1. Distinguish a card identifier from data written to the card.
+2. Use conditional logic to identify valid cards and update a counter.
+3. Design a process in which each card presentation triggers only once.
+4. Use test results to improve the design through a cycle of designing, programming, testing, and improving.
+
+## Lesson Starter
+
+Use a class green travel activity as the setting and ask students to design bus, bicycle, and walking check-in cards. Discuss what the records mean: presenting a card may represent participation, but it does not prove actual travel distance or emissions reductions.
+
+In this lesson, we will act as urban environment designers, build the Low-Carbon Travel Check-In Station, and test our design through real observations.
+
+**Project connection:** This project adds event counting to the motor control explored in [Case 06](./nezha-climate-action-kit-case06.md). Reuse the card-removal check in [the bus stop project](./nezha-climate-action-kit-case10.md).
+
+## Explore and Discuss
+
+Before building, discuss the following questions in groups:
+
+1. Are a card number and a travel mode the same information?
+2. How many times should a card count if left on the reader?
+3. How should an unknown card be handled?
+4. What conditions and results will you record to check whether your design works as expected?
+5. What else would need to be tested before a design like this could be used outside the classroom?
 
 ## Reflection and Sharing
 

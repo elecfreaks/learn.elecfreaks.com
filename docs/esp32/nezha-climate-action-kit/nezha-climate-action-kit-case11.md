@@ -8,47 +8,38 @@ sidebar_position: 12
 
 ## 案例简介
 
-阳光下、树荫里和建筑旁的环境温度是否相同？本案例搭建移动式环境探测车，携带温湿度与紫外线传感器，并使用 **Nezha For ESP32 Board** 的板载光敏传感器，在多个位置停车采样。学生记录地点与测量条件，比较校园微环境，初步探究与热岛现象有关的问题。
+搭建环境探测车，在不同地点停车采集温湿度、相对光照和紫外线数据，比较微环境。
 
-![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-case11-001.png)
-
-## 教学准备
-
-| 名称 | 数量 | 用途 |
-| --- | ---: | --- |
-| 紫外线传感器及闭环驱动电机 | 传感器 1 个、电机 2 个 | 停车采样相对紫外线并驱动车辆 |
-| 城市气候守护套装 | 1 套 | 搭建城市热岛探测车模型 |
-| Nezha For ESP32 Board | 1 个 | 运行程序、读取数据并显示信息 |
-| 套装温湿度传感器 | 按实际配置 | 完成本案例对应的检测、控制或联网任务 |
-| 可选 SmartIoT 网络条件 | 按实际配置 | 完成本案例对应的检测、控制或联网任务 |
-| RJ11 连接线 | 按实际需要 | 连接兼容的外接模块；纯板载功能无需外接 |
-| 电脑及数据线 | 1 套 | 编写、下载和调试程序 |
-
-<!-- 图片占位符：教学准备 / 套装与主要模块合照 -->
-<!-- 建议文件名：./images/urban-heat-island-rover-materials.png -->
+<img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-case11-001.png" width="600"/>
 
 ## 教学目标
 
-完成本案例后，学生能够：
+完成本案例后，你将能够：
 
 1. 控制车辆安全移动，完成定点停车采样。
 2. 停车后记录温湿度、相对紫外线和光照，比较多个地点。
-3. 辨别局部环境差异与城市尺度热岛结论的区别。
-4. 根据测试结果调整参数，经历“设计—编程—测试—改进”的工程实践过程。
 
-## 课程引入
+## 教学准备
 
-让学生回想夏天经过树荫与水泥地的感受，预测哪些地点可能更热。设计一条短路线，比较预测和实测结果。提醒：这是一项校园微环境调查，少量点位或一次测量不足以证明城市热岛强度。
+| 名称 | 图片 | 数量 | 用途 |
+| --- | --- | ---: | --- |
+| Nezha ESP32 主控盒 | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/images/nezha-for-esp32-board-101.png" alt="Nezha ESP32 主控盒" width="100"/> | 1 个 | 运行程序、读取数据并显示结果 |
+| 温湿度传感器 | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/sensor/planet-x-sensors/images/05004_01.png" alt="温湿度传感器" width="100"/> | 1 个 | 测量环境温度和湿度 |
+| 紫外线传感器 | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/sensor/planet-x-sensors/images/05021_01.png" alt="紫外线传感器" width="100"/> | 1 个 | 读取相对紫外线值 |
+| 行星智能积木马达 | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/building-blocks/microbit-space-science-kit/images/microbit-space-science-kit-introduction-05.png" alt="行星智能积木马达" width="100"/> | 2 个 | 驱动车辆移动 |
+| RJ11 连接线 | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/images/nezha-for-esp32-board-104.gif" alt="RJ11 接线示意" width="100"/> | 按需 | 连接外接模块（图片为连接示意） |
+| 积木结构件 | — | 若干 | 搭建案例模型 |
 
-## 学习探究
+另需电脑和支持数据传输的 USB 数据线，用于编写和下载程序。
 
-在开始搭建前，可以分组讨论以下问题：
+MicroBlocks 是一个图形化编程平台，可通过拖拽积木编写并运行程序；[访问临时平台](https://www.smartiot.space/microblocks)。
 
-1. 边走边测与停车等待后测量，有什么差别？
-2. 传感器被太阳直晒，会影响温度读数吗？
-3. 不同小组在不同时间测量的数据是否可直接比较？
-4. 你会怎样记录测试条件，说明结果是否符合预期？
-5. 如果把模型应用到真实环境，还需要考虑哪些因素？
+如需上传数据，还需兼容的无线网络及 SmartIoT 项目。
+
+紫外线传感器是否随套装提供，以及接口和积木兼容性，须按实物确认。
+
+<!-- 图片占位符：教学准备 / 套装与主要模块合照 -->
+<!-- 建议文件名：./images/urban-heat-island-rover-materials.png -->
 
 ## 搭建步骤
 
@@ -76,9 +67,27 @@ sidebar_position: 12
 
 板载功能无需外接线。外接模块应按最终程序确认兼容接口；使用 IIC 模块时还应核对总线地址。接线时请对准接口方向，不要在设备通电时插拔模块。
 
-![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-hardware-connections-case11.png)
+<img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-hardware-connections-case11.png" width="600"/>
 
 ## 程序设计
+
+控制小车依次前往测量点、停车并等待稳定，再采集和记录环境数据。
+
+查看[案例 11 编程积木](./index.mdx#case-11-code)；详细步骤见后文。
+
+## 案例演示
+
+程序运行后，城市热岛探测车可以呈现以下效果：
+
+- 前进、转向、停止方向正确。
+- 读数趋稳后再记录，说明波动范围。
+- 使用相同方法，记录影响因素，不只比较单个数字。
+
+![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-case11-001.gif)
+<!-- 图片占位符：案例运行效果图或演示动图 -->
+<!-- 建议文件名：./images/urban-heat-island-rover-demo.gif -->
+
+## 详细程序设计
 
 本案例使用的积木功能见[案例 11 编程积木](./index.mdx#case-11-code)。
 
@@ -157,17 +166,32 @@ sidebar_position: 12
 
 如果出现“车辆方向不正确”，检查左右电机接线和正反转定义，重新验证停止指令。
 
-## 案例演示
+## 教学参考
 
-程序运行后，城市热岛探测车可以呈现以下效果：
+以下内容可用于课堂引导、讨论和延伸学习。
 
-- 前进、转向、停止方向正确。
-- 读数趋稳后再记录，说明波动范围。
-- 使用相同方法，记录影响因素，不只比较单个数字。
+## 详细教学目标
 
-![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-case11-001.gif)
-<!-- 图片占位符：案例运行效果图或演示动图 -->
-<!-- 建议文件名：./images/urban-heat-island-rover-demo.gif -->
+完成本案例后，学生能够：
+
+1. 控制车辆安全移动，完成定点停车采样。
+2. 停车后记录温湿度、相对紫外线和光照，比较多个地点。
+3. 辨别局部环境差异与城市尺度热岛结论的区别。
+4. 根据测试结果调整参数，经历“设计—编程—测试—改进”的工程实践过程。
+
+## 课程引入
+
+让学生回想夏天经过树荫与水泥地的感受，预测哪些地点可能更热。设计一条短路线，比较预测和实测结果。提醒：这是一项校园微环境调查，少量点位或一次测量不足以证明城市热岛强度。
+
+## 学习探究
+
+在开始搭建前，可以分组讨论以下问题：
+
+1. 边走边测与停车等待后测量，有什么差别？
+2. 传感器被太阳直晒，会影响温度读数吗？
+3. 不同小组在不同时间测量的数据是否可直接比较？
+4. 你会怎样记录测试条件，说明结果是否符合预期？
+5. 如果把模型应用到真实环境，还需要考虑哪些因素？
 
 ## 总结分享
 

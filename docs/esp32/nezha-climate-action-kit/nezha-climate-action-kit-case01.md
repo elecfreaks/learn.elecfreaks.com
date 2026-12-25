@@ -8,44 +8,30 @@ sidebar_position: 2
 
 ## 案例简介
 
-教室里靠窗的位置与走廊为什么亮度不同？在相同时间，不同地点的光照读数是否一样？本案例使用 **Nezha For ESP32 Board** 的板载光敏传感器采集环境光照，并在屏幕上显示读数。学生通过定点测量与记录，比较不同区域的光照差异，学习用数据描述身边的环境。
+利用主控盒的板载光敏传感器观察不同位置的光照，并在屏幕上显示相对读数。
 
-![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-case01-001.png)
-
-## 教学准备
-
-| 名称 | 数量 | 用途 |
-| --- | ---: | --- |
-| 城市气候守护套装 | 1 套 | 搭建城市光照观察器模型 |
-| Nezha For ESP32 Board | 1 个 | 运行程序、读取数据并显示信息 |
-| RJ11 连接线 | 按实际需要 | 连接兼容的外接模块；纯板载功能无需外接 |
-| 电脑及数据线 | 1 套 | 编写、下载和调试程序 |
-
-<!-- 图片占位符：教学准备 / 套装与主要模块合照 -->
-<!-- 建议文件名：./images/urban-light-observer-materials.png -->
+<img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-case01-001.png" width="600"/>
 
 ## 教学目标
 
-完成本案例后，学生能够：
+完成本案例后，你将能够：
 
 1. 读取光照数据，并理解读数随环境明暗变化的规律。
 2. 使用变量保存数据，在屏幕上显示带有名称的测量结果。
-3. 控制测量条件，比较多个地点的读数并解释差异。
-4. 根据测试结果调整参数，经历“设计—编程—测试—改进”的工程实践过程。
 
-## 课程引入
+## 教学准备
 
-光照会影响我们的阅读、活动和植物生长。请学生观察教室，预测哪个位置最亮、哪个位置最暗，再用传感器验证。提醒学生：感觉与测量可能不同，结论应由重复观测支持。
+| 名称 | 图片 | 数量 | 用途 |
+| --- | --- | ---: | --- |
+| Nezha ESP32 主控盒 | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/images/nezha-for-esp32-board-101.png" alt="Nezha ESP32 主控盒" width="100"/> | 1 个 | 运行程序、读取数据并显示结果 |
+| 积木结构件 | — | 若干 | 搭建案例模型 |
 
-## 学习探究
+另需电脑和支持数据传输的 USB 数据线，用于编写和下载程序。
 
-在开始搭建前，可以分组讨论以下问题：
+MicroBlocks 是一个图形化编程平台，可通过拖拽积木编写并运行程序；[访问临时平台](https://www.smartiot.space/microblocks)。
 
-1. 为什么测量时不能用手遮住传感器？
-2. 相同地点早晨与下午的读数会不会相同？
-3. 一次读数能代表整个地点的光照情况吗？
-4. 你会怎样记录测试条件，说明结果是否符合预期？
-5. 如果把模型应用到真实环境，还需要考虑哪些因素？
+<!-- 图片占位符：教学准备 / 套装与主要模块合照 -->
+<!-- 建议文件名：./images/urban-light-observer-materials.png -->
 
 ## 搭建步骤
 
@@ -70,17 +56,36 @@ sidebar_position: 2
 
 板载功能无需外接线。外接模块应按最终程序确认兼容接口；使用 IIC 模块时还应核对总线地址。接线时请对准接口方向，不要在设备通电时插拔模块。
 
-![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-hardware-connections-case01.png)
+<img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-hardware-connections-case01.png" width="600"/>
 
 ## 程序设计
 
-本案例使用的积木功能见[案例 01 编程积木](./index.mdx#case-01-code)。
+启动时初始化显示；循环读取板载光照值并更新屏幕。
+
+查看[案例 01 编程积木](./index.mdx#case-01-code)；详细步骤见后文。
 
 ![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-case01-003.png)
 
 城市光照观察器ubp文件[点击下载](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/files/nezha-esp32-climate-action-kit-case01.ubp)
 
-【将ubp文件拖入Microblocks编程平台即可自动加载】
+将 UBP 文件拖入 MicroBlocks 编程平台即可加载。
+
+## 案例演示
+
+程序运行后，城市光照观察器可以呈现以下效果：
+
+- 读数随明暗变化，屏幕持续更新。
+- 记录地点、时间与多次读数，比较差异。
+- 检查变化是否与环境条件有关。
+
+<!-- 图片占位符：案例运行效果图或演示动图 -->
+<!-- 建议文件名：./images/urban-light-observer-demo.gif -->
+
+## 详细程序设计
+
+本案例使用的积木功能见[案例 01 编程积木](./index.mdx#case-01-code)。
+
+
 
 
 程序分为“启动初始化”和“循环运行”两个部分。
@@ -147,16 +152,32 @@ sidebar_position: 2
 
 如果出现“屏幕闪烁或旧数字残留”，降低刷新频率；使用固定显示区域或清除上一次数值。
 
-## 案例演示
+## 教学参考
 
-程序运行后，城市光照观察器可以呈现以下效果：
+以下内容可用于课堂引导、讨论和延伸学习。
 
-- 读数随明暗变化，屏幕持续更新。
-- 记录地点、时间与多次读数，比较差异。
-- 检查变化是否与环境条件有关。
+## 详细教学目标
 
-<!-- 图片占位符：案例运行效果图或演示动图 -->
-<!-- 建议文件名：./images/urban-light-observer-demo.gif -->
+完成本案例后，学生能够：
+
+1. 读取光照数据，并理解读数随环境明暗变化的规律。
+2. 使用变量保存数据，在屏幕上显示带有名称的测量结果。
+3. 控制测量条件，比较多个地点的读数并解释差异。
+4. 根据测试结果调整参数，经历“设计—编程—测试—改进”的工程实践过程。
+
+## 课程引入
+
+光照会影响我们的阅读、活动和植物生长。请学生观察教室，预测哪个位置最亮、哪个位置最暗，再用传感器验证。提醒学生：感觉与测量可能不同，结论应由重复观测支持。
+
+## 学习探究
+
+在开始搭建前，可以分组讨论以下问题：
+
+1. 为什么测量时不能用手遮住传感器？
+2. 相同地点早晨与下午的读数会不会相同？
+3. 一次读数能代表整个地点的光照情况吗？
+4. 你会怎样记录测试条件，说明结果是否符合预期？
+5. 如果把模型应用到真实环境，还需要考虑哪些因素？
 
 ## 总结分享
 

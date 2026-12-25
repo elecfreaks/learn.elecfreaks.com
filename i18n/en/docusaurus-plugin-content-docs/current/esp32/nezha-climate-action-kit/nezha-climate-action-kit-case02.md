@@ -8,53 +8,30 @@ sidebar_position: 3
 
 ## Project Introduction
 
-The onboard microphone provides relative sound readings for comparison and threshold prompts.
+Use the onboard microphone to observe relative sound levels and display a reminder when a threshold is exceeded.
 
-Students build, program, and test a model, then use their observations and recorded data to explain how it works. The project connects classroom science with engineering design and invites students to suggest improvements for their school or community.
-
-![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-case02-001.png)
-
-## Materials and Preparation
-
-| Item | Quantity | Purpose |
-| --- | ---: | --- |
-| Climate Action Kit | 1 set | Build the Urban Noise Monitor model |
-| Nezha ESP32 | 1 | Run the program, read data, and display information |
-| Optional onboard RGB LEDs or speaker, if supported by the blocks | As available | Give a visual or audible reminder |
-| RJ11 cables | As needed | Connect compatible external modules; onboard-only functions require no external connections |
-| Computer and data cable | 1 set | Write, download, and debug the program |
-
-<!-- Image placeholder: preparation / kit and main modules -->
-<!-- Suggested filename: ./images/urban-sound-observer-materials.png -->
+<img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-case02-001.png" width="600"/>
 
 ## Learning Objectives
 
-**Threshold:** a chosen value that separates two states, such as normal sound and a reminder to speak softly.
-
-After completing this project, students will be able to:
+In this project, you will:
 
 1. Read sound-level data and understand the datasheet-based method used to estimate noise.
 2. Use conditional logic to classify readings into different states.
-3. Select an appropriate reminder method and assess its impact on the surroundings.
-4. Use test results to improve the design through a cycle of designing, programming, testing, and improving.
 
-## Lesson Starter
+## Materials and Preparation
 
-Ask students to recall how sounds differ between a library and a playground. Which settings need quiet? Could they design a sign that reminds people to speak softly? Discuss reminder methods first, then use measurements to determine a threshold.
+| Item | Image | Quantity | Purpose |
+| --- | --- | ---: | --- |
+| Nezha ESP32 controller | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/images/nezha-for-esp32-board-101.png" alt="Nezha ESP32 controller" width="100"/> | 1 | Run the program, read data and display results |
+| Building blocks | — | As needed | Build the model |
 
-In this lesson, we will act as urban environment designers, build the Urban Noise Monitor, and test our design through real observations.
+Also prepare a computer and a USB data cable for programming and downloading.
 
-**Project connection:** Use the same read–compare–display pattern from [Case 01](./nezha-climate-action-kit-case01.md). Later, send your sound readings to the [IoT dashboard](./nezha-climate-action-kit-case04.md).
+MicroBlocks is a visual programming platform where you can build and run programs by dragging blocks; [open the temporary platform](https://www.smartiot.space/microblocks).
 
-## Explore and Discuss
-
-Before building, discuss the following questions in groups:
-
-1. Will the same sound produce identical readings at near and far distances?
-2. Which factors affect the estimated noise value?
-3. Could the microphone detect the speaker's own reminder sound?
-4. What conditions and results will you record to check whether your design works as expected?
-5. What else would need to be tested before a design like this could be used outside the classroom?
+<!-- Image placeholder: preparation / kit and main modules -->
+<!-- Suggested filename: ./images/urban-sound-observer-materials.png -->
 
 ## Build the Model
 
@@ -81,9 +58,26 @@ Turn off the power, then connect the modules as shown below:
 
 Onboard functions require no external wiring. For external modules, confirm compatible ports against the final program; for IIC modules, also check the bus addresses. Align connectors correctly, and do not connect or disconnect modules while the device is powered on.
 
-![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-hardware-connections-case02.png)
+<img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-hardware-connections-case02.png" width="600"/>
 
 ## Program Design
+
+Read and display relative sound strength; show a reminder when it exceeds the threshold.
+
+See [Case 02 programming blocks](./index.mdx#case-02-code); detailed steps follow below.
+
+## Project Demonstration
+
+When the program runs, the Urban Noise Monitor can demonstrate the following results:
+
+- The screen shows an estimated noise level and a normal or reminder status.
+- Changing the distance to the same sound source produces readings that students can compare.
+- When the room becomes quiet again, the reminder clears without the device triggering itself.
+
+<!-- Image placeholder: project in operation or animated demonstration -->
+<!-- Suggested filename: ./images/urban-sound-observer-demo.gif -->
+
+## Detailed Program Design
 
 See [Case 02 programming blocks](./index.mdx#case-02-code) for the block functions used in this project.
 
@@ -152,16 +146,38 @@ If the device stays in the reminder state, measure background sound again and ad
 
 If tapping the table produces abnormal readings, isolate the model from the vibration source and test with normal conversation instead.
 
-## Project Demonstration
+## Teaching Notes
 
-When the program runs, the Urban Noise Monitor can demonstrate the following results:
+Use the following material for classroom discussion and extension activities.
 
-- The screen shows an estimated noise level and a normal or reminder status.
-- Changing the distance to the same sound source produces readings that students can compare.
-- When the room becomes quiet again, the reminder clears without the device triggering itself.
+## Detailed Learning Objectives
 
-<!-- Image placeholder: project in operation or animated demonstration -->
-<!-- Suggested filename: ./images/urban-sound-observer-demo.gif -->
+**Threshold:** a chosen value that separates two states, such as normal sound and a reminder to speak softly.
+
+After completing this project, students will be able to:
+
+1. Read sound-level data and understand the datasheet-based method used to estimate noise.
+2. Use conditional logic to classify readings into different states.
+3. Select an appropriate reminder method and assess its impact on the surroundings.
+4. Use test results to improve the design through a cycle of designing, programming, testing, and improving.
+
+## Lesson Starter
+
+Ask students to recall how sounds differ between a library and a playground. Which settings need quiet? Could they design a sign that reminds people to speak softly? Discuss reminder methods first, then use measurements to determine a threshold.
+
+In this lesson, we will act as urban environment designers, build the Urban Noise Monitor, and test our design through real observations.
+
+**Project connection:** Use the same read–compare–display pattern from [Case 01](./nezha-climate-action-kit-case01.md). Later, send your sound readings to the [IoT dashboard](./nezha-climate-action-kit-case04.md).
+
+## Explore and Discuss
+
+Before building, discuss the following questions in groups:
+
+1. Will the same sound produce identical readings at near and far distances?
+2. Which factors affect the estimated noise value?
+3. Could the microphone detect the speaker's own reminder sound?
+4. What conditions and results will you record to check whether your design works as expected?
+5. What else would need to be tested before a design like this could be used outside the classroom?
 
 ## Reflection and Sharing
 

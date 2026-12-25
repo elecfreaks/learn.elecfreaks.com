@@ -8,47 +8,34 @@ sidebar_position: 8
 
 ## 案例简介
 
-步行、骑行与公共交通可以怎样融入校园活动？本案例使用 RFID 卡表示不同的出行方式，由 **Nezha For ESP32 Board** 读取卡片信息，在屏幕上显示结果、累计有效打卡次数和模拟积分，也可驱动闸门模型。学生学习信息识别、变量计数与事件控制。
+使用 RFID 卡模拟绿色出行打卡，在屏幕上显示出行方式并累计次数和模拟积分。
 
 <!-- 图片占位符：低碳出行打卡站成品图 -->
 <!-- 建议文件名：./images/low-carbon-travel-check-in.png -->
 
-## 教学准备
-
-| 名称 | 数量 | 用途 |
-| --- | ---: | --- |
-| 城市气候守护套装 | 1 套 | 搭建低碳出行打卡站模型 |
-| Nezha For ESP32 Board | 1 个 | 运行程序、读取数据并显示信息 |
-| RFID 传感器与兼容卡片 | 1 套 | 识别模拟出行方式 |
-| 闸门电机及结构（可选） | 1 套 | 驱动模拟通行闸门 |
-| RJ11 连接线 | 按实际需要 | 连接兼容的外接模块；纯板载功能无需外接 |
-| 电脑及数据线 | 1 套 | 编写、下载和调试程序 |
-
-<!-- 图片占位符：教学准备 / 套装与主要模块合照 -->
-<!-- 建议文件名：./images/low-carbon-travel-check-in-materials.png -->
-
 ## 教学目标
 
-完成本案例后，学生能够：
+完成本案例后，你将能够：
 
 1. 区分卡片标识与写入卡片的数据。
 2. 使用条件判断识别有效卡片并更新计数。
-3. 设计一次刷卡只触发一次的流程。
-4. 根据测试结果调整参数，经历“设计—编程—测试—改进”的工程实践过程。
 
-## 课程引入
+## 教学准备
 
-以“班级绿色出行活动”为背景，让学生设计公交卡、自行车卡和步行打卡卡。讨论模型中的记录代表什么：刷卡表示参与绿色出行活动。
+| 名称 | 图片 | 数量 | 用途 |
+| --- | --- | ---: | --- |
+| Nezha ESP32 主控盒 | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/images/nezha-for-esp32-board-101.png" alt="Nezha ESP32 主控盒" width="100"/> | 1 个 | 运行程序、读取数据并显示结果 |
+| RFID 传感器与兼容卡片 | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/sensor/planet-x-sensors/images/05047_01.png" alt="RFID 传感器" width="100"/> | 1 套 | 识别 RFID 卡片 |
+| 行星智能积木马达（可选） | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/building-blocks/microbit-space-science-kit/images/microbit-space-science-kit-introduction-05.png" alt="行星智能积木马达（可选）" width="100"/> | 1 个 | 可选：驱动闸门 |
+| RJ11 连接线 | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/images/nezha-for-esp32-board-104.gif" alt="RJ11 接线示意" width="100"/> | 按需 | 连接外接模块（图片为连接示意） |
+| 积木结构件 | — | 若干 | 搭建案例模型 |
 
-## 学习探究
+另需电脑和支持数据传输的 USB 数据线，用于编写和下载程序。
 
-在开始搭建前，可以分组讨论以下问题：
+MicroBlocks 是一个图形化编程平台，可通过拖拽积木编写并运行程序；[访问临时平台](https://www.smartiot.space/microblocks)。
 
-1. 卡片编号与出行方式是同一条信息吗？
-2. 把卡一直放在读卡器上，应该计数几次？
-3. 不认识的卡片应该怎样处理？
-4. 你会怎样记录测试条件，说明结果是否符合预期？
-5. 如果把模型应用到真实环境，还需要考虑哪些因素？
+<!-- 图片占位符：教学准备 / 套装与主要模块合照 -->
+<!-- 建议文件名：./images/low-carbon-travel-check-in-materials.png -->
 
 ## 搭建步骤
 
@@ -74,9 +61,26 @@ sidebar_position: 8
 
 板载功能无需外接线。外接模块应按最终程序确认兼容接口；使用 IIC 模块时还应核对总线地址。接线时请对准接口方向，不要在设备通电时插拔模块。
 
-![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-hardware-connections-case07.png)
+<img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-hardware-connections-case07.png" width="600"/>
 
 ## 程序设计
+
+读取 RFID 卡并更新打卡次数；移开卡片后才允许再次计数，可选闸门按安全行程动作。
+
+查看[案例 07 编程积木](./index.mdx#case-07-code)；详细步骤见后文。
+
+## 案例演示
+
+程序运行后，低碳出行打卡站可以呈现以下效果：
+
+- 只增加一次计数，完成一次通行流程。
+- 允许新一次计数。
+- 提示未识别，不增加次数，不开闸。
+
+<!-- 图片占位符：案例运行效果图或演示动图 -->
+<!-- 建议文件名：./images/low-carbon-travel-check-in-demo.gif -->
+
+## 详细程序设计
 
 本案例使用的积木功能见[案例 07 编程积木](./index.mdx#case-07-code)。
 
@@ -155,16 +159,32 @@ sidebar_position: 8
 
 如果出现“读到卡但方式不正确”，核对 UID 映射、读写数据区、编码与数据内容。
 
-## 案例演示
+## 教学参考
 
-程序运行后，低碳出行打卡站可以呈现以下效果：
+以下内容可用于课堂引导、讨论和延伸学习。
 
-- 只增加一次计数，完成一次通行流程。
-- 允许新一次计数。
-- 提示未识别，不增加次数，不开闸。
+## 详细教学目标
 
-<!-- 图片占位符：案例运行效果图或演示动图 -->
-<!-- 建议文件名：./images/low-carbon-travel-check-in-demo.gif -->
+完成本案例后，学生能够：
+
+1. 区分卡片标识与写入卡片的数据。
+2. 使用条件判断识别有效卡片并更新计数。
+3. 设计一次刷卡只触发一次的流程。
+4. 根据测试结果调整参数，经历“设计—编程—测试—改进”的工程实践过程。
+
+## 课程引入
+
+以“班级绿色出行活动”为背景，让学生设计公交卡、自行车卡和步行打卡卡。讨论模型中的记录代表什么：刷卡表示参与绿色出行活动。
+
+## 学习探究
+
+在开始搭建前，可以分组讨论以下问题：
+
+1. 卡片编号与出行方式是同一条信息吗？
+2. 把卡一直放在读卡器上，应该计数几次？
+3. 不认识的卡片应该怎样处理？
+4. 你会怎样记录测试条件，说明结果是否符合预期？
+5. 如果把模型应用到真实环境，还需要考虑哪些因素？
 
 ## 总结分享
 

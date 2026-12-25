@@ -8,47 +8,35 @@ sidebar_position: 5
 
 ## 案例简介
 
-如果想在另一台设备上查看校园不同位置的环境变化，可以怎样做？本案例将 **Nezha For ESP32 Board** 采集的温湿度和相对光照数据，通过无线网络上传到 SmartIoT 平台。学生在本地显示与远程曲线之间建立联系，理解数据采集、传输和展示的完整过程。
+采集温湿度和板载相对光照数据，在屏幕显示，并通过 Wi-Fi 上传到 SmartIoT。
 
 <!-- 图片占位符：IoT 城市微环境看板成品图 -->
 <!-- 建议文件名：./images/iot-urban-microenvironment-dashboard.png -->
 
-## 教学准备
-
-| 名称 | 数量 | 用途 |
-| --- | ---: | --- |
-| 温湿度传感器 | 1 个 | 测量温度和湿度 |
-| 城市气候守护套装 | 1 套 | 搭建IoT 城市微环境看板模型 |
-| Nezha For ESP32 Board | 1 个 | 运行程序、读取数据并显示信息 |
-| SmartIoT 账号及对应项目/设备配置 | 按实际配置 | 完成本案例对应的检测、控制或联网任务 |
-| RJ11 连接线 | 按实际需要 | 连接兼容的外接模块；纯板载功能无需外接 |
-| 电脑及数据线 | 1 套 | 编写、下载和调试程序 |
-
-<!-- 图片占位符：教学准备 / 套装与主要模块合照 -->
-<!-- 建议文件名：./images/iot-urban-microenvironment-dashboard-materials.png -->
-
 ## 教学目标
 
-完成本案例后，学生能够：
+完成本案例后，你将能够：
 
 1. 区分传感器、本地主控、无线网络与平台的作用。
 2. 为不同数据配置明确的字段名称和单位说明。
-3. 观察时间序列，识别缺测、异常值和环境变化。
-4. 根据测试结果调整参数，经历“设计—编程—测试—改进”的工程实践过程。
 
-## 课程引入
+## 教学准备
 
-提出任务：教室里的观察器放在窗边，教师能否在电脑上查看它的变化？请学生画出从传感器到看板的数据路径，并预测网络断开时会发生什么。
+| 名称 | 图片 | 数量 | 用途 |
+| --- | --- | ---: | --- |
+| Nezha ESP32 主控盒 | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/images/nezha-for-esp32-board-101.png" alt="Nezha ESP32 主控盒" width="100"/> | 1 个 | 运行程序、读取数据并显示结果 |
+| 温湿度传感器 | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/sensor/planet-x-sensors/images/05004_01.png" alt="温湿度传感器" width="100"/> | 1 个 | 测量环境温度和湿度 |
+| RJ11 连接线 | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/images/nezha-for-esp32-board-104.gif" alt="RJ11 接线示意" width="100"/> | 按需 | 连接外接模块（图片为连接示意） |
+| 积木结构件 | — | 若干 | 搭建案例模型 |
 
-## 学习探究
+另需电脑和支持数据传输的 USB 数据线，用于编写和下载程序。
 
-在开始搭建前，可以分组讨论以下问题：
+MicroBlocks 是一个图形化编程平台，可通过拖拽积木编写并运行程序；[访问临时平台](https://www.smartiot.space/microblocks)。
 
-1. 平台上的数据与屏幕上的读数如何对应？
-2. 网络断开是否意味着传感器停止工作？
-3. 上传太快会带来哪些问题？
-4. 你会怎样记录测试条件，说明结果是否符合预期？
-5. 如果把模型应用到真实环境，还需要考虑哪些因素？
+上传数据还需兼容的无线网络及已配置的 SmartIoT 项目。
+
+<!-- 图片占位符：教学准备 / 套装与主要模块合照 -->
+<!-- 建议文件名：./images/iot-urban-microenvironment-dashboard-materials.png -->
 
 ## 搭建步骤
 
@@ -76,9 +64,26 @@ sidebar_position: 5
 
 板载功能无需外接线。外接模块应按最终程序确认兼容接口；使用 IIC 模块时还应核对总线地址。接线时请对准接口方向，不要在设备通电时插拔模块。
 
-![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-hardware-connections-case04.png)
+<img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-hardware-connections-case04.png" width="600"/>
 
 ## 程序设计
+
+配置 Wi-Fi 和平台字段，循环显示温湿度与光照，并按设定间隔上传；断网时继续本地显示。
+
+查看[案例 04 编程积木](./index.mdx#case-04-code)；详细步骤见后文。
+
+## 案例演示
+
+程序运行后， IoT 城市微环境看板可以呈现以下效果：
+
+- 本地数值变化，平台随后出现对应记录。
+- 名称、数据类型和含义匹配，无错位。
+- 本地仍可显示，离线有提示，恢复后可继续上传。
+
+<!-- 图片占位符：案例运行效果图或演示动图 -->
+<!-- 建议文件名：./images/iot-urban-microenvironment-dashboard-demo.gif -->
+
+## 详细程序设计
 
 本案例使用的积木功能见[案例 04 编程积木](./index.mdx#case-04-code)。
 
@@ -155,16 +160,32 @@ sidebar_position: 5
 
 如果出现“曲线异常或字段混淆”，逐项上传已知数据检查映射，并核对时间和数据类型。
 
-## 案例演示
+## 教学参考
 
-程序运行后， IoT 城市微环境看板可以呈现以下效果：
+以下内容可用于课堂引导、讨论和延伸学习。
 
-- 本地数值变化，平台随后出现对应记录。
-- 名称、数据类型和含义匹配，无错位。
-- 本地仍可显示，离线有提示，恢复后可继续上传。
+## 详细教学目标
 
-<!-- 图片占位符：案例运行效果图或演示动图 -->
-<!-- 建议文件名：./images/iot-urban-microenvironment-dashboard-demo.gif -->
+完成本案例后，学生能够：
+
+1. 区分传感器、本地主控、无线网络与平台的作用。
+2. 为不同数据配置明确的字段名称和单位说明。
+3. 观察时间序列，识别缺测、异常值和环境变化。
+4. 根据测试结果调整参数，经历“设计—编程—测试—改进”的工程实践过程。
+
+## 课程引入
+
+提出任务：教室里的观察器放在窗边，教师能否在电脑上查看它的变化？请学生画出从传感器到看板的数据路径，并预测网络断开时会发生什么。
+
+## 学习探究
+
+在开始搭建前，可以分组讨论以下问题：
+
+1. 平台上的数据与屏幕上的读数如何对应？
+2. 网络断开是否意味着传感器停止工作？
+3. 上传太快会带来哪些问题？
+4. 你会怎样记录测试条件，说明结果是否符合预期？
+5. 如果把模型应用到真实环境，还需要考虑哪些因素？
 
 ## 总结分享
 

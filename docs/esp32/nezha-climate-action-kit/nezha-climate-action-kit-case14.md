@@ -8,35 +8,29 @@ sidebar_position: 15
 
 ## 案例简介
 
-建筑如何根据环境变化调整通风？本案例结合温湿度传感器、活动窗户和风扇，探索分级控制与节能。建议用时 90–120 分钟。
-
-## 课程引入
-
-讨论建筑如何应对温度升高，并区分自然通风和风扇带来的空气流动。提出分级规则：正常时保持基础状态，温度持续升高时先开窗，再按更高条件启动风扇。
-
-## 学习探究
-
-1. 为什么一个温湿度传感器不能同时告诉程序室内外温差？
-2. 温度在阈值附近变化时，回差如何减少反复开关？
-3. 开窗和风扇分别代表什么动作？它们是否保证降低房间温度？
-4. 光照信息怎样用于显示日夜，而不影响必要通风？
+结合温湿度传感器、活动窗户和风扇，探索根据环境变化分级通风。建议用时 90–120 分钟。
 
 ## 教学目标
 
+完成本案例后，你将能够：
+
 1. 根据温度区间协调窗户和风扇。
 2. 使用回差与保持时间减少频繁切换。
-3. 比较不同通风策略的风扇运行时间和环境读数。
 
 ## 教学准备
 
-| 名称 | 数量 | 用途 |
-| --- | ---: | --- |
-| 城市气候守护套装 | 1 套 | 搭建绿色建筑模型 |
-| Nezha For ESP32 Board | 1 个 | 读取传感器并协调执行器 |
-| 温湿度传感器 | 1 个 | 提供环境读数 |
-| 风扇模块 | 1 个 | 模拟空气流动 |
-| Nezha ESP32 电机 | 1 个；接口待确认 | 驱动连杆窗户 |
-| 积木结构件、电脑及数据线 | 按需 | 搭建与编程 |
+| 名称 | 图片 | 数量 | 用途 |
+| --- | --- | ---: | --- |
+| Nezha ESP32 主控盒 | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/images/nezha-for-esp32-board-101.png" alt="Nezha ESP32 主控盒" width="100"/> | 1 个 | 运行程序、读取数据并显示结果 |
+| 温湿度传感器 | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/sensor/planet-x-sensors/images/05004_01.png" alt="温湿度传感器" width="100"/> | 1 个 | 测量环境温度和湿度 |
+| 风扇模块 | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/sensor/planet-x-sensors/images/05014_01.png" alt="风扇模块" width="100"/> | 1 个 | 模拟通风 |
+| 行星智能积木马达 | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/building-blocks/microbit-space-science-kit/images/microbit-space-science-kit-introduction-05.png" alt="行星智能积木马达" width="100"/> | 1 个 | 驱动模型机构 |
+| RJ11 连接线 | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/images/nezha-for-esp32-board-104.gif" alt="RJ11 接线示意" width="100"/> | 按需 | 连接外接模块（图片为连接示意） |
+| 积木结构件 | — | 若干 | 搭建案例模型 |
+
+另需电脑和支持数据传输的 USB 数据线，用于编写和下载程序。
+
+MicroBlocks 是一个图形化编程平台，可通过拖拽积木编写并运行程序；[访问临时平台](https://www.smartiot.space/microblocks)。
 
 ## 搭建步骤
 
@@ -54,13 +48,23 @@ sidebar_position: 15
 接线前断电；测试前确认实际端口、供电、积木库和电机安全行程。
 
 
-![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-hardware-connections-case14.png)
+<img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-hardware-connections-case14.png" width="600"/>
 
 ## 软件准备
 
 参考 [Nezha For ESP32 Board 连接与编程说明](../nezha-for-esp32-board/index.md)，使用当前官方 MicroBlocks 连接及库导入流程。
 
 ## 程序设计
+
+根据温度分级开窗和启动风扇，温度下降时按复位阈值依次关闭。
+
+查看[案例 14 编程积木](./index.mdx#case-14-code)；详细步骤见后文。
+
+## 案例演示
+
+使用记录表或受控输入展示正常、轻度升温和较高温度三个状态，并指出风扇的作用是促进空气流动。
+
+## 详细程序设计
 
 正常温度关闭风扇；温度轻度升高且保持一段时间后先开窗；持续升高或超过第二阈值后启动风扇。下降时按较低复位阈值和保持时间分级停止风扇、关窗。显示温湿度和日夜状态；夜间不得关闭必要通风。风扇促进空气流动。
 
@@ -95,9 +99,26 @@ sidebar_position: 15
 4. 窗户不超过机械限位；恢复正常后风扇停止。
 5. 夜间模式变化不关闭必要通风。
 
-## 案例演示
+## 教学参考
 
-使用记录表或受控输入展示正常、轻度升温和较高温度三个状态，并指出风扇的作用是促进空气流动。
+以下内容可用于课堂引导、讨论和延伸学习。
+
+## 详细教学目标
+
+1. 根据温度区间协调窗户和风扇。
+2. 使用回差与保持时间减少频繁切换。
+3. 比较不同通风策略的风扇运行时间和环境读数。
+
+## 课程引入
+
+讨论建筑如何应对温度升高，并区分自然通风和风扇带来的空气流动。提出分级规则：正常时保持基础状态，温度持续升高时先开窗，再按更高条件启动风扇。
+
+## 学习探究
+
+1. 为什么一个温湿度传感器不能同时告诉程序室内外温差？
+2. 温度在阈值附近变化时，回差如何减少反复开关？
+3. 开窗和风扇分别代表什么动作？它们是否保证降低房间温度？
+4. 光照信息怎样用于显示日夜，而不影响必要通风？
 
 ## 总结分享
 

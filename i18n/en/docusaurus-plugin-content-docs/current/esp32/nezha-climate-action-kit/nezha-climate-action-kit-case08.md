@@ -8,54 +8,35 @@ sidebar_position: 9
 
 ## Project Introduction
 
-Low-lying roads may flood after heavy rain. How can a model warn people? This project uses a water level sensor to detect water conditions. When the reading exceeds a warning threshold, **Nezha ESP32** raises a warning barrier and issues on-screen and audible reminders. In this classroom experiment, students connect a sensor threshold with a warning message and a mechanical response.
+Use a water-level sensor to simulate road flooding; move a barrier and display a warning when the alert condition is met.
 
-Students build, program, and test a model, then use their observations and recorded data to explain how it works. The project connects classroom science with engineering design and invites students to suggest improvements for their school or community.
-
-![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-case08-001.png)
-
-## Materials and Preparation
-
-| Item | Quantity | Purpose |
-| --- | ---: | --- |
-| Climate Action Kit | 1 set | Build the Flood Warning Gate model |
-| Nezha ESP32 | 1 | Run the program, read data, and display information |
-| Kit water level sensor | As required by the build | Compare dry and wet sensor readings |
-| Shallow container, a small amount of clean water, and a dry mat | As needed | Hold the test water and keep the work area dry |
-| RJ11 cables | As needed | Connect compatible external modules; onboard-only functions require no external connections |
-| Computer and data cable | 1 set | Write, download, and debug the program |
-
-<!-- Image placeholder: preparation / kit and main modules -->
-<!-- Suggested filename: ./images/flood-warning-gate-materials.png -->
+<img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-case08-001.png" width="600"/>
 
 ## Learning Objectives
 
-**Warning state:** a condition in which the model signals that people should not pass. Make this meaning clear with labels and a screen message.
-
-After completing this project, students will be able to:
+In this project, you will:
 
 1. Observe how water level sensor readings relate to water contact.
 2. Define normal and warning states and control the gate model.
-3. Design a safe testing process and recognize the model's limitations.
-4. Use test results to improve the design through a cycle of designing, programming, testing, and improving.
 
-## Lesson Starter
+## Materials and Preparation
 
-Present this scenario: a low-lying road in a school model has flooded. How can passersby be warned? Ask students to describe the warning device and what its states mean. Specify that in this project, a raised warning barrier means a warning, not that an access gate is open for passage.
+| Item | Image | Quantity | Purpose |
+| --- | --- | ---: | --- |
+| Nezha ESP32 controller | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/images/nezha-for-esp32-board-101.png" alt="Nezha ESP32 controller" width="100"/> | 1 | Run the program, read data and display results |
+| Water-level sensor | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/sensor/planet-x-sensors/images/05023_01.png" alt="Water-level sensor" width="100"/> | 1 | Detect changes in water level |
+| Planet X smart brick motor | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/building-blocks/microbit-space-science-kit/images/microbit-space-science-kit-introduction-05.png" alt="Planet X smart brick motor" width="100"/> | 1 | Drive the model mechanism |
+| RJ11 cables | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/images/nezha-for-esp32-board-104.gif" alt="RJ11 cable connection" width="100"/> | As needed | Connect external modules (image shows connection) |
+| Building blocks | — | As needed | Build the model |
 
-In this lesson, we will act as urban environment designers, build the Flood Warning Gate, and test our design through real observations.
+Also prepare a computer and a USB data cable for programming and downloading.
 
-**Project connection:** Reuse the motor-state ideas from [Case 06](./nezha-climate-action-kit-case06.md). Compare this warning barrier with the access gate in [Case 07](./nezha-climate-action-kit-case07.md): label clearly what each position means.
+MicroBlocks is a visual programming platform where you can build and run programs by dragging blocks; [open the temporary platform](https://www.smartiot.space/microblocks).
 
-## Explore and Discuss
+For the water-level test, also prepare a shallow container, a little clean water and a dry mat; keep the controller, power supply and connectors away from water.
 
-Before building, discuss the following questions in groups:
-
-1. Could different types of water give different readings at the same depth?
-2. Does a raised barrier mean warning or permission to pass in this model?
-3. Why should environmental safety still be checked after the water level drops?
-4. What conditions and results will you record to check whether your design works as expected?
-5. What else would need to be tested before a design like this could be used outside the classroom?
+<!-- Image placeholder: preparation / kit and main modules -->
+<!-- Suggested filename: ./images/flood-warning-gate-materials.png -->
 
 ## Build the Model
 
@@ -82,9 +63,28 @@ Turn off the power, then connect the modules as shown below:
 
 Onboard functions require no external wiring. For external modules, confirm compatible ports against the final program; for IIC modules, also check the bus addresses. Align connectors correctly, and do not connect or disconnect modules while the device is powered on.
 
-![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-hardware-connections-case08.png)
+<img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-hardware-connections-case08.png" width="600"/>
 
 ## Program Design
+
+Read water level and determine the warning state. Move the barrier when the state changes and show the result.
+
+See [Case 08 programming blocks](./index.mdx#case-08-code); detailed steps follow below.
+
+## Project Demonstration
+
+When the program runs, the Flood Warning Gate can demonstrate the following results:
+
+- With the sensing section dry, the display shows normal status and the barrier stays in its reset position.
+- When water contact produces a reading above the threshold, the barrier moves to its warning position and the model displays a warning.
+- After the sensor is dried, students can check the agreed reset behavior, then switch off and clean up.
+
+![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-case08-001.gif)
+
+<!-- Image placeholder: project in operation or animated demonstration -->
+<!-- Suggested filename: ./images/flood-warning-gate-demo.gif -->
+
+## Detailed Program Design
 
 See [Case 08 programming blocks](./index.mdx#case-08-code) for the block functions used in this project.
 
@@ -160,18 +160,38 @@ If the warning remains with no water present, check for residual moisture, wirin
 
 If water conditions change without a response, check the sensing area, compatible connection, and reading method.
 
-## Project Demonstration
+## Teaching Notes
 
-When the program runs, the Flood Warning Gate can demonstrate the following results:
+Use the following material for classroom discussion and extension activities.
 
-- With the sensing section dry, the display shows normal status and the barrier stays in its reset position.
-- When water contact produces a reading above the threshold, the barrier moves to its warning position and the model displays a warning.
-- After the sensor is dried, students can check the agreed reset behavior, then switch off and clean up.
+## Detailed Learning Objectives
 
-![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-case08-001.gif)
+**Warning state:** a condition in which the model signals that people should not pass. Make this meaning clear with labels and a screen message.
 
-<!-- Image placeholder: project in operation or animated demonstration -->
-<!-- Suggested filename: ./images/flood-warning-gate-demo.gif -->
+After completing this project, students will be able to:
+
+1. Observe how water level sensor readings relate to water contact.
+2. Define normal and warning states and control the gate model.
+3. Design a safe testing process and recognize the model's limitations.
+4. Use test results to improve the design through a cycle of designing, programming, testing, and improving.
+
+## Lesson Starter
+
+Present this scenario: a low-lying road in a school model has flooded. How can passersby be warned? Ask students to describe the warning device and what its states mean. Specify that in this project, a raised warning barrier means a warning, not that an access gate is open for passage.
+
+In this lesson, we will act as urban environment designers, build the Flood Warning Gate, and test our design through real observations.
+
+**Project connection:** Reuse the motor-state ideas from [Case 06](./nezha-climate-action-kit-case06.md). Compare this warning barrier with the access gate in [Case 07](./nezha-climate-action-kit-case07.md): label clearly what each position means.
+
+## Explore and Discuss
+
+Before building, discuss the following questions in groups:
+
+1. Could different types of water give different readings at the same depth?
+2. Does a raised barrier mean warning or permission to pass in this model?
+3. Why should environmental safety still be checked after the water level drops?
+4. What conditions and results will you record to check whether your design works as expected?
+5. What else would need to be tested before a design like this could be used outside the classroom?
 
 ## Reflection and Sharing
 

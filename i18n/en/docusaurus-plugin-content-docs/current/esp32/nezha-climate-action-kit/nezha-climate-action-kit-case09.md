@@ -8,56 +8,39 @@ sidebar_position: 10
 
 ## Project Introduction
 
-How does air pressure change before and after weather changes? This project samples an air pressure sensor at regular intervals and uploads data to the SmartIoT platform to form a graph. By recording continuously at the same location and observing actual weather, students learn to compare readings over time and support their explanations with evidence.
-
-Students build, program, and test a model, then use their observations and recorded data to explain how it works. The project connects classroom science with engineering design and invites students to suggest improvements for their school or community.
+Record pressure, temperature, humidity and relative UV readings over time, with optional upload to SmartIoT.
 
 <!-- Image placeholder: finished Urban Weather Trend Logger model -->
 <!-- Suggested filename: ./images/weather-trend-recorder.png -->
 
-## Materials and Preparation
-
-| Item | Quantity | Purpose |
-| --- | ---: | --- |
-| Temperature/humidity and UV sensors | 1 each | Record temperature, humidity and relative UV alongside pressure |
-| Climate Action Kit | 1 set | Build the Urban Weather Trend Logger model |
-| Nezha ESP32 | 1 | Run the program, read data, and display information |
-| Kit air pressure sensor | As required by the build | Measure local air pressure |
-| Compatible wireless network and configured SmartIoT project | As arranged by the teacher | Upload and graph pressure readings |
-| RJ11 cables | As needed | Connect compatible external modules; onboard-only functions require no external connections |
-| Computer and data cable | 1 set | Write, download, and debug the program |
-
-<!-- Image placeholder: preparation / kit and main modules -->
-<!-- Suggested filename: ./images/weather-trend-recorder-materials.png -->
-
 ## Learning Objectives
 
-**Time series:** readings recorded in time order. A trend describes how the readings change over time.
-
-After completing this project, students will be able to:
+In this project, you will:
 
 1. Read air pressure data and confirm its units.
 2. Build a continuous record using fixed intervals.
-3. Compare pressure trends with weather notes and explain why a pattern is not a certain forecast.
-4. Use test results to improve the design through a cycle of designing, programming, testing, and improving.
 
-## Lesson Starter
+## Materials and Preparation
 
-Ask students to record today's cloud cover, rainfall, and wind, then ask: can one pressure reading tell us whether it will rain tomorrow? Continuous recording shows that trends offer more information than single points, but still cannot replace professional weather forecasts.
+| Item | Image | Quantity | Purpose |
+| --- | --- | ---: | --- |
+| Nezha ESP32 controller | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/images/nezha-for-esp32-board-101.png" alt="Nezha ESP32 controller" width="100"/> | 1 | Run the program, read data and display results |
+| Temperature and humidity sensor | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/sensor/planet-x-sensors/images/05004_01.png" alt="Temperature and humidity sensor" width="100"/> | 1 | Measure temperature and humidity |
+| UV sensor | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/sensor/planet-x-sensors/images/05021_01.png" alt="UV sensor" width="100"/> | 1 | Read relative UV values |
+| Air pressure sensor | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/sensor/planet-x-sensors/images/05022_01.png" alt="Air pressure sensor" width="100"/> | 1 | Measure air pressure |
+| RJ11 cables | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/images/nezha-for-esp32-board-104.gif" alt="RJ11 cable connection" width="100"/> | As needed | Connect external modules (image shows connection) |
+| Building blocks | — | As needed | Build the model |
 
-In this lesson, we will act as urban environment designers, build the Urban Weather Trend Logger, and test our design through real observations.
+Also prepare a computer and a USB data cable for programming and downloading.
 
-**Project connection:** Reuse the upload process from [Case 04](./nezha-climate-action-kit-case04.md), then study how readings change over time. You can add these records to [the final safety station](./nezha-climate-action-kit-case16.md).
+MicroBlocks is a visual programming platform where you can build and run programs by dragging blocks; [open the temporary platform](https://www.smartiot.space/microblocks).
 
-## Explore and Discuss
+Data upload also requires a compatible wireless network and a configured SmartIoT project.
 
-Before building, discuss the following questions in groups:
+Confirm whether the UV sensor is included in the kit and whether its interface and blocks are compatible.
 
-1. Why should data from different floors or elevations not be compared directly?
-2. Does rising pressure always mean sunny weather?
-3. Which conclusions might be affected by a gap in the data?
-4. What conditions and results will you record to check whether your design works as expected?
-5. What else would need to be tested before a design like this could be used outside the classroom?
+<!-- Image placeholder: preparation / kit and main modules -->
+<!-- Suggested filename: ./images/weather-trend-recorder-materials.png -->
 
 ## Build the Model
 
@@ -84,9 +67,26 @@ Turn off the power, then connect the modules as shown below:
 
 Onboard functions require no external wiring. For external modules, confirm compatible ports against the final program; for IIC modules, also check the bus addresses. Align connectors correctly, and do not connect or disconnect modules while the device is powered on.
 
-![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-hardware-connections-case09.png)
+<img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-hardware-connections-case09.png" width="600"/>
 
 ## Program Design
+
+Read and record pressure, temperature, humidity and UV at intervals; upload the same set of readings when connected.
+
+See [Case 09 programming blocks](./index.mdx#case-09-code); detailed steps follow below.
+
+## Project Demonstration
+
+When the program runs, the Urban Weather Trend Logger can demonstrate the following results:
+
+- The controller and dashboard show air pressure in the same units.
+- Time-labeled records show changes over time, with missing readings identified rather than replaced by zero.
+- Students describe rising, falling, or steady pressure and compare it with their weather notes.
+
+<!-- Image placeholder: project in operation or animated demonstration -->
+<!-- Suggested filename: ./images/weather-trend-recorder-demo.gif -->
+
+## Detailed Program Design
 
 See [Case 09 programming blocks](./index.mdx#case-09-code) for the block functions used in this project.
 
@@ -156,16 +156,38 @@ If values differ by approximately a factor of 100, check whether Pa and hPa have
 
 If a sudden step change appears, check for changes in location, height, power supply, or data processing.
 
-## Project Demonstration
+## Teaching Notes
 
-When the program runs, the Urban Weather Trend Logger can demonstrate the following results:
+Use the following material for classroom discussion and extension activities.
 
-- The controller and dashboard show air pressure in the same units.
-- Time-labeled records show changes over time, with missing readings identified rather than replaced by zero.
-- Students describe rising, falling, or steady pressure and compare it with their weather notes.
+## Detailed Learning Objectives
 
-<!-- Image placeholder: project in operation or animated demonstration -->
-<!-- Suggested filename: ./images/weather-trend-recorder-demo.gif -->
+**Time series:** readings recorded in time order. A trend describes how the readings change over time.
+
+After completing this project, students will be able to:
+
+1. Read air pressure data and confirm its units.
+2. Build a continuous record using fixed intervals.
+3. Compare pressure trends with weather notes and explain why a pattern is not a certain forecast.
+4. Use test results to improve the design through a cycle of designing, programming, testing, and improving.
+
+## Lesson Starter
+
+Ask students to record today's cloud cover, rainfall, and wind, then ask: can one pressure reading tell us whether it will rain tomorrow? Continuous recording shows that trends offer more information than single points, but still cannot replace professional weather forecasts.
+
+In this lesson, we will act as urban environment designers, build the Urban Weather Trend Logger, and test our design through real observations.
+
+**Project connection:** Reuse the upload process from [Case 04](./nezha-climate-action-kit-case04.md), then study how readings change over time. You can add these records to [the final safety station](./nezha-climate-action-kit-case16.md).
+
+## Explore and Discuss
+
+Before building, discuss the following questions in groups:
+
+1. Why should data from different floors or elevations not be compared directly?
+2. Does rising pressure always mean sunny weather?
+3. Which conclusions might be affected by a gap in the data?
+4. What conditions and results will you record to check whether your design works as expected?
+5. What else would need to be tested before a design like this could be used outside the classroom?
 
 ## Reflection and Sharing
 

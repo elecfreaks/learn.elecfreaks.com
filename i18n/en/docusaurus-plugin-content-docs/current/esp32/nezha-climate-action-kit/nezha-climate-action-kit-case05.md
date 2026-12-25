@@ -8,54 +8,33 @@ sidebar_position: 6
 
 ## Project Introduction
 
-Can a fan run automatically when needed in hot weather? This project reads ambient temperature with a temperature and humidity sensor. **Nezha ESP32** determines whether the reading exceeds a threshold and switches the fan on or off. By adjusting the threshold and comparing operating states, students learn the automatic control process of sensing, deciding, and acting.
+Measure temperature with a temperature and humidity sensor and start a fan when the set condition is met.
 
-Students build, program, and test a model, then use their observations and recorded data to explain how it works. The project connects classroom science with engineering design and invites students to suggest improvements for their school or community.
-
-![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-case05-001.png)
-
-## Materials and Preparation
-
-| Item | Quantity | Purpose |
-| --- | ---: | --- |
-| Climate Action Kit | 1 set | Build the Automatic Cooling Fan model |
-| Nezha ESP32 | 1 | Run the program, read data, and display information |
-| Kit temperature and humidity sensor | As required by the build | Measure ambient temperature; optionally display humidity |
-| Kit fan module | As required by the build | Switch airflow on and off in response to temperature |
-| RJ11 cables | As needed | Connect compatible external modules; onboard-only functions require no external connections |
-| Computer and data cable | 1 set | Write, download, and debug the program |
-
-<!-- Image placeholder: preparation / kit and main modules -->
-<!-- Suggested filename: ./images/automatic-cooling-fan-materials.png -->
+<img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-case05-001.png" width="600"/>
 
 ## Learning Objectives
 
-**Automatic control:** a sensor measures a condition, the program checks a rule, and an output device such as a fan takes action.
-
-After completing this project, students will be able to:
+In this project, you will:
 
 1. Read temperature data and distinguish the roles of temperature and humidity.
 2. Use conditional branches to switch the fan on and off.
-3. Adjust thresholds through testing and recognize the problem of frequent switching.
-4. Use test results to improve the design through a cycle of designing, programming, testing, and improving.
 
-## Lesson Starter
+## Materials and Preparation
 
-Begin with the example of forgetting to turn off a fan when leaving a room, and discuss how a device could operate according to environmental conditions. Ask students to describe the rules before converting them into a program. Fans usually improve thermal comfort by moving air; this does not necessarily mean they lower ambient temperature.
+| Item | Image | Quantity | Purpose |
+| --- | --- | ---: | --- |
+| Nezha ESP32 controller | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/images/nezha-for-esp32-board-101.png" alt="Nezha ESP32 controller" width="100"/> | 1 | Run the program, read data and display results |
+| Temperature and humidity sensor | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/sensor/planet-x-sensors/images/05004_01.png" alt="Temperature and humidity sensor" width="100"/> | 1 | Measure temperature and humidity |
+| Fan module | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/sensor/planet-x-sensors/images/05014_01.png" alt="Fan module" width="100"/> | 1 | Simulate airflow |
+| RJ11 cables | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/images/nezha-for-esp32-board-104.gif" alt="RJ11 cable connection" width="100"/> | As needed | Connect external modules (image shows connection) |
+| Building blocks | — | As needed | Build the model |
 
-In this lesson, we will act as urban environment designers, build the Automatic Cooling Fan, and test our design through real observations.
+Also prepare a computer and a USB data cable for programming and downloading.
 
-**Project connection:** Use the threshold decisions practiced in [Case 02](./nezha-climate-action-kit-case02.md) to control a fan. Combine this fan with shading and card check-ins in [the Smart Low-Carbon Bus Stop](./nezha-climate-action-kit-case10.md).
+MicroBlocks is a visual programming platform where you can build and run programs by dragging blocks; [open the temporary platform](https://www.smartiot.space/microblocks).
 
-## Explore and Discuss
-
-Before building, discuss the following questions in groups:
-
-1. What should the fan do when the temperature equals the threshold?
-2. Why should the sensor not be placed directly against the controller or motor?
-3. What happens when the temperature fluctuates around the threshold?
-4. What conditions and results will you record to check whether your design works as expected?
-5. What else would need to be tested before a design like this could be used outside the classroom?
+<!-- Image placeholder: preparation / kit and main modules -->
+<!-- Suggested filename: ./images/automatic-cooling-fan-materials.png -->
 
 ## Build the Model
 
@@ -81,9 +60,28 @@ Turn off the power, then connect the modules as shown below:
 
 Onboard functions require no external wiring. For external modules, confirm compatible ports against the final program; for IIC modules, also check the bus addresses. Align connectors correctly, and do not connect or disconnect modules while the device is powered on.
 
-![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-hardware-connections-case05.png)
+<img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-hardware-connections-case05.png" width="600"/>
 
 ## Program Design
+
+Read temperature and use separate start and stop thresholds to control the fan. Stop the fan and show a message if reading fails.
+
+See [Case 05 programming blocks](./index.mdx#case-05-code); detailed steps follow below.
+
+## Project Demonstration
+
+When the program runs, the Automatic Cooling Fan can demonstrate the following results:
+
+- The fan stays off when the temperature is at or below the threshold.
+- The fan starts when the temperature rises above the threshold, and the screen shows the matching status.
+- Students can compare switching behavior with different thresholds and stop the fan after the demonstration.
+
+![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-case05-001.gif)
+
+<!-- Image placeholder: project in operation or animated demonstration -->
+<!-- Suggested filename: ./images/automatic-cooling-fan-demo.gif -->
+
+## Detailed Program Design
 
 See [Case 05 programming blocks](./index.mdx#case-05-code) for the block functions used in this project.
 
@@ -153,18 +151,38 @@ If the fan does not rotate, check the power supply, connection, and module type,
 
 If the fan repeatedly switches on and off, increase the decision interval or use separate on and off thresholds.
 
-## Project Demonstration
+## Teaching Notes
 
-When the program runs, the Automatic Cooling Fan can demonstrate the following results:
+Use the following material for classroom discussion and extension activities.
 
-- The fan stays off when the temperature is at or below the threshold.
-- The fan starts when the temperature rises above the threshold, and the screen shows the matching status.
-- Students can compare switching behavior with different thresholds and stop the fan after the demonstration.
+## Detailed Learning Objectives
 
-![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-case05-001.gif)
+**Automatic control:** a sensor measures a condition, the program checks a rule, and an output device such as a fan takes action.
 
-<!-- Image placeholder: project in operation or animated demonstration -->
-<!-- Suggested filename: ./images/automatic-cooling-fan-demo.gif -->
+After completing this project, students will be able to:
+
+1. Read temperature data and distinguish the roles of temperature and humidity.
+2. Use conditional branches to switch the fan on and off.
+3. Adjust thresholds through testing and recognize the problem of frequent switching.
+4. Use test results to improve the design through a cycle of designing, programming, testing, and improving.
+
+## Lesson Starter
+
+Begin with the example of forgetting to turn off a fan when leaving a room, and discuss how a device could operate according to environmental conditions. Ask students to describe the rules before converting them into a program. Fans usually improve thermal comfort by moving air; this does not necessarily mean they lower ambient temperature.
+
+In this lesson, we will act as urban environment designers, build the Automatic Cooling Fan, and test our design through real observations.
+
+**Project connection:** Use the threshold decisions practiced in [Case 02](./nezha-climate-action-kit-case02.md) to control a fan. Combine this fan with shading and card check-ins in [the Smart Low-Carbon Bus Stop](./nezha-climate-action-kit-case10.md).
+
+## Explore and Discuss
+
+Before building, discuss the following questions in groups:
+
+1. What should the fan do when the temperature equals the threshold?
+2. Why should the sensor not be placed directly against the controller or motor?
+3. What happens when the temperature fluctuates around the threshold?
+4. What conditions and results will you record to check whether your design works as expected?
+5. What else would need to be tested before a design like this could be used outside the classroom?
 
 ## Reflection and Sharing
 

@@ -20,7 +20,7 @@ slug: /microbit/planetx-series/sensors/ai-lens-pro/quick-start
 
 ## 第一次观察
 
-<video src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/sensor/planet-x-sensors/ai-lens-pro/vedio/ai-lens-pro-first-use.mp4" controls width="100%"></video>
+<video src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/sensor/planet-x-sensors/ai-lens-pro/vedio/ai-lens-pro-first-use.mp4" controls width="50%"></video>
 
 
 1. 找到摄像头、屏幕和电源键，按电源键开机。

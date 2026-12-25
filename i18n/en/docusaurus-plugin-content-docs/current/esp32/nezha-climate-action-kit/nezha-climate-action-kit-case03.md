@@ -8,53 +8,31 @@ sidebar_position: 4
 
 ## Project Introduction
 
-How can tilt be detected promptly when a small weather tower is bumped or its base becomes unstable? This project builds a weather tower model and uses the onboard orientation sensor of **Nezha ESP32** to detect orientation changes. When tilt in the selected direction exceeds a threshold, the screen shows a warning, optionally accompanied by sound. By adjusting the base and alarm conditions, students learn about orientation sensing and model stability.
-
-Students build, program, and test a model, then use their observations and recorded data to explain how it works. The project connects classroom science with engineering design and invites students to suggest improvements for their school or community.
+Build a weather tower and use supported onboard motion data to detect and warn about tilt.
 
 <!-- Image placeholder: finished Tilt-Alert Weather Tower model -->
 <!-- Suggested filename: ./images/tilt-safety-weather-tower.png -->
 
-## Materials and Preparation
-
-| Item | Quantity | Purpose |
-| --- | ---: | --- |
-| Climate Action Kit | 1 set | Build the Tilt-Alert Weather Tower model |
-| Nezha ESP32 | 1 | Run the program, read data, and display information |
-| RJ11 cables | As needed | Connect compatible external modules; onboard-only functions require no external connections |
-| Computer and data cable | 1 set | Write, download, and debug the program |
-
-<!-- Image placeholder: preparation / kit and main modules -->
-<!-- Suggested filename: ./images/tilt-safety-weather-tower-materials.png -->
-
 ## Learning Objectives
 
-**Reference value:** a reading saved while the tower is upright. Compare new readings with this starting value to detect a change.
-
-After completing this project, students will be able to:
+In this project, you will:
 
 1. Observe the relationship between orientation readings and the controller's mounting direction.
 2. Set a reference orientation and use angles or deviations for conditional decisions.
-3. Evaluate structural stability and alarm sensitivity through testing.
-4. Use test results to improve the design through a cycle of designing, programming, testing, and improving.
 
-## Lesson Starter
+## Materials and Preparation
 
-Show a block tower with a narrow base and ask students to predict which direction it is most likely to fall. Discuss whether orientation changes can reveal a problem before the tower falls.
+| Item | Image | Quantity | Purpose |
+| --- | --- | ---: | --- |
+| Nezha ESP32 controller | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/images/nezha-for-esp32-board-101.png" alt="Nezha ESP32 controller" width="100"/> | 1 | Run the program, read data and display results |
+| Building blocks | — | As needed | Build the model |
 
-In this lesson, we will act as urban environment designers, build the Tilt-Alert Weather Tower, and test our design through real observations.
+Also prepare a computer and a USB data cable for programming and downloading.
 
-**Project connection:** Extend the threshold decisions from [Case 02](./nezha-climate-action-kit-case02.md) by comparing a reading with an upright reference. Reuse the tilt warning in [the final safety station](./nezha-climate-action-kit-case16.md).
+MicroBlocks is a visual programming platform where you can build and run programs by dragging blocks; [open the temporary platform](https://www.smartiot.space/microblocks).
 
-## Explore and Discuss
-
-Before building, discuss the following questions in groups:
-
-1. If the controller's mounting direction changes, which axis will correspond to the same tilt?
-2. Why should the upright model's readings be recorded first?
-3. Should slight shaking and sustained tilt use the same alarm response?
-4. What conditions and results will you record to check whether your design works as expected?
-5. What else would need to be tested before a design like this could be used outside the classroom?
+<!-- Image placeholder: preparation / kit and main modules -->
+<!-- Suggested filename: ./images/tilt-safety-weather-tower-materials.png -->
 
 ## Build the Model
 
@@ -80,9 +58,26 @@ Turn off the power, then connect the modules as shown below:
 
 Onboard functions require no external wiring. For external modules, confirm compatible ports against the final program; for IIC modules, also check the bus addresses. Align connectors correctly, and do not connect or disconnect modules while the device is powered on.
 
-![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-hardware-connections-case03.png)
+<img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-hardware-connections-case03.png" width="600"/>
 
 ## Program Design
+
+Record a stable upright reference, then warn when the current reading differs by more than the threshold. Available motion data depends on the firmware and blocks.
+
+See [Case 03 programming blocks](./index.mdx#case-03-code); detailed steps follow below.
+
+## Project Demonstration
+
+When the program runs, the Tilt-Alert Weather Tower can demonstrate the following results:
+
+- The tower shows a normal status while upright, with readings close to the saved reference.
+- Tilting in the selected direction beyond the threshold produces a warning; returning upright clears it.
+- Tests in another direction reveal which tilts the current program can detect.
+
+<!-- Image placeholder: project in operation or animated demonstration -->
+<!-- Suggested filename: ./images/tilt-safety-weather-tower-demo.gif -->
+
+## Detailed Program Design
 
 See [Case 03 programming blocks](./index.mdx#case-03-code) for the block functions used in this project.
 
@@ -156,16 +151,38 @@ If the alarm sounds while upright, record the reference again and check the cont
 
 If tilt in one direction does not trigger an alarm, check the detection axis; add a second-axis condition if all-direction detection is required.
 
-## Project Demonstration
+## Teaching Notes
 
-When the program runs, the Tilt-Alert Weather Tower can demonstrate the following results:
+Use the following material for classroom discussion and extension activities.
 
-- The tower shows a normal status while upright, with readings close to the saved reference.
-- Tilting in the selected direction beyond the threshold produces a warning; returning upright clears it.
-- Tests in another direction reveal which tilts the current program can detect.
+## Detailed Learning Objectives
 
-<!-- Image placeholder: project in operation or animated demonstration -->
-<!-- Suggested filename: ./images/tilt-safety-weather-tower-demo.gif -->
+**Reference value:** a reading saved while the tower is upright. Compare new readings with this starting value to detect a change.
+
+After completing this project, students will be able to:
+
+1. Observe the relationship between orientation readings and the controller's mounting direction.
+2. Set a reference orientation and use angles or deviations for conditional decisions.
+3. Evaluate structural stability and alarm sensitivity through testing.
+4. Use test results to improve the design through a cycle of designing, programming, testing, and improving.
+
+## Lesson Starter
+
+Show a block tower with a narrow base and ask students to predict which direction it is most likely to fall. Discuss whether orientation changes can reveal a problem before the tower falls.
+
+In this lesson, we will act as urban environment designers, build the Tilt-Alert Weather Tower, and test our design through real observations.
+
+**Project connection:** Extend the threshold decisions from [Case 02](./nezha-climate-action-kit-case02.md) by comparing a reading with an upright reference. Reuse the tilt warning in [the final safety station](./nezha-climate-action-kit-case16.md).
+
+## Explore and Discuss
+
+Before building, discuss the following questions in groups:
+
+1. If the controller's mounting direction changes, which axis will correspond to the same tilt?
+2. Why should the upright model's readings be recorded first?
+3. Should slight shaking and sustained tilt use the same alarm response?
+4. What conditions and results will you record to check whether your design works as expected?
+5. What else would need to be tested before a design like this could be used outside the classroom?
 
 ## Reflection and Sharing
 

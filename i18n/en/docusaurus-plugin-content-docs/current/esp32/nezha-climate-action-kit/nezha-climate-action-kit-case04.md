@@ -8,55 +8,35 @@ sidebar_position: 5
 
 ## Project Introduction
 
-How can environmental changes at different school locations be viewed from another device? This project reads temperature and humidity from the kit sensor and relative light from **Nezha For ESP32 Board**, then uploads the values to SmartIoT over Wi-Fi. Students connect a local display with remote graphs and learn the process of data collection, transmission, and presentation.
-
-Students build, program, and test a model, then use their observations and recorded data to explain how it works. The project connects classroom science with engineering design and invites students to suggest improvements for their school or community.
+Measure temperature, humidity and relative light, display the readings, and upload them to SmartIoT over Wi-Fi.
 
 <!-- Image placeholder: finished IoT Urban Microclimate Dashboard model -->
 <!-- Suggested filename: ./images/iot-urban-microenvironment-dashboard.png -->
 
-## Materials and Preparation
-
-| Item | Quantity | Purpose |
-| --- | ---: | --- |
-| Temperature and humidity sensor | 1 | Measure temperature and humidity |
-| Climate Action Kit | 1 set | Build the IoT Urban Microclimate Dashboard model |
-| Nezha ESP32 | 1 | Run the program, read data, and display information |
-| SmartIoT account with a configured project or device | As arranged by the teacher | Receive readings and display them on a dashboard |
-| RJ11 cables | As needed | Connect compatible external modules; onboard-only functions require no external connections |
-| Computer and data cable | 1 set | Write, download, and debug the program |
-
-<!-- Image placeholder: preparation / kit and main modules -->
-<!-- Suggested filename: ./images/iot-urban-microenvironment-dashboard-materials.png -->
-
 ## Learning Objectives
 
-**IoT (Internet of Things):** devices exchanging data over a network. A dashboard displays those readings so you can explore changes over time.
-
-After completing this project, students will be able to:
+In this project, you will:
 
 1. Distinguish the roles of sensors, the local controller, the wireless network, and the platform.
 2. Configure clear field names and unit descriptions for different data types.
-3. Read a graph over time and identify missing readings, unusual values, and environmental changes.
-4. Use test results to improve the design through a cycle of designing, programming, testing, and improving.
 
-## Lesson Starter
+## Materials and Preparation
 
-Present this task: if a classroom monitor is placed by the window, can the teacher view its changes on a computer? Ask students to draw the data path from sensor to dashboard and predict what happens if the network disconnects.
+| Item | Image | Quantity | Purpose |
+| --- | --- | ---: | --- |
+| Nezha ESP32 controller | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/images/nezha-for-esp32-board-101.png" alt="Nezha ESP32 controller" width="100"/> | 1 | Run the program, read data and display results |
+| Temperature and humidity sensor | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/sensor/planet-x-sensors/images/05004_01.png" alt="Temperature and humidity sensor" width="100"/> | 1 | Measure temperature and humidity |
+| RJ11 cables | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/images/nezha-for-esp32-board-104.gif" alt="RJ11 cable connection" width="100"/> | As needed | Connect external modules (image shows connection) |
+| Building blocks | — | As needed | Build the model |
 
-In this lesson, we will act as urban environment designers, build the IoT Urban Microclimate Dashboard, and test our design through real observations.
+Also prepare a computer and a USB data cable for programming and downloading.
 
-**Project connection:** Build on the relative-light observations in [Case 01](./nezha-climate-action-kit-case01.md) and reuse the upload workflow in [the weather logger](./nezha-climate-action-kit-case09.md).
+MicroBlocks is a visual programming platform where you can build and run programs by dragging blocks; [open the temporary platform](https://www.smartiot.space/microblocks).
 
-## Explore and Discuss
+Data upload also requires a compatible wireless network and a configured SmartIoT project.
 
-Before building, discuss the following questions in groups:
-
-1. How does each value on the dashboard match a reading on the controller screen?
-2. Does losing the network connection mean the sensors stop working?
-3. What problems can uploading too frequently cause?
-4. What conditions and results will you record to check whether your design works as expected?
-5. What else would need to be tested before a design like this could be used outside the classroom?
+<!-- Image placeholder: preparation / kit and main modules -->
+<!-- Suggested filename: ./images/iot-urban-microenvironment-dashboard-materials.png -->
 
 ## Build the Model
 
@@ -84,9 +64,26 @@ Turn off the power, then connect the modules as shown below:
 
 Onboard functions require no external wiring. For external modules, confirm compatible ports against the final program; for IIC modules, also check the bus addresses. Align connectors correctly, and do not connect or disconnect modules while the device is powered on.
 
-![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-hardware-connections-case04.png)
+<img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-hardware-connections-case04.png" width="600"/>
 
 ## Program Design
+
+Configure Wi-Fi and platform fields, display readings, and upload them at intervals. Continue local display when offline.
+
+See [Case 04 programming blocks](./index.mdx#case-04-code); detailed steps follow below.
+
+## Project Demonstration
+
+When the program runs, the IoT Urban Microclimate Dashboard can demonstrate the following results:
+
+- Changing the light produces a local reading followed by a corresponding record on the dashboard.
+- Each dashboard field shows the correct sensor value and label.
+- During a network interruption, the local display continues and shows an offline status. New uploads resume after reconnection.
+
+<!-- Image placeholder: project in operation or animated demonstration -->
+<!-- Suggested filename: ./images/iot-urban-microenvironment-dashboard-demo.gif -->
+
+## Detailed Program Design
 
 See [Case 04 programming blocks](./index.mdx#case-04-code) for the block functions used in this project.
 
@@ -164,16 +161,38 @@ If local values are available but the platform has no records, check the network
 
 If a graph looks unexpected or shows the wrong sensor, upload known test values to one field at a time. Check the field names, times, and data types.
 
-## Project Demonstration
+## Teaching Notes
 
-When the program runs, the IoT Urban Microclimate Dashboard can demonstrate the following results:
+Use the following material for classroom discussion and extension activities.
 
-- Changing the light produces a local reading followed by a corresponding record on the dashboard.
-- Each dashboard field shows the correct sensor value and label.
-- During a network interruption, the local display continues and shows an offline status. New uploads resume after reconnection.
+## Detailed Learning Objectives
 
-<!-- Image placeholder: project in operation or animated demonstration -->
-<!-- Suggested filename: ./images/iot-urban-microenvironment-dashboard-demo.gif -->
+**IoT (Internet of Things):** devices exchanging data over a network. A dashboard displays those readings so you can explore changes over time.
+
+After completing this project, students will be able to:
+
+1. Distinguish the roles of sensors, the local controller, the wireless network, and the platform.
+2. Configure clear field names and unit descriptions for different data types.
+3. Read a graph over time and identify missing readings, unusual values, and environmental changes.
+4. Use test results to improve the design through a cycle of designing, programming, testing, and improving.
+
+## Lesson Starter
+
+Present this task: if a classroom monitor is placed by the window, can the teacher view its changes on a computer? Ask students to draw the data path from sensor to dashboard and predict what happens if the network disconnects.
+
+In this lesson, we will act as urban environment designers, build the IoT Urban Microclimate Dashboard, and test our design through real observations.
+
+**Project connection:** Build on the relative-light observations in [Case 01](./nezha-climate-action-kit-case01.md) and reuse the upload workflow in [the weather logger](./nezha-climate-action-kit-case09.md).
+
+## Explore and Discuss
+
+Before building, discuss the following questions in groups:
+
+1. How does each value on the dashboard match a reading on the controller screen?
+2. Does losing the network connection mean the sensors stop working?
+3. What problems can uploading too frequently cause?
+4. What conditions and results will you record to check whether your design works as expected?
+5. What else would need to be tested before a design like this could be used outside the classroom?
 
 ## Reflection and Sharing
 

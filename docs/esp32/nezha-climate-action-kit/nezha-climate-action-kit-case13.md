@@ -8,35 +8,32 @@ sidebar_position: 14
 
 ## 案例简介
 
-在校园和公园活动时，如何观察不同地点的紫外线变化？本案例使用紫外线传感器采集相对读数，并用屏幕和机械指针展示课堂设定的等级。建议用时 60–90 分钟。
+用紫外线传感器采集相对读数，通过屏幕和机械指针展示课堂设定的等级。建议用时 60–90 分钟。
 
 ## 教学目标
 
+完成本案例后，你将能够：
+
 1. 采集并平滑相对紫外线读数。
 2. 根据课堂阈值分级，并将等级映射到机械指针。
-3. 比较不同地点的读数，说明模型的局限。
 
 ## 教学准备
 
-| 名称 | 数量 | 用途 |
-| --- | ---: | --- |
-| 城市气候守护套装 | 1 套 | 搭建紫外线观察模型 |
-| Nezha For ESP32 Board | 1 个 | 运行程序并显示读数和等级 |
-| Planet X 紫外线传感器 | 1 个；是否随套装提供须确认 | 读取紫外线相对值 |
-| Nezha ESP32 电机 | 1 个；端口待核对 | 驱动机械指针 |
-| 积木结构件、刻度盘材料 | 按需 | 搭建监测塔和指针 |
-| 电脑及数据线 | 1 套 | 编写、下载和调试程序 |
+| 名称 | 图片 | 数量 | 用途 |
+| --- | --- | ---: | --- |
+| Nezha ESP32 主控盒 | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/images/nezha-for-esp32-board-101.png" alt="Nezha ESP32 主控盒" width="100"/> | 1 个 | 运行程序、读取数据并显示结果 |
+| 紫外线传感器 | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/sensor/planet-x-sensors/images/05021_01.png" alt="紫外线传感器" width="100"/> | 1 个 | 读取相对紫外线值 |
+| 行星智能积木马达 | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/building-blocks/microbit-space-science-kit/images/microbit-space-science-kit-introduction-05.png" alt="行星智能积木马达" width="100"/> | 1 个 | 驱动模型机构 |
+| RJ11 连接线 | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/images/nezha-for-esp32-board-104.gif" alt="RJ11 接线示意" width="100"/> | 按需 | 连接外接模块（图片为连接示意） |
+| 积木结构件 | — | 若干 | 搭建案例模型 |
 
-## 课程引入
+另需电脑和支持数据传输的 USB 数据线，用于编写和下载程序。
 
-比较树荫、建筑阴影和阳光直射处的紫外线变化。先让学生提出可验证的预测，再讨论如何把读数映射到指针等级；不根据模型读数给出个人防晒或安全结论。
+MicroBlocks 是一个图形化编程平台，可通过拖拽积木编写并运行程序；[访问临时平台](https://www.smartiot.space/microblocks)。
 
-## 学习探究
+紫外线传感器是否随套装提供，以及接口和积木兼容性，须按实物确认。
 
-1. 读数变化时，指针为什么可能来回摆动？
-2. 如何让三个教学等级的边界更稳定？
-3. 传感器所报的数值是否为 UVI？我们如何确认？
-4. 指针的安全行程如何通过结构和程序共同限制？
+刻度盘可使用自备材料制作。
 
 ## 搭建步骤
 
@@ -57,13 +54,23 @@ sidebar_position: 14
 接线前断电；测试前核对传感器端口、供电、电机接口及安全行程。外接 UV 传感器是否包含在套装内需按实物清单确认。
 
 
-![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-hardware-connections-case13.png)
+<img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-hardware-connections-case13.png" width="600"/>
 
 ## 软件准备
 
 参考 [Nezha For ESP32 Board 连接与编程说明](../nezha-for-esp32-board/index.md)，使用正式 MicroBlocks 平台和对应扩展。本案例使用的积木功能和模块资料见[案例 13 编程积木](./index.mdx#case-13-code)。
 
 ## 程序设计
+
+平滑紫外线相对读数并按课堂阈值分级；等级变化时将指针移至安全位置。
+
+查看[案例 13 编程积木](./index.mdx#case-13-code)；详细步骤见后文。
+
+## 案例演示
+
+展示三个相对等级及对应指针位置，并展示同一地点多次测量的记录。
+
+## 详细程序设计
 
 ### 启动初始化
 
@@ -103,9 +110,26 @@ sidebar_position: 14
 3. 在等级边界附近缓慢改变读数，确认指针不会频繁来回摆动。
 4. 检查电机不越过机械限位，停止时无持续动作。
 
-## 案例演示
+## 教学参考
 
-展示三个相对等级及对应指针位置，并展示同一地点多次测量的记录。
+以下内容可用于课堂引导、讨论和延伸学习。
+
+## 详细教学目标
+
+1. 采集并平滑相对紫外线读数。
+2. 根据课堂阈值分级，并将等级映射到机械指针。
+3. 比较不同地点的读数，说明模型的局限。
+
+## 课程引入
+
+比较树荫、建筑阴影和阳光直射处的紫外线变化。先让学生提出可验证的预测，再讨论如何把读数映射到指针等级；不根据模型读数给出个人防晒或安全结论。
+
+## 学习探究
+
+1. 读数变化时，指针为什么可能来回摆动？
+2. 如何让三个教学等级的边界更稳定？
+3. 传感器所报的数值是否为 UVI？我们如何确认？
+4. 指针的安全行程如何通过结构和程序共同限制？
 
 ## 总结分享
 

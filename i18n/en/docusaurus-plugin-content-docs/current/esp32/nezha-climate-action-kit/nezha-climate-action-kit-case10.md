@@ -8,60 +8,36 @@ sidebar_position: 11
 
 ## Project Introduction
 
-Urban bus stops are important facilities for green travel, but hot or very sunny conditions can make waiting uncomfortable. This project integrates temperature sensing, light sensing, automatic cooling, automatic shading, and RFID low-carbon travel check-ins into a building-block bus stop model.
-
-Students use **Nezha ESP32** to read the temperature and humidity sensor and onboard light sensor. The fan starts automatically when temperature reaches the set value, and a motor extends the shade when light reaches its set value. Passengers can also use RFID cards to simulate bus card check-ins. The system counts simulated travel check-ins and displays temperature, light readings, and the total count on the controller's screen. A card scan records classroom participation; it does not measure travel distance or carbon savings.
-
-This project combines environmental sensing, conditional logic, variable-based counting, and mechanical structures, encouraging students to consider how technology can improve urban public spaces and support low-carbon travel.
+Build a smart bus stop that controls a fan and shade using temperature and light, and records simulated RFID check-ins. Check-ins do not measure actual carbon savings.
 
 <!-- Image placeholder: finished Smart Low-Carbon Bus Stop model -->
 <!-- Suggested filename: ./images/smart-low-carbon-bus-stop.png -->
 
-## Materials and Preparation
-
-| Item | Quantity | Purpose |
-| --- | ---: | --- |
-| Climate Action Kit | 1 set | Build the Smart Low-Carbon Bus Stop model |
-| Nezha ESP32 | 1 | Run the program, read data, and display information |
-| Temperature and humidity sensor | 1 | Measure ambient temperature |
-| Fan module | 1 | Simulate ventilation and cooling in hot conditions |
-| Smart motor | 1 | Drive the movable shade |
-| RFID sensor and RFID cards | 1 set | Record simulated bus travel check-ins |
-| RJ11 cables | As needed | Connect sensors and actuators |
-| Computer and data cable | 1 set | Write, download, and debug the program |
-
-<!-- Image placeholder: preparation / kit and main modules -->
-<!-- Suggested filename: ./images/smart-low-carbon-bus-stop-materials.png -->
-
 ## Learning Objectives
 
-**Coordinated control:** several functions work in one model. Check that the fan, shade, card reader, and display can all respond while the program runs.
-
-After completing this project, students will be able to:
+In this project, you will:
 
 1. Understand how heat and intense sunlight affect bus stop waiting conditions and how public transport relates to low-carbon travel.
 2. Read temperature, light, and RFID detection results and display the data on screen.
-3. Use “if…else…” conditions to control the fan and shade.
-4. Record RFID check-ins with a variable and understand initialization and incrementing.
-5. Adjust temperature and light thresholds based on test results and follow the engineering process of design, programming, testing, and improvement.
 
-## Lesson Starter
+## Materials and Preparation
 
-On hot summer days, people waiting at bus stops may experience direct sunlight and high temperatures. Would waiting be more comfortable if a bus stop could sense its surroundings and automatically start a fan or extend a shade? Could recording low-carbon trips with card check-ins also encourage more people to choose public transport?
+| Item | Image | Quantity | Purpose |
+| --- | --- | ---: | --- |
+| Nezha ESP32 controller | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/images/nezha-for-esp32-board-101.png" alt="Nezha ESP32 controller" width="100"/> | 1 | Run the program, read data and display results |
+| Temperature and humidity sensor | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/sensor/planet-x-sensors/images/05004_01.png" alt="Temperature and humidity sensor" width="100"/> | 1 | Measure temperature and humidity |
+| Fan module | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/sensor/planet-x-sensors/images/05014_01.png" alt="Fan module" width="100"/> | 1 | Simulate airflow |
+| Planet X smart brick motor | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/building-blocks/microbit-space-science-kit/images/microbit-space-science-kit-introduction-05.png" alt="Planet X smart brick motor" width="100"/> | 1 | Drive the model mechanism |
+| RFID sensor and compatible cards | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/sensor/planet-x-sensors/images/05047_01.png" alt="RFID sensor" width="100"/> | 1 set | Identify RFID cards |
+| RJ11 cables | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/images/nezha-for-esp32-board-104.gif" alt="RJ11 cable connection" width="100"/> | As needed | Connect external modules (image shows connection) |
+| Building blocks | — | As needed | Build the model |
 
-In this lesson, we will act as urban environment designers, build the Smart Low-Carbon Bus Stop, and test our design through real observations.
+Also prepare a computer and a USB data cable for programming and downloading.
 
-**Project connection:** Combine the fan from [Case 05](./nezha-climate-action-kit-case05.md), the shade from [Case 06](./nezha-climate-action-kit-case06.md), and the card-counting ideas from [Case 07](./nezha-climate-action-kit-case07.md). Test each function before combining them.
+MicroBlocks is a visual programming platform where you can build and run programs by dragging blocks; [open the temporary platform](https://www.smartiot.space/microblocks).
 
-## Explore and Discuss
-
-Before building, discuss the following questions in groups:
-
-1. Under what conditions should the bus stop start its fan?
-2. Should the shade extend based on temperature or light intensity? Why?
-3. Are light readings the same in different classrooms or at different times? How can a suitable threshold be chosen?
-4. How can repeated counting be prevented when the same RFID card remains in the scanning area?
-5. What data besides temperature and light could improve the waiting experience?
+<!-- Image placeholder: preparation / kit and main modules -->
+<!-- Suggested filename: ./images/smart-low-carbon-bus-stop-materials.png -->
 
 ## Build the Model
 
@@ -91,9 +67,28 @@ Turn off the power, then connect the modules as shown below:
 
 The RFID sensor uses the IIC interface. Align connectors correctly, and do not connect or disconnect modules while the device is powered on.
 
-![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-hardware-connections-case10.png)
+<img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-hardware-connections-case10.png" width="600"/>
 
 ## Program Design
+
+Control the fan from temperature and the shade from light, while counting new RFID card events.
+
+See [Case 10 programming blocks](./index.mdx#case-10-code); detailed steps follow below.
+
+## Project Demonstration
+
+When running, the Smart Low-Carbon Bus Stop responds automatically to environmental changes:
+
+- At or above 26°C, the fan starts to demonstrate ventilation in the waiting area.
+- At or above a relative light reading of 5000, the motor extends the shade.
+- Below the respective thresholds, the fan stops and the shade retracts.
+- A brief RFID scan increases the check-in count; a held card must not be counted again until it is removed.
+- The screen displays temperature, relative light reading, and the check-in count.
+
+<!-- Image placeholder: project in operation or animated demonstration -->
+<!-- Suggested filename: ./images/smart-low-carbon-bus-stop-demo.gif -->
+
+## Detailed Program Design
 
 See [Case 10 programming blocks](./index.mdx#case-10-code) for the block functions used in this project.
 
@@ -178,18 +173,39 @@ After completing the program, test it in the following order:
 
 If extension and retraction directions are reversed, swap the motor directions in the program or adjust the verified endpoints according to the model's actual zero position.
 
-## Project Demonstration
+## Teaching Notes
 
-When running, the Smart Low-Carbon Bus Stop responds automatically to environmental changes:
+Use the following material for classroom discussion and extension activities.
 
-- At or above 26°C, the fan starts to demonstrate ventilation in the waiting area.
-- At or above a relative light reading of 5000, the motor extends the shade.
-- Below the respective thresholds, the fan stops and the shade retracts.
-- A brief RFID scan increases the check-in count; a held card must not be counted again until it is removed.
-- The screen displays temperature, relative light reading, and the check-in count.
+## Detailed Learning Objectives
 
-<!-- Image placeholder: project in operation or animated demonstration -->
-<!-- Suggested filename: ./images/smart-low-carbon-bus-stop-demo.gif -->
+**Coordinated control:** several functions work in one model. Check that the fan, shade, card reader, and display can all respond while the program runs.
+
+After completing this project, students will be able to:
+
+1. Understand how heat and intense sunlight affect bus stop waiting conditions and how public transport relates to low-carbon travel.
+2. Read temperature, light, and RFID detection results and display the data on screen.
+3. Use “if…else…” conditions to control the fan and shade.
+4. Record RFID check-ins with a variable and understand initialization and incrementing.
+5. Adjust temperature and light thresholds based on test results and follow the engineering process of design, programming, testing, and improvement.
+
+## Lesson Starter
+
+On hot summer days, people waiting at bus stops may experience direct sunlight and high temperatures. Would waiting be more comfortable if a bus stop could sense its surroundings and automatically start a fan or extend a shade? Could recording low-carbon trips with card check-ins also encourage more people to choose public transport?
+
+In this lesson, we will act as urban environment designers, build the Smart Low-Carbon Bus Stop, and test our design through real observations.
+
+**Project connection:** Combine the fan from [Case 05](./nezha-climate-action-kit-case05.md), the shade from [Case 06](./nezha-climate-action-kit-case06.md), and the card-counting ideas from [Case 07](./nezha-climate-action-kit-case07.md). Test each function before combining them.
+
+## Explore and Discuss
+
+Before building, discuss the following questions in groups:
+
+1. Under what conditions should the bus stop start its fan?
+2. Should the shade extend based on temperature or light intensity? Why?
+3. Are light readings the same in different classrooms or at different times? How can a suitable threshold be chosen?
+4. How can repeated counting be prevented when the same RFID card remains in the scanning area?
+5. What data besides temperature and light could improve the waiting experience?
 
 ## Reflection and Sharing
 

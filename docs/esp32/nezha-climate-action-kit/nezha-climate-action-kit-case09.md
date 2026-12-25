@@ -8,48 +8,39 @@ sidebar_position: 10
 
 ## 案例简介
 
-天气变化前后，气压数据会怎样变化？本案例定时采集气压、温湿度和相对紫外线数据，并上传到 SmartIoT 平台形成曲线。学生在相同地点持续记录，结合实际天气观察，学习比较时间序列并提出有依据的解释。
+定时记录气压、温湿度和相对紫外线数据，并可上传到 SmartIoT 观察变化趋势。
 
 <!-- 图片占位符：城市天气趋势记录器成品图 -->
 <!-- 建议文件名：./images/weather-trend-recorder.png -->
 
-## 教学准备
-
-| 名称 | 数量 | 用途 |
-| --- | ---: | --- |
-| 温湿度及紫外线传感器 | 各 1 个 | 与气压一起记录温湿度和相对紫外线 |
-| 城市气候守护套装 | 1 套 | 搭建城市天气趋势记录器模型 |
-| Nezha For ESP32 Board | 1 个 | 运行程序、读取数据并显示信息 |
-| 套装气压传感器 | 按实际配置 | 完成本案例对应的检测、控制或联网任务 |
-| 兼容无线网络与 SmartIoT 配置 | 按实际配置 | 完成本案例对应的检测、控制或联网任务 |
-| RJ11 连接线 | 按实际需要 | 连接兼容的外接模块；纯板载功能无需外接 |
-| 电脑及数据线 | 1 套 | 编写、下载和调试程序 |
-
-<!-- 图片占位符：教学准备 / 套装与主要模块合照 -->
-<!-- 建议文件名：./images/weather-trend-recorder-materials.png -->
-
 ## 教学目标
 
-完成本案例后，学生能够：
+完成本案例后，你将能够：
 
 1. 读取气压数据并确认单位。
 2. 使用固定间隔建立连续记录。
-3. 比较趋势与天气现象，区分相关性与确定预测。
-4. 根据测试结果调整参数，经历“设计—编程—测试—改进”的工程实践过程。
 
-## 课程引入
+## 教学准备
 
-请学生记录今天的云量、降雨和风的情况，再提出问题：只看一条气压数据，能知道明天是否下雨吗？通过连续记录，让学生认识趋势比单点更有信息，，并结合其他天气信息进行讨论。
+| 名称 | 图片 | 数量 | 用途 |
+| --- | --- | ---: | --- |
+| Nezha ESP32 主控盒 | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/images/nezha-for-esp32-board-101.png" alt="Nezha ESP32 主控盒" width="100"/> | 1 个 | 运行程序、读取数据并显示结果 |
+| 温湿度传感器 | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/sensor/planet-x-sensors/images/05004_01.png" alt="温湿度传感器" width="100"/> | 1 个 | 测量环境温度和湿度 |
+| 紫外线传感器 | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/sensor/planet-x-sensors/images/05021_01.png" alt="紫外线传感器" width="100"/> | 1 个 | 读取相对紫外线值 |
+| 气压传感器 | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/sensor/planet-x-sensors/images/05022_01.png" alt="气压传感器" width="100"/> | 1 个 | 测量气压 |
+| RJ11 连接线 | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/images/nezha-for-esp32-board-104.gif" alt="RJ11 接线示意" width="100"/> | 按需 | 连接外接模块（图片为连接示意） |
+| 积木结构件 | — | 若干 | 搭建案例模型 |
 
-## 学习探究
+另需电脑和支持数据传输的 USB 数据线，用于编写和下载程序。
 
-在开始搭建前，可以分组讨论以下问题：
+MicroBlocks 是一个图形化编程平台，可通过拖拽积木编写并运行程序；[访问临时平台](https://www.smartiot.space/microblocks)。
 
-1. 为什么不同楼层或不同海拔的数据不能直接比较？
-2. 气压上升是否一定意味着晴天？
-3. 漏掉一段数据会影响哪些判断？
-4. 你会怎样记录测试条件，说明结果是否符合预期？
-5. 如果把模型应用到真实环境，还需要考虑哪些因素？
+上传数据还需兼容的无线网络及已配置的 SmartIoT 项目。
+
+紫外线传感器是否随套装提供，以及接口和积木兼容性，须按实物确认。
+
+<!-- 图片占位符：教学准备 / 套装与主要模块合照 -->
+<!-- 建议文件名：./images/weather-trend-recorder-materials.png -->
 
 ## 搭建步骤
 
@@ -76,9 +67,26 @@ sidebar_position: 10
 
 板载功能无需外接线。外接模块应按最终程序确认兼容接口；使用 IIC 模块时还应核对总线地址。接线时请对准接口方向，不要在设备通电时插拔模块。
 
-![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-hardware-connections-case09.png)
+<img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-hardware-connections-case09.png" width="600"/>
 
 ## 程序设计
+
+按设定间隔读取并记录气压、温湿度和紫外线；联网可用时上传同一组数据。
+
+查看[案例 09 编程积木](./index.mdx#case-09-code)；详细步骤见后文。
+
+## 案例演示
+
+程序运行后，城市天气趋势记录器可以呈现以下效果：
+
+- 本地显示与平台字段单位一致。
+- 曲线有连续时间信息；缺测不伪装为零。
+- 描述上升、下降或平稳，不给出确定天气结论。
+
+<!-- 图片占位符：案例运行效果图或演示动图 -->
+<!-- 建议文件名：./images/weather-trend-recorder-demo.gif -->
+
+## 详细程序设计
 
 本案例使用的积木功能见[案例 09 编程积木](./index.mdx#case-09-code)。
 
@@ -147,16 +155,32 @@ sidebar_position: 10
 
 如果出现“突然出现台阶变化”，核查位置、高度、供电和数据处理是否改变。
 
-## 案例演示
+## 教学参考
 
-程序运行后，城市天气趋势记录器可以呈现以下效果：
+以下内容可用于课堂引导、讨论和延伸学习。
 
-- 本地显示与平台字段单位一致。
-- 曲线有连续时间信息；缺测不伪装为零。
-- 描述上升、下降或平稳，不给出确定天气结论。
+## 详细教学目标
 
-<!-- 图片占位符：案例运行效果图或演示动图 -->
-<!-- 建议文件名：./images/weather-trend-recorder-demo.gif -->
+完成本案例后，学生能够：
+
+1. 读取气压数据并确认单位。
+2. 使用固定间隔建立连续记录。
+3. 比较趋势与天气现象，区分相关性与确定预测。
+4. 根据测试结果调整参数，经历“设计—编程—测试—改进”的工程实践过程。
+
+## 课程引入
+
+请学生记录今天的云量、降雨和风的情况，再提出问题：只看一条气压数据，能知道明天是否下雨吗？通过连续记录，让学生认识趋势比单点更有信息，，并结合其他天气信息进行讨论。
+
+## 学习探究
+
+在开始搭建前，可以分组讨论以下问题：
+
+1. 为什么不同楼层或不同海拔的数据不能直接比较？
+2. 气压上升是否一定意味着晴天？
+3. 漏掉一段数据会影响哪些判断？
+4. 你会怎样记录测试条件，说明结果是否符合预期？
+5. 如果把模型应用到真实环境，还需要考虑哪些因素？
 
 ## 总结分享
 

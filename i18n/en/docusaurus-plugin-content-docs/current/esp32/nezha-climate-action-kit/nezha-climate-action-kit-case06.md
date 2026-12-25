@@ -8,54 +8,33 @@ sidebar_position: 7
 
 ## Project Introduction
 
-Can a shade in a public rest area extend automatically as light conditions change? This project uses the onboard light sensor of **Nezha ESP32** to detect ambient brightness and controls a motor to extend or retract a shade. Students combine sensor-based decisions with mechanical movement to explore the design of an automatic shading model.
-
-Students build, program, and test a model, then use their observations and recorded data to explain how it works. The project connects classroom science with engineering design and invites students to suggest improvements for their school or community.
+Use the onboard light sensor and a motor to extend or retract a shade as light changes.
 
 <!-- Image placeholder: finished Smart Shade Station model -->
 <!-- Suggested filename: ./images/smart-shading-station.png -->
 
-## Materials and Preparation
-
-| Item | Quantity | Purpose |
-| --- | ---: | --- |
-| Climate Action Kit | 1 set | Build the Smart Shade Station model |
-| Nezha ESP32 | 1 | Run the program, read data, and display information |
-| Supplied motor and shade mechanism | As required by the build | Extend and retract the shade |
-| RJ11 cables | As needed | Connect compatible external modules; onboard-only functions require no external connections |
-| Computer and data cable | 1 set | Write, download, and debug the program |
-
-<!-- Image placeholder: preparation / kit and main modules -->
-<!-- Suggested filename: ./images/smart-shading-station-materials.png -->
-
 ## Learning Objectives
 
-**Target state:** what you want the shade to do—extend or retract. The program compares this with its current state before moving the motor.
-
-After completing this project, students will be able to:
+In this project, you will:
 
 1. Set extension and retraction conditions using relative light readings.
 2. Identify the motor type and its corresponding control method.
-3. Adjust mechanical travel so the shade moves within a safe range.
-4. Use test results to improve the design through a cycle of designing, programming, testing, and improving.
 
-## Lesson Starter
+## Materials and Preparation
 
-Ask students to observe shading at bus stops or windows and discuss when fixed or adjustable shades are useful. Set the task of designing a model that adjusts its shade as light conditions change.
+| Item | Image | Quantity | Purpose |
+| --- | --- | ---: | --- |
+| Nezha ESP32 controller | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/images/nezha-for-esp32-board-101.png" alt="Nezha ESP32 controller" width="100"/> | 1 | Run the program, read data and display results |
+| Planet X smart brick motor | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/building-blocks/microbit-space-science-kit/images/microbit-space-science-kit-introduction-05.png" alt="Planet X smart brick motor" width="100"/> | 1 | Drive the model mechanism |
+| RJ11 cables | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/images/nezha-for-esp32-board-104.gif" alt="RJ11 cable connection" width="100"/> | As needed | Connect external modules (image shows connection) |
+| Building blocks | — | As needed | Build the model |
 
-In this lesson, we will act as urban environment designers, build the Smart Shade Station, and test our design through real observations.
+Also prepare a computer and a USB data cable for programming and downloading.
 
-**Project connection:** Reuse the light measurements from [Case 01](./nezha-climate-action-kit-case01.md) and the input–decision–action pattern from [Case 05](./nezha-climate-action-kit-case05.md). This shade becomes part of [the bus stop project](./nezha-climate-action-kit-case10.md).
+MicroBlocks is a visual programming platform where you can build and run programs by dragging blocks; [open the temporary platform](https://www.smartiot.space/microblocks).
 
-## Explore and Discuss
-
-Before building, discuss the following questions in groups:
-
-1. Will the extended shade cover the light sensor?
-2. Can an ordinary DC motor be controlled directly with an angle block?
-3. Why check mechanical travel manually before powering on?
-4. What conditions and results will you record to check whether your design works as expected?
-5. What else would need to be tested before a design like this could be used outside the classroom?
+<!-- Image placeholder: preparation / kit and main modules -->
+<!-- Suggested filename: ./images/smart-shading-station-materials.png -->
 
 ## Build the Model
 
@@ -81,9 +60,26 @@ Turn off the power, then connect the modules as shown below:
 
 Onboard functions require no external wiring. For external modules, confirm compatible ports against the final program; for IIC modules, also check the bus addresses. Align connectors correctly, and do not connect or disconnect modules while the device is powered on.
 
-![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-hardware-connections-case06.png)
+<img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-hardware-connections-case06.png" width="600"/>
 
 ## Program Design
+
+Read light and determine the target shade state; move the motor to a safe position only when the state changes.
+
+See [Case 06 programming blocks](./index.mdx#case-06-code); detailed steps follow below.
+
+## Project Demonstration
+
+When the program runs, the Smart Shade Station can demonstrate the following results:
+
+- The shade extends in bright conditions and retracts in dim conditions according to the chosen threshold.
+- With steady light, the motor stops at the intended position instead of repeatedly pushing against the endpoint.
+- The shade moves smoothly without covering its own light sensor and causing repeated opening and closing.
+
+<!-- Image placeholder: project in operation or animated demonstration -->
+<!-- Suggested filename: ./images/smart-shading-station-demo.gif -->
+
+## Detailed Program Design
 
 See [Case 06 programming blocks](./index.mdx#case-06-code) for the block functions used in this project.
 
@@ -157,16 +153,38 @@ If the motor moves in the wrong direction, check its mounting direction and adju
 
 If the shade repeatedly opens and closes near the threshold, check self-shading and add hysteresis or a sustained-condition check.
 
-## Project Demonstration
+## Teaching Notes
 
-When the program runs, the Smart Shade Station can demonstrate the following results:
+Use the following material for classroom discussion and extension activities.
 
-- The shade extends in bright conditions and retracts in dim conditions according to the chosen threshold.
-- With steady light, the motor stops at the intended position instead of repeatedly pushing against the endpoint.
-- The shade moves smoothly without covering its own light sensor and causing repeated opening and closing.
+## Detailed Learning Objectives
 
-<!-- Image placeholder: project in operation or animated demonstration -->
-<!-- Suggested filename: ./images/smart-shading-station-demo.gif -->
+**Target state:** what you want the shade to do—extend or retract. The program compares this with its current state before moving the motor.
+
+After completing this project, students will be able to:
+
+1. Set extension and retraction conditions using relative light readings.
+2. Identify the motor type and its corresponding control method.
+3. Adjust mechanical travel so the shade moves within a safe range.
+4. Use test results to improve the design through a cycle of designing, programming, testing, and improving.
+
+## Lesson Starter
+
+Ask students to observe shading at bus stops or windows and discuss when fixed or adjustable shades are useful. Set the task of designing a model that adjusts its shade as light conditions change.
+
+In this lesson, we will act as urban environment designers, build the Smart Shade Station, and test our design through real observations.
+
+**Project connection:** Reuse the light measurements from [Case 01](./nezha-climate-action-kit-case01.md) and the input–decision–action pattern from [Case 05](./nezha-climate-action-kit-case05.md). This shade becomes part of [the bus stop project](./nezha-climate-action-kit-case10.md).
+
+## Explore and Discuss
+
+Before building, discuss the following questions in groups:
+
+1. Will the extended shade cover the light sensor?
+2. Can an ordinary DC motor be controlled directly with an angle block?
+3. Why check mechanical travel manually before powering on?
+4. What conditions and results will you record to check whether your design works as expected?
+5. What else would need to be tested before a design like this could be used outside the classroom?
 
 ## Reflection and Sharing
 

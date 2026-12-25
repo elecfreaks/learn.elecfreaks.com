@@ -9,35 +9,27 @@ sidebar_position: 13
 
 ## Introduction
 
-How can street lighting meet changing needs while avoiding unnecessary high-brightness operation? This project uses the onboard light sensor and RFID cards to control simulated streetlight states. Suggested duration: 45–60 minutes.
-
-## Lesson Starter
-
-Discuss why streetlights do not need to remain in the same state throughout the day. Have students describe a rule—off in daylight, basic lighting at night, and temporary brighter lighting after a card event—before building the model. The brick lamp post itself has no electronic light.
-
-## Explore and Discuss
-
-1. Could changing light readings near a threshold make the state switch repeatedly?
-2. How can the program detect one card presentation rather than a card held in place?
-3. If RGB brightness adjustment is unavailable, how can the model show two lighting states?
-4. Which tests demonstrate that the temporary state ends on time?
+Use the onboard light sensor and an RFID card to change simulated streetlight states. Suggested duration: 45–60 minutes.
 
 ## Learning Objectives
 
+In this project, you will:
+
 1. Use relative light readings to distinguish bright and dark conditions.
 2. Define relationships between day/night state, card events, and lighting.
-3. Use a timer and state variables to prevent repeated triggers while a card is held.
-4. Compare lighting strategies and state the assumptions behind an energy estimate.
 
 ## Materials
 
-| Item | Quantity | Purpose |
-| --- | ---: | --- |
-| Climate Action Kit | 1 set | Build the streetlight model |
-| Nezha For ESP32 Board | 1 | Read onboard light, run logic, and display status |
-| RFID sensor and compatible cards | 1 set | Trigger temporary nighttime lighting |
-| Building blocks | As needed | Build the road, lamp post, card area, and controller |
-| Computer and data cable | 1 set | Write, download, and debug the program |
+| Item | Image | Quantity | Purpose |
+| --- | --- | ---: | --- |
+| Nezha ESP32 controller | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/images/nezha-for-esp32-board-101.png" alt="Nezha ESP32 controller" width="100"/> | 1 | Run the program, read data and display results |
+| RFID sensor and compatible cards | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/sensor/planet-x-sensors/images/05047_01.png" alt="RFID sensor" width="100"/> | 1 set | Identify RFID cards |
+| RJ11 cables | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/images/nezha-for-esp32-board-104.gif" alt="RJ11 cable connection" width="100"/> | As needed | Connect external modules (image shows connection) |
+| Building blocks | — | As needed | Build the model |
+
+Also prepare a computer and a USB data cable for programming and downloading.
+
+MicroBlocks is a visual programming platform where you can build and run programs by dragging blocks; [open the temporary platform](https://www.smartiot.space/microblocks).
 
 ## Build the Model
 
@@ -52,12 +44,23 @@ Build a road base, sidewalk, lamp frame, card area and controller station. The o
 
 Disconnect power before wiring. Confirm the actual port, supply, library and safe motor range before testing.
 
-![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-hardware-connections-case12.png)
+<img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-hardware-connections-case12.png" width="600"/>
+
 ## Software Setup
 
 Follow the [Nezha For ESP32 Board setup](../nezha-for-esp32-board/index.md) for the current official MicroBlocks connection and library instructions.
 
 ## Programming
+
+Switch simulated lighting between day and night states; a new card event temporarily enhances lighting at night.
+
+See [Case 12 programming blocks](./index.mdx#case-12-code); detailed steps follow below.
+
+## Project Demonstration
+
+Demonstrate daylight off, nighttime basic lighting, card-triggered brighter lighting, and timeout recovery. Explain that RGB colors or screen labels simulate lighting levels; they do not measure energy use.
+
+## Detailed Program Design
 
 Read relative light and use two adjustable thresholds with hysteresis for day/night. Day takes priority: turn lighting off and clear the timer. At night use a low state; a new card event after removal starts high state and a deadline. Use non-blocking timing to return to low; a card left in place must not refresh the timer. If RGB brightness control is unavailable, distinguish low and high with colors or the screen. Display state and remaining time.
 
@@ -86,9 +89,27 @@ See [Case 12 programming blocks](./index.mdx#case-12-code) for the block functio
 
 Check the following behavior: Check off in bright light, low in darkness, high on a new card, no refresh while held, timeout to low, and immediate off when bright again.
 
-## Project Demonstration
+## Teaching Notes
 
-Demonstrate daylight off, nighttime basic lighting, card-triggered brighter lighting, and timeout recovery. Explain that RGB colors or screen labels simulate lighting levels; they do not measure energy use.
+Use the following material for classroom discussion and extension activities.
+
+## Detailed Learning Objectives
+
+1. Use relative light readings to distinguish bright and dark conditions.
+2. Define relationships between day/night state, card events, and lighting.
+3. Use a timer and state variables to prevent repeated triggers while a card is held.
+4. Compare lighting strategies and state the assumptions behind an energy estimate.
+
+## Lesson Starter
+
+Discuss why streetlights do not need to remain in the same state throughout the day. Have students describe a rule—off in daylight, basic lighting at night, and temporary brighter lighting after a card event—before building the model. The brick lamp post itself has no electronic light.
+
+## Explore and Discuss
+
+1. Could changing light readings near a threshold make the state switch repeatedly?
+2. How can the program detect one card presentation rather than a card held in place?
+3. If RGB brightness adjustment is unavailable, how can the model show two lighting states?
+4. Which tests demonstrate that the temporary state ends on time?
 
 ## Reflection and Sharing
 

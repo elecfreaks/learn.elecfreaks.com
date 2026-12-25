@@ -9,7 +9,7 @@ slug: /microbit/planetx-series/sensors/ai-lens-pro/quick-start
 
 Get started with AI Lens Pro!
 
-<video src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/i18n/en/docusaurus-plugin-content-docs/current/microbit/sensor/planet-x-sensors/ai-lens-pro/vedio/ai-lens-pro-first-use-en.mp4" controls width="100%"></video>
+<video src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/i18n/en/docusaurus-plugin-content-docs/current/microbit/sensor/planet-x-sensors/ai-lens-pro/vedio/ai-lens-pro-first-use-en.mp4" controls width="50%"></video>
 
 
 ## **Instructions**

@@ -8,36 +8,31 @@ sidebar_position: 16
 
 ## 案例简介
 
-收集的雨水可以怎样合理分配？本案例根据水位和 RFID 卡片模拟非饮用水申请，并用机械指针展示分配结果。建议用时 90–120 分钟。
+根据水位和 RFID 卡片模拟非饮用水申请，用机械指针展示分配结果。建议用时 90–120 分钟。
 
 ## 教学目标
 
+完成本案例后，你将能够：
+
 1. 根据水位和卡片类型判断用水申请。
 2. 使用变量管理虚拟预算和申请次数，避免重复扣减。
-3. 解释模拟分配与实际用水量之间的区别。
 
 ## 教学准备
 
-| 名称 | 数量 | 用途 |
-| --- | ---: | --- |
-| 城市气候守护套装 | 1 套 | 搭建雨水回收站模型 |
-| Nezha For ESP32 Board | 1 个 | 读取水位和卡片信息并显示结果 |
-| 水位传感器 | 1 个 | 读取水位相对变化 |
-| RFID 传感器与不同卡片 | 1 套 | 模拟用水申请 |
-| Nezha ESP32 电机 | 1 个；接口待确认 | 驱动分配指针 |
-| 容器和清水 | 课堂另备 | 仅在传感器允许接触水且做好隔离时使用 |
-| 积木结构件、电脑及数据线 | 按需 | 搭建与编程 |
+| 名称 | 图片 | 数量 | 用途 |
+| --- | --- | ---: | --- |
+| Nezha ESP32 主控盒 | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/images/nezha-for-esp32-board-101.png" alt="Nezha ESP32 主控盒" width="100"/> | 1 个 | 运行程序、读取数据并显示结果 |
+| 水位传感器 | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/sensor/planet-x-sensors/images/05023_01.png" alt="水位传感器" width="100"/> | 1 个 | 检测水位变化 |
+| RFID 传感器与不同的兼容卡片 | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/sensor/planet-x-sensors/images/05047_01.png" alt="RFID 传感器" width="100"/> | 1 套 | 识别 RFID 卡片 |
+| 行星智能积木马达 | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/building-blocks/microbit-space-science-kit/images/microbit-space-science-kit-introduction-05.png" alt="行星智能积木马达" width="100"/> | 1 个 | 驱动模型机构 |
+| RJ11 连接线 | <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/images/nezha-for-esp32-board-104.gif" alt="RJ11 接线示意" width="100"/> | 按需 | 连接外接模块（图片为连接示意） |
+| 积木结构件 | — | 若干 | 搭建案例模型 |
 
-## 课程引入
+另需电脑和支持数据传输的 USB 数据线，用于编写和下载程序。
 
-讨论雨水回收后如何在绿化和道路清洁等非饮用用途间分配。让学生制定水位状态与申请规则，并说明为什么实际读数和课堂虚拟预算要分别记录。
+MicroBlocks 是一个图形化编程平台，可通过拖拽积木编写并运行程序；[访问临时平台](https://www.smartiot.space/microblocks)。
 
-## 学习探究
-
-1. 水位传感器读数能否直接表示储水体积？
-2. 低、正常、充足和过高水位分别允许哪些模拟任务？
-3. 如何区分一次刷卡和持续放卡？
-4. 当虚拟预算不足时，程序应该如何反馈？
+水位实验另需浅水容器、少量清水和干燥垫；保持主控、电源及接口远离水。
 
 ## 搭建步骤
 
@@ -55,13 +50,23 @@ sidebar_position: 16
 接线前断电；测试前确认实际端口、供电、积木库和电机安全行程。
 
 
-![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-hardware-connections-case15.png)
+<img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-hardware-connections-case15.png" width="600"/>
 
 ## 软件准备
 
 参考 [Nezha For ESP32 Board 连接与编程说明](../nezha-for-esp32-board/index.md)，使用当前官方 MicroBlocks 连接及库导入流程。
 
 ## 程序设计
+
+读取水位并识别 RFID 申请，按水位和虚拟预算决定是否分配，再用指针显示结果。
+
+查看[案例 15 编程积木](./index.mdx#case-15-code)；详细步骤见后文。
+
+## 案例演示
+
+用不同水位状态和卡片依次演示申请判断、预算变化和指针反馈。明确说明实际水位值不等同真实储水体积，预算是程序中的课堂模拟变量。
+
+## 详细程序设计
 
 ### 启动初始化
 
@@ -106,9 +111,26 @@ sidebar_position: 16
 4. 指针指向正确任务并回到安全起始位置。
 5. 如使用真实水，检查仅传感器允许接触水的部分入水，其他电子设备保持干燥。
 
-## 案例演示
+## 教学参考
 
-用不同水位状态和卡片依次演示申请判断、预算变化和指针反馈。明确说明实际水位值不等同真实储水体积，预算是程序中的课堂模拟变量。
+以下内容可用于课堂引导、讨论和延伸学习。
+
+## 详细教学目标
+
+1. 根据水位和卡片类型判断用水申请。
+2. 使用变量管理虚拟预算和申请次数，避免重复扣减。
+3. 解释模拟分配与实际用水量之间的区别。
+
+## 课程引入
+
+讨论雨水回收后如何在绿化和道路清洁等非饮用用途间分配。让学生制定水位状态与申请规则，并说明为什么实际读数和课堂虚拟预算要分别记录。
+
+## 学习探究
+
+1. 水位传感器读数能否直接表示储水体积？
+2. 低、正常、充足和过高水位分别允许哪些模拟任务？
+3. 如何区分一次刷卡和持续放卡？
+4. 当虚拟预算不足时，程序应该如何反馈？
 
 ## 总结分享
 

@@ -13,20 +13,15 @@ A robot that follows a track without a remote control
 
 ## Introduction
 
-Have you ever seen a robot follow a track without a remote control? It can look at the path ahead and adjust its direction as it moves.
-
-In this project, we will mount **AI Lens Pro** on a **Cutebot** robot car. AI Lens Pro detects a black line on the ground and reports its lateral offset and tilt angle. Cutebot changes its left and right wheel speeds to follow the line.
-
-You will build two programs: a beginner version that checks the line direction and an advanced version that uses both offset and angle to calculate a steering value.
+Use AI Lens Pro to observe a black line and explore differential steering with Cutebot. Keep the car fixed or its wheels raised until line-loss stopping and emergency power-off have been verified.
 
 <!-- Image placeholder: AI Lens Pro mounted on Cutebot on a line-following track -->
+![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/sensor/planet-x-sensors/ai-lens-pro/ai-lens-pro-linefollowing-01.gif)
 
 ## Learning Objectives
 
 1. Learn how AI Lens Pro detects a black line.
 2. Read the line's lateral offset and tilt angle, and identify its direction.
-3. Use conditions and different wheel speeds to steer Cutebot.
-4. Adjust a steering value to improve line-following performance.
 
 ## Materials
 
@@ -36,6 +31,10 @@ You will build two programs: a beginner version that checks the line direction a
 | Cutebot robot car with micro:bit | 1 | <!-- Image placeholder: Cutebot --> |
 | IIC cable | 1 | <!-- Image placeholder: IIC cable --> |
 | Black-line track | 1 | <!-- Image placeholder: track --> |
+
+## Build the Model
+
+Mount AI Lens Pro at the front of Cutebot, aimed at a black line on a light-colored surface.
 
 ## Hardware Connection
 
@@ -63,7 +62,25 @@ This project uses **Microsoft MakeCode** for block-based programming.
 
 <!-- Image placeholder: adding the planetX-AI extension -->
 
+## Program Overview
+
+The beginner version steers from line direction; the advanced version also uses offset and angle. Line-loss stopping still requires device testing.
+
+See the detailed steps below.
+
+**Before testing:** The reference programs and line-loss stopping have not been verified. Keep the car fixed or the wheels raised until safe stopping and emergency power-off are tested.
+
+## Demonstration
+
+The intended result is for Cutebot to adjust its direction along the black line. The demonstration image does not verify line-loss stopping.
+
+[See the demonstration image above](#introduction).
+<!-- Video placeholder: beginner line-following demo -->
+<!-- Video placeholder: advanced line-following demo -->
+
 ## Program 1: Beginner — Follow the Line by Direction
+
+**Before testing:** The reference programs and line-loss stopping have not been verified. Keep the car fixed or the wheels raised until safe stopping and emergency power-off are tested.
 
 ### How It Works
 
@@ -105,6 +122,8 @@ Forever:
 **Note:** This beginner program only checks the line angle. If a straight line appears far from the image center, the car may not correct its position in time.
 
 ## Program 2: Advanced — Follow the Line with a Steering Value
+
+**Before testing:** The reference programs and line-loss stopping have not been verified. Keep the car fixed or the wheels raised until safe stopping and emergency power-off are tested.
 
 ### How It Works
 
@@ -177,21 +196,24 @@ Forever:
 
 ## Download the Program
 
-1. Connect the micro:bit on Cutebot to your computer with a USB cable.
-2. Select **Download** in MakeCode and transfer the program to the micro:bit.
-3. Place Cutebot on the track, turn it on, and observe how it moves.
+1. Prepare and verify the program, line-loss stopping and emergency power-off before downloading it to micro:bit.
+2. Raise the wheels and check the response to line-position changes; disconnect power if anything is wrong.
+3. Test slowly in a closed area only after the stopping measures have been verified.
 
 <!-- Image placeholder: connecting the micro:bit and downloading the program -->
 <!-- Program link placeholder: beginner MakeCode share link -->
 <!-- Program link placeholder: advanced MakeCode share link -->
 
-## Demonstration
+## Teaching Notes
 
-Place Cutebot on the black-line track and start the program. Watch how it changes direction to follow the line.
+Use the following sections for classroom activities, discussion and further exploration.
 
-![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/sensor/planet-x-sensors/ai-lens-pro/ai-lens-pro-linefollowing-01.gif)
-<!-- Video placeholder: beginner line-following demo -->
-<!-- Video placeholder: advanced line-following demo -->
+## Detailed Learning Objectives
+
+1. Learn how AI Lens Pro detects a black line.
+2. Read the line's lateral offset and tilt angle, and identify its direction.
+3. Use conditions and different wheel speeds to steer Cutebot.
+4. Adjust a steering value to improve line-following performance.
 
 ## Learning Connections
 

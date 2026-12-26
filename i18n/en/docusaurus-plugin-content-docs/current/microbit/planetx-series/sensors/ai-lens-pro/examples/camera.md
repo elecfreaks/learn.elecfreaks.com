@@ -11,18 +11,15 @@ Use one camera to record how an object looks under different conditions
 
 ## Introduction
 
-How does the same model look close up, farther away, in bright light, or in shadow? In this project, use the AI Lens Pro camera to take a set of observation photos of one object, then compare them in the photo album.
-
-The diary also prepares you for AI learning: first understand how images change, then consider why a recognition system needs samples from different angles and environments.
+Photograph the same object at different distances, angles and lighting levels, then compare the images.
 
 <!-- Image placeholder: observation setup and photo comparisons -->
+![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/sensor/planet-x-sensors/ai-lens-pro/ai-lens-pro-camera-01.gif)
 
 ## Learning Objectives
 
 1. Learn to frame a subject, take a photo, and save it.
 2. Keep conditions consistent and change one factor at a time.
-3. Observe how distance, angle, and lighting affect an image.
-4. Organize experimental results with photos and a record sheet.
 
 ## Materials
 
@@ -33,6 +30,10 @@ The diary also prepares you for AI learning: first understand how images change,
 | Camera stand, background paper, and ruler | 1 set | <!-- Image placeholder: observation station --> |
 | Observation record sheet | 1 | <!-- Image placeholder: record sheet --> |
 | Supported storage media | As required for saving | <!-- Image placeholder: storage media --> |
+
+## Build the Model
+
+Secure AI Lens Pro on a stand and set up the background and object.
 
 ## Hardware Connection
 
@@ -48,6 +49,20 @@ The diary also prepares you for AI learning: first understand how images change,
 Power on AI Lens Pro and open **Camera** from the main menu. This project uses the device's camera and photo album functions; MakeCode is not required.
 
 Use the capture controls, button assignments, and save messages shown by your firmware. Take a test photo and confirm that it appears in the album before starting the observation record.
+
+## Activity Overview
+
+Choose one object and take a reference photo. Then change distance, angle, and lighting separately. Record the conditions for every photo so you can compare them later.
+
+See the detailed steps below.
+
+## Demonstration
+
+Create a set of images of the same object. Compare changes in apparent size with distance, changes in outline with angle, and changes in detail with lighting.
+
+[See the demonstration image above](#introduction).
+
+<!-- Video placeholder: framing, capturing, saving, and checking the album -->
 
 ## Example Activity: Create a Set of Observation Photos
 
@@ -82,13 +97,16 @@ Choose one object and take a reference photo. Then change distance, angle, and l
 2. Record the photo order, shooting conditions, and observations on your sheet.
 3. To export files, see [Remote File Management](./remote-file-management.md) and use the file access options available on your device.
 
-## Demonstration
+## Teaching Notes
 
-Create a set of images of the same object. Compare changes in apparent size with distance, changes in outline with angle, and changes in detail with lighting.
+Use the following sections for classroom activities, discussion and further exploration.
 
-![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/sensor/planet-x-sensors/ai-lens-pro/ai-lens-pro-camera-01.gif)
+## Detailed Learning Objectives
 
-<!-- Video placeholder: framing, capturing, saving, and checking the album -->
+1. Learn to frame a subject, take a photo, and save it.
+2. Keep conditions consistent and change one factor at a time.
+3. Observe how distance, angle, and lighting affect an image.
+4. Organize experimental results with photos and a record sheet.
 
 ## Learning Connections
 

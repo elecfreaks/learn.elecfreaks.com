@@ -13,18 +13,15 @@ Keep a face near the center of the image by moving the camera
 
 ## Introduction
 
-How would a video call change if the camera could turn to follow you? Use AI Lens Pro to detect a face and read its center coordinates, then use two motors to adjust the mount's horizontal and vertical directions.
-
-When the face moves away from the image center, the mount turns toward it. It stops inside the center range, and both motors stop when no face is detected. This project tracks face position without learning a person's name first.
+Use AI Lens Pro face coordinates to explore two-axis camera tracking. Verify the program, stopping logic and travel limits before automatic movement; participation on camera must be voluntary.
 
 <!-- Image placeholder: completed face-tracking pan-tilt camera -->
+![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/sensor/planet-x-sensors/ai-lens-pro/ai-lens-pro-facedetection-01.gif)
 
 ## Learning Objectives
 
 1. Distinguish face detection from identifying a learned face.
 2. Read a face's center X and Y coordinates.
-3. Control two axes with a center range and stepped speeds.
-4. Define stop conditions for target loss and mechanical travel limits.
 
 ## Materials
 
@@ -35,6 +32,10 @@ When the face moves away from the image center, the mount turns toward it. It st
 | PlanetX Smart Brick Motor | 2 | <!-- Image placeholder: smart motors --> |
 | Two-axis mount and base | 1 set | <!-- Image placeholder: pan-tilt mechanism --> |
 | IIC and motor cables | As required | <!-- Image placeholder: cables --> |
+
+## Build the Model
+
+Assemble a two-axis mount and base, and secure the camera where both axes can move freely.
 
 ## Hardware Connection
 
@@ -59,7 +60,25 @@ This project uses **Microsoft MakeCode** for block-based programming.
 
 <!-- Image placeholder: face recognition and Nezha Pro motor categories -->
 
+## Program Overview
+
+Calculate horizontal error **Ex = X - Cx** and vertical error **Ey = Y - Cy**. Use higher speeds for larger errors, lower speeds near the center, and stop within the center range. Capture only one frame per loop so both axes use the same face position.
+
+See the detailed steps below.
+
+**Before testing:** The reference program and physical travel limits have not been verified. Keep the motors stopped until safe limits, stopping and emergency power-off are tested.
+
+## Demonstration
+
+The intended result is for the mount to bring a moving face near the center and stop on target loss or at a travel limit. The demonstration image does not verify the stopping logic.
+
+[See the demonstration image above](#introduction).
+
+<!-- Video placeholder: two-axis tracking, target loss, and travel limits -->
+
 ## Example Program: Two-Axis Tracking with Stepped Speeds
+
+**Before testing:** The reference program and physical travel limits have not been verified. Keep the motors stopped until safe limits, stopping and emergency power-off are tested.
 
 ### How It Works
 
@@ -115,17 +134,20 @@ Forever
 
 ## Download the Program
 
-1. Connect micro:bit with a USB data cable and download from MakeCode.
-2. Power on the camera, start the mount program, and place one face centrally to verify Cx and Cy.
-3. Move slowly left, right, up, and down. Leave the frame and confirm that both axes stop.
+1. Prepare and verify the complete program, travel limits and stopping method before downloading it to micro:bit.
+2. Keep the motors stopped while recording the center coordinates and how readings change in each direction.
+3. Under supervision, test one axis at low speed before both axes, then verify stopping on target loss and at travel limits.
 
-## Demonstration
+## Teaching Notes
 
-The mount adjusts horizontally and vertically to bring a moving face back near the center. The relevant motors stop when the face disappears or an axis reaches its travel limit.
+Use the following sections for classroom activities, discussion and further exploration.
 
-![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/sensor/planet-x-sensors/ai-lens-pro/ai-lens-pro-facedetection-01.gif)
+## Detailed Learning Objectives
 
-<!-- Video placeholder: two-axis tracking, target loss, and travel limits -->
+1. Distinguish face detection from identifying a learned face.
+2. Read a face's center X and Y coordinates.
+3. Control two axes with a center range and stepped speeds.
+4. Define stop conditions for target loss and mechanical travel limits.
 
 ## Learning Connections
 

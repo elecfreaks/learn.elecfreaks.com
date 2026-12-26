@@ -13,18 +13,15 @@ Let micro:bit respond to your expression with a pattern
 
 ## Introduction
 
-Smile at the camera and see a smile on micro:bit. Would you like to try another expression? This project uses AI Lens Pro to recognize facial expressions and displays different patterns on the micro:bit LED matrix for happy, sad, and other results.
-
-First match expressions to patterns, then add repeated confirmation to make the display more stable.
+Recognize facial expressions and display corresponding patterns on the micro:bit LEDs; clear the display when no expression is detected.
 
 <!-- Image placeholder: completed expression mirror -->
+![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/sensor/planet-x-sensors/ai-lens-pro/ai-lens-pro-facialexpressionrecognition-01.gif)
 
 ## Learning Objectives
 
 1. Check whether a recognizable expression is present.
 2. Use conditional branches to match expressions to LED patterns.
-3. Compare immediate updates with updates after repeated confirmation.
-4. Observe the effects of lighting, occlusion, and face angle.
 
 ## Materials
 
@@ -34,6 +31,10 @@ First match expressions to patterns, then add repeated confirmation to make the 
 | micro:bit and compatible breakout board with IIC port | 1 set | <!-- Image placeholder: controller and board --> |
 | IIC cable and USB data cable | 1 each | <!-- Image placeholder: cables --> |
 | Camera stand | 1 | <!-- Image placeholder: stand --> |
+
+## Build the Model
+
+Mount the camera and micro:bit with the lens and LED display facing the participant.
 
 ## Hardware Connection
 
@@ -51,6 +52,21 @@ This project uses **Microsoft MakeCode** for block-based programming.
 1. Open [MakeCode](https://makecode.microbit.org/) and create a project named “AI Expression Mirror.”
 2. In **Extensions**, search for `planetX-AI` and add the AI Lens Pro extension.
 3. In the toolbox, find the **AI Lens Pro** Basic Settings and expression recognition blocks, and the micro:bit show icon and clear screen blocks.
+
+## Program Overview
+
+Check for any recognizable expression first, then distinguish happy, sad, and other results. Clear the display when none is detected so a previous face's result does not remain on screen.
+
+[Open the example program](https://makecode.microbit.org/_3MthYsgvR03T).
+
+See the detailed steps below.
+
+## Demonstration
+
+When the participant smiles, the LED matrix shows a happy face. A sad classification shows a sad face, and other results show a diamond. The screen clears when no one is in view.
+
+[See the demonstration image above](#introduction).
+<!-- Video placeholder: expressions and LED responses -->
 
 ## Example Program: Match Expressions to Patterns
 
@@ -123,12 +139,16 @@ Forever
 2. Power on AI Lens Pro, start the controller program, and have one person face the camera.
 3. Try different expressions, then leave the frame to check both the patterns and screen clearing.
 
-## Demonstration
+## Teaching Notes
 
-When the participant smiles, the LED matrix shows a happy face. A sad classification shows a sad face, and other results show a diamond. The screen clears when no one is in view.
+Use the following sections for classroom activities, discussion and further exploration.
 
-![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/sensor/planet-x-sensors/ai-lens-pro/ai-lens-pro-facialexpressionrecognition-01.gif)
-<!-- Video placeholder: expressions and LED responses -->
+## Detailed Learning Objectives
+
+1. Check whether a recognizable expression is present.
+2. Use conditional branches to match expressions to LED patterns.
+3. Compare immediate updates with updates after repeated confirmation.
+4. Observe the effects of lighting, occlusion, and face angle.
 
 ## Learning Connections
 

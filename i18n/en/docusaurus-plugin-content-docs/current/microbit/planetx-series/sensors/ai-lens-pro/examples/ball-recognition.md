@@ -13,19 +13,15 @@ Use Nezha ESP32 to build a car that finds a ball, approaches it, and operates a 
 
 ## Introduction
 
-How can a robot find a ball on the floor and pick it up? In this Ball Recognition project, students build a car with a **Nezha ESP32 multifunctional controller**, three PlanetX Smart Brick Motors, and a gripper. AI Lens Pro reports the ball's position and size in the image. The controller uses these readings to operate the left wheel, right wheel, and gripper.
-
-The car turns slowly to search for a ball, steers toward it, and approaches at low speed. When the ball reaches the pickup position established during calibration, the car stops and checks its position across consecutive frames before closing the gripper. The car then stays stopped so students can check whether it is actually holding the ball.
+Build a Nezha ESP32 rover that uses AI Lens Pro to find, approach and attempt to grip a ball. Verify the program and gripper limits before operation.
 
 <!-- Image placeholder: completed Nezha ESP32 ball search and pickup car -->
+![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/sensor/planet-x-sensors/ai-lens-pro/ai-lens-pro-ballrecognition-01.gif)
 
 ## Learning Objectives
 
 1. Check whether an image contains a ball.
 2. Read a selected target's X position and size.
-3. Control the two wheels at different speeds to search, turn toward a ball, and approach it, then operate the gripper.
-4. Use task states to organize a sequence of actions and explain why completing a closing movement does not guarantee a successful pickup.
-5. Calibrate and repeat tests to adjust the stopping threshold, gripper travel, and target-loss handling.
 
 ## Materials
 
@@ -39,6 +35,10 @@ The car turns slowly to search for a ball, steers toward it, and approaches at l
 | RJ11 cables and USB Type-C data cable | As required | <!-- Image placeholder: cables --> |
 | Supplied red or blue sponge ball | 1 | <!-- Image placeholder: sponge ball --> |
 | Flat, open testing area | 1 | <!-- Image placeholder: testing area --> |
+
+## Build the Model
+
+Build a two-wheel chassis and gripper, secure the controller near the center, and mount the camera above the gripper.
 
 ## Hardware Connection
 
@@ -72,6 +72,20 @@ Use **MicroBlocks** for this project. For connection, firmware, and project stor
 **Library Availability:** The current [Software Library Guide](../programming/block-reference.md) marks the AI Lens Pro MicroBlocks library as “Coming Soon.” The following is teaching logic; block names and menus depend on the installed version. If the library is unavailable, obtain a compatible version before building and testing the program on hardware.
 
 <!-- Image placeholder: connecting Nezha ESP32 and adding camera/motion libraries -->
+
+## Program Overview
+
+A task state records what the car is doing now. Use one main loop to manage the following states, and send the closing command only once when entering Closing. This prevents the loop from repeatedly commanding the gripper to tighten.
+
+See the detailed steps below.
+
+## Demonstration
+
+After C resets the gripper and A starts the task, the car searches, aligns, and approaches the calibrated position. It stops to confirm before closing. It remains stopped and prompts inspection after the action. Persistent target loss or a gripper timeout also stops the task.
+
+[See the demonstration image above](#introduction).
+
+<!-- Video placeholder: searching, alignment, stopping, gripping, and release/reset -->
 
 ## Example Program: Search, Approach, and Grip
 
@@ -223,13 +237,17 @@ Image size estimates proximity; it does not directly give centimeters. If the ba
 | Gripper cannot reach target within the wait limit | M3 stops and a check prompt appears | Angle, elapsed time, and mechanism problem |
 | Repeat pickup five times | Inspect actual grip each time | Success count and failure causes |
 
-## Demonstration
+## Teaching Notes
 
-After C resets the gripper and A starts the task, the car searches, aligns, and approaches the calibrated position. It stops to confirm before closing. It remains stopped and prompts inspection after the action. Persistent target loss or a gripper timeout also stops the task.
+Use the following sections for classroom activities, discussion and further exploration.
 
-![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/sensor/planet-x-sensors/ai-lens-pro/ai-lens-pro-ballrecognition-01.gif)
+## Detailed Learning Objectives
 
-<!-- Video placeholder: searching, alignment, stopping, gripping, and release/reset -->
+1. Check whether an image contains a ball.
+2. Read a selected target's X position and size.
+3. Control the two wheels at different speeds to search, turn toward a ball, and approach it, then operate the gripper.
+4. Use task states to organize a sequence of actions and explain why completing a closing movement does not guarantee a successful pickup.
+5. Calibrate and repeat tests to adjust the stopping threshold, gripper travel, and target-loss handling.
 
 ## Learning Connections
 

@@ -13,18 +13,15 @@ Let a car read traffic cards and follow their instructions
 
 ## Introduction
 
-Can a car respond when you show the camera Forward, Left, Right, or Stop cards? Use AI Lens Pro to recognize the supplied traffic sign cards, then control the Nezha2 car's wheel speeds with conditions.
-
-Show one card at a time. The car continuously follows the currently visible card, and stops if the card leaves the frame or is not recognized.
+Use AI Lens Pro traffic-card recognition to drive, turn or stop a car; the car stops when the card leaves the frame.
 
 <!-- Image placeholder: completed traffic card command car -->
+![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/sensor/planet-x-sensors/ai-lens-pro/ai-lens-pro-cardrecognition-01.gif)
 
 ## Learning Objectives
 
 1. Identify the different condition blocks for number, letter, traffic sign, and object cards.
 2. Map traffic sign cards to forward movement, differential turns, and stopping with Nezha2 combined wheel blocks.
-3. Set instruction priorities through conditional branches.
-4. Observe how distance, angle, and occlusion affect recognition.
 
 ## Materials
 
@@ -34,6 +31,10 @@ Show one card at a time. The car continuously follows the currently visible card
 | Nezha2 two-motor car with micro:bit, controller, motors, wheels, and chassis | 1 | <!-- Image placeholder: Nezha2 two-motor car --> |
 | IIC cable and camera mount | 1 set | <!-- Image placeholder: cable and mount --> |
 | Supplied traffic sign cards | 1 set | <!-- Image placeholder: forward, left, right, stop cards --> |
+
+## Build the Model
+
+Prepare the Nezha2 two-motor car and mount the camera at the front, facing the cards.
 
 ## Hardware Connection
 
@@ -54,6 +55,22 @@ This project uses **Microsoft MakeCode** for block-based programming.
 3. Search for `nezha2` and add the Nezha Pro extension. The reference program uses `pxt-nezha2`.
 4. In the toolbox, find the **AI Lens Pro** Basic Settings and Card Recognition traffic sign blocks, and the Nezha2 combined wheel blocks.
 5. Do not confuse traffic sign card conditions with general Object Recognition conditions.
+
+## Program Overview
+
+Check Stop first, followed by Forward, Left, and Right. Stop when nothing matches. Execute only one branch per frame to avoid repeatedly overwriting actions when several cards appear.
+
+[Open the example program](https://makecode.microbit.org/_4gcC8u3TJHXj).
+
+See the detailed steps below.
+
+## Demonstration
+
+The car moves forward or turns according to the traffic card. A Stop card or removing the card stops the car.
+
+[See the demonstration image above](#introduction).
+
+<!-- Video placeholder: card commands and stopping after card removal -->
 
 ## Example Program: Follow the Card
 
@@ -114,13 +131,16 @@ Forever
 2. Power on the camera before running the car. Show each of the four cards.
 3. Remove the card and confirm that the car stops. Compare recognition at different presentation angles.
 
-## Demonstration
+## Teaching Notes
 
-The car moves forward or turns according to the traffic card. A Stop card or removing the card stops the car.
+Use the following sections for classroom activities, discussion and further exploration.
 
-![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/sensor/planet-x-sensors/ai-lens-pro/ai-lens-pro-cardrecognition-01.gif)
+## Detailed Learning Objectives
 
-<!-- Video placeholder: card commands and stopping after card removal -->
+1. Identify the different condition blocks for number, letter, traffic sign, and object cards.
+2. Map traffic sign cards to forward movement, differential turns, and stopping with Nezha2 combined wheel blocks.
+3. Set instruction priorities through conditional branches.
+4. Observe how distance, angle, and occlusion affect recognition.
 
 ## Learning Connections
 

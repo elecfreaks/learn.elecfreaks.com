@@ -13,18 +13,15 @@ Read words on paper and use them to switch display patterns
 
 ## Introduction
 
-Can a device read a paper sign saying “GO” or “STOP” and respond? Use AI Lens Pro optical character recognition (OCR) to read printed text, then show an arrow or stop pattern on micro:bit.
-
-These are ordinary text signs for OCR testing, rather than the supplied traffic sign cards. The project focuses on reading and matching text and handling recognition failures.
+Use optical character recognition to read ordinary printed text signs and display matching patterns on micro:bit. These are ordinary printed text signs, not the supplied traffic-symbol cards.
 
 <!-- Image placeholder: completed text command display -->
+![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/sensor/planet-x-sensors/ai-lens-pro/ai-lens-pro-opticalcharacterrecognition-01.gif)
 
 ## Learning Objectives
 
 1. Understand how OCR reads text from an image.
 2. Check for text and retrieve its content.
-3. Compare string matching with checking whether text exists.
-4. Observe how font, lighting, tilt, and whitespace affect results.
 
 ## Materials
 
@@ -35,6 +32,10 @@ These are ordinary text signs for OCR testing, rather than the supplied traffic 
 | IIC cable and USB data cable | 1 each | <!-- Image placeholder: cables --> |
 | GO and STOP signs, black text on white paper | 1 each | <!-- Image placeholder: text signs --> |
 | Camera stand | 1 | <!-- Image placeholder: stand --> |
+
+## Build the Model
+
+Mount the camera and micro:bit so the printed signs face the lens with minimal glare.
 
 ## Hardware Connection
 
@@ -53,6 +54,22 @@ This project uses **Microsoft MakeCode** for block-based programming.
 2. In **Extensions**, search for `planetX-AI` and add the AI Lens Pro extension.
 3. In the toolbox, find the **AI Lens Pro** Basic Settings and OCR blocks, and the micro:bit text comparison, serial, and LED pattern blocks.
 4. After downloading and connecting the device, open MakeCode's device data viewer to observe the raw OCR text.
+
+## Program Overview
+
+Read the text from one frame, output it through serial, and compare the complete result. `GO` shows a forward arrow, `STOP` shows a square outline, other text shows a question mark, and no text clears the screen.
+
+[Open the example program](https://makecode.microbit.org/_8igMc7fRp1Um).
+
+See the detailed steps below.
+
+## Demonstration
+
+Recognizing GO or STOP displays the corresponding pattern. Unfamiliar text displays a question mark, and removing the sign clears the screen.
+
+[See the demonstration image above](#introduction).
+
+<!-- Video placeholder: raw OCR text and corresponding patterns -->
 
 ## Example Program: Switch Patterns with Text Commands
 
@@ -127,13 +144,16 @@ Forever
 2. Power on the camera, start the controller, and open the device data viewer.
 3. Show GO, STOP, and other text. Compare the serial output and patterns, then remove the sign.
 
-## Demonstration
+## Teaching Notes
 
-Recognizing GO or STOP displays the corresponding pattern. Unfamiliar text displays a question mark, and removing the sign clears the screen.
+Use the following sections for classroom activities, discussion and further exploration.
 
-![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/sensor/planet-x-sensors/ai-lens-pro/ai-lens-pro-opticalcharacterrecognition-01.gif)
+## Detailed Learning Objectives
 
-<!-- Video placeholder: raw OCR text and corresponding patterns -->
+1. Understand how OCR reads text from an image.
+2. Check for text and retrieve its content.
+3. Compare string matching with checking whether text exists.
+4. Observe how font, lighting, tilt, and whitespace affect results.
 
 ## Learning Connections
 

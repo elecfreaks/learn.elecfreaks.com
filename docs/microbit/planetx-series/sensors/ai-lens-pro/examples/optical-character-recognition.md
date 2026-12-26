@@ -11,31 +11,15 @@ slug: /microbit/planetx-series/sensors/ai-lens-pro/optical-character-recognition
 
 ## 案例简介
 
-把写有“GO”或“STOP”的纸牌放在镜头前，设备能否读出文字并作出回应？本案例用 AI Lens Pro 的光学字符识别（OCR）功能读取印刷文字，再在 micro:bit 上显示箭头或停止图案。
-
-这些纸牌是用于 OCR 测试的普通文字纸牌，不是配套交通符号卡片。项目重点是文字内容的获取、匹配和识别失败处理。
+用光学字符识别读取普通文字纸牌，并在 micro:bit 上显示对应图案。 这里使用的是普通文字纸牌，不是配套交通符号卡。
 
 <!-- 图片占位：AI 文字口令提示牌成品图 -->
+![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/sensor/planet-x-sensors/ai-lens-pro/ai-lens-pro-opticalcharacterrecognition-01.gif)
 
 ## 教学目标
 
 1. 了解 OCR 读取图像中文字的作用。
 2. 学习判断文字是否存在，并获取文字内容。
-3. 比较字符串匹配与文字存在判断。
-4. 观察字体、光照、倾斜和空白字符对识别结果的影响。
-
-## 教学信息
-
-| 项目 | 建议 |
-| --- | --- |
-| 适用对象 | 小学高年级及以上。 |
-| 建议课时 | 1～2 课时，每课时约 40～45 分钟，可按学情调整。 |
-| 前置经验 | 能区分文字和图案，了解条件判断。 |
-| 核心问题 | 摄像头读到文字后，为什么和口令比较时仍可能不匹配？ |
-| 基础成果 | 读取一张清晰的文字卡并观察显示。 |
-| 进阶成果 | 比较倾斜、光照和空格对识别及匹配的影响。 |
-
-<!-- 待确认和补充：OCR 支持的字符与字体、失败返回值、示例程序和界面截图。 -->
 
 ## 教学准备
 
@@ -46,6 +30,10 @@ slug: /microbit/planetx-series/sensors/ai-lens-pro/optical-character-recognition
 | IIC 连接线、USB 数据线 | 各 1 | <!-- 图片占位：连接线 --> |
 | 白底黑字 GO、STOP 纸牌 | 各 1 | <!-- 图片占位：文字纸牌 --> |
 | 摄像头支架 | 1 | <!-- 图片占位：支架 --> |
+
+## 搭建步骤
+
+固定摄像头与 micro:bit，让文字纸牌正对镜头并减少反光。
 
 ## 硬件连接
 
@@ -64,6 +52,22 @@ slug: /microbit/planetx-series/sensors/ai-lens-pro/optical-character-recognition
 2. 在 **扩展（Extensions）** 中搜索 `planetX-AI`，添加 AI Lens Pro 扩展库。
 3. 在工具栏中找到 **AI Lens Pro** 的基础设置、OCR 积木，以及 micro:bit 的文本比较、串口与 LED 图案积木。
 4. 下载并连接设备后，打开 MakeCode 的设备数据查看功能，观察 OCR 原始文字。
+
+## 程序简介
+
+读取一帧文字并输出到串口，再按完整内容匹配。`GO` 显示向前箭头，`STOP` 显示方框；其他文字显示问号，无文字时清屏。
+
+[打开示例程序](https://makecode.microbit.org/_8igMc7fRp1Um)。
+
+完整步骤见后文。
+
+## 效果演示
+
+摄像头读出 GO 或 STOP 后，micro:bit 显示对应图案；陌生文字显示问号，撤走文字纸牌后清屏。
+
+[查看案例简介中的演示动图](#案例简介)。
+
+<!-- 视频占位：OCR 原始文字与口令图案对照演示 -->
 
 ## 示例程序：文字口令切换图案
 
@@ -138,13 +142,29 @@ slug: /microbit/planetx-series/sensors/ai-lens-pro/optical-character-recognition
 2. 开启摄像头并运行主控，打开设备数据查看界面。
 3. 依次展示 GO、STOP 和其他文字，核对串口内容与图案，再撤走纸牌。
 
-## 效果演示
+## 教学参考
 
-摄像头读出 GO 或 STOP 后，micro:bit 显示对应图案；陌生文字显示问号，撤走文字纸牌后清屏。
+以下内容供课堂组织、讨论和扩展学习使用。
 
-![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/sensor/planet-x-sensors/ai-lens-pro/ai-lens-pro-opticalcharacterrecognition-01.gif)
+## 完整教学目标
 
-<!-- 视频占位：OCR 原始文字与口令图案对照演示 -->
+1. 了解 OCR 读取图像中文字的作用。
+2. 学习判断文字是否存在，并获取文字内容。
+3. 比较字符串匹配与文字存在判断。
+4. 观察字体、光照、倾斜和空白字符对识别结果的影响。
+
+## 教学信息
+
+| 项目 | 建议 |
+| --- | --- |
+| 适用对象 | 小学高年级及以上。 |
+| 建议课时 | 1～2 课时，每课时约 40～45 分钟，可按学情调整。 |
+| 前置经验 | 能区分文字和图案，了解条件判断。 |
+| 核心问题 | 摄像头读到文字后，为什么和口令比较时仍可能不匹配？ |
+| 基础成果 | 读取一张清晰的文字卡并观察显示。 |
+| 进阶成果 | 比较倾斜、光照和空格对识别及匹配的影响。 |
+
+<!-- 待确认和补充：OCR 支持的字符与字体、失败返回值、示例程序和界面截图。 -->
 
 ## 学生任务：观察、记录与改进
 

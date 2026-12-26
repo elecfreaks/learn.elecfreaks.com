@@ -13,18 +13,15 @@ Select an object and continuously indicate its horizontal position
 
 ## Introduction
 
-Can a camera keep following an object without knowing its name? Place an object inside a selection box and press A to start tracking. micro:bit then shows a left arrow, center pattern, or right arrow according to its position.
-
-Tracking follows changes in the selected target's position. A missing target produces a question mark. To select another object, press B to stop, then select again.
+Select an object in the image and show whether it is left, centered, right or lost on micro:bit.
 
 <!-- Image placeholder: completed target position indicator -->
+![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/sensor/planet-x-sensors/ai-lens-pro/ai-lens-pro-objecttracking-01.gif)
 
 ## Learning Objectives
 
 1. Distinguish object category recognition from selected-target tracking.
 2. Set a selection box and start or stop tracking.
-3. Check tracking activity and target-loss states.
-4. Use target coordinates to build a position indicator.
 
 ## Materials
 
@@ -35,6 +32,10 @@ Tracking follows changes in the selected target's position. A missing target pro
 | IIC cable and USB data cable | 1 each | <!-- Image placeholder: cables --> |
 | Distinctive, textured toy or model | 1 | <!-- Image placeholder: target --> |
 | Stand and contrasting background | 1 set | <!-- Image placeholder: test area --> |
+
+## Build the Model
+
+Fix the camera and micro:bit in place, then position a clearly contrasting target at the image center.
 
 ## Hardware Connection
 
@@ -52,6 +53,22 @@ This project uses **Microsoft MakeCode** for block-based programming.
 1. Open [MakeCode](https://makecode.microbit.org/) and create a project named “AI Target Position Indicator.”
 2. In **Extensions**, search for `planetX-AI` and add the AI Lens Pro extension.
 3. In the toolbox, find the **AI Lens Pro** Basic Settings and object tracking blocks, and the micro:bit button event and LED display blocks.
+
+## Program Overview
+
+A selects the current object in the box; B stops tracking. The main loop only refreshes and reads results. Show a direction for a valid target, a question mark for a lost target, and a blank screen when tracking is inactive.
+
+[Open the example program](https://makecode.microbit.org/_5gWXjbhMDHr0).
+
+See the detailed steps below.
+
+## Demonstration
+
+The LED display indicates when the target is on the left, in the center, or on the right. Moving it out of frame produces a lost-target prompt; stopping tracking clears the screen.
+
+[See the demonstration image above](#introduction).
+
+<!-- Video placeholder: selection, horizontal tracking, loss, and reselection -->
 
 ## Example Program: Indicate Left, Center, or Right
 
@@ -134,13 +151,16 @@ Forever
 2. Power on the camera, start the controller, place the target in the box, and press A.
 3. Move the object slowly left and right, then out of frame. Press B to stop tracking.
 
-## Demonstration
+## Teaching Notes
 
-The LED display indicates when the target is on the left, in the center, or on the right. Moving it out of frame produces a lost-target prompt; stopping tracking clears the screen.
+Use the following sections for classroom activities, discussion and further exploration.
 
-![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/sensor/planet-x-sensors/ai-lens-pro/ai-lens-pro-objecttracking-01.gif)
+## Detailed Learning Objectives
 
-<!-- Video placeholder: selection, horizontal tracking, loss, and reselection -->
+1. Distinguish object category recognition from selected-target tracking.
+2. Set a selection box and start or stop tracking.
+3. Check tracking activity and target-loss states.
+4. Use target coordinates to build a position indicator.
 
 ## Learning Connections
 

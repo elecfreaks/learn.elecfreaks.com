@@ -13,18 +13,15 @@ Analyze a recording's tempo and represent it with LED flashes
 
 ## Introduction
 
-How can we express musical tempo as a number? Use AI Lens Pro to record a clearly defined rhythm, read its recognized **BPM**, and flash the micro:bit LEDs at the corresponding interval.
-
-The project records first, analyzes next, and then flashes at the average tempo. It does not listen and synchronize live. Compare slow and fast rhythms to understand the relationship between BPM and time interval.
+Record a rhythm, read its BPM and flash the micro:bit LEDs at the calculated average beat interval. This follows the analyzed average tempo, not live synchronization.
 
 <!-- Image placeholder: completed rhythm flasher -->
+![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/sensor/planet-x-sensors/ai-lens-pro/ai-lens-pro-rhythmdetection-01.gif)
 
 ## Learning Objectives
 
 1. Understand BPM as beats per minute.
 2. Start recording and recognition, then check the result status.
-3. Convert BPM into a period in milliseconds.
-4. Handle recognition failure, timeout, and invalid values.
 
 ## Materials
 
@@ -34,6 +31,10 @@ The project records first, analyzes next, and then flashes at the average tempo.
 | micro:bit and compatible breakout board with IIC port | 1 set | <!-- Image placeholder: controller and board --> |
 | IIC cable and USB data cable | 1 each | <!-- Image placeholder: cables --> |
 | Metronome or device playing rhythmic audio | 1 | <!-- Image placeholder: sound source --> |
+
+## Build the Model
+
+Place the camera and micro:bit securely, leave the microphone unobstructed and position the sound source nearby.
 
 ## Hardware Connection
 
@@ -51,6 +52,22 @@ This project uses **Microsoft MakeCode** for block-based programming.
 1. Open [MakeCode](https://makecode.microbit.org/) and create a project named “AI Rhythm Flasher.”
 2. In **Extensions**, search for `planetX-AI` and add the AI Lens Pro extension.
 3. In the toolbox, find the **AI Lens Pro** Basic Settings and rhythm recognition blocks, and the micro:bit button event, running time, math, and LED display blocks.
+
+## Program Overview
+
+Use **Task State** to distinguish Idle, Waiting, and Flashing. A starts one recording and valid results enable flashing. B stops the LED demonstration and returns to Idle; it does not cancel recording inside the camera.
+
+[Open the example program](https://makecode.microbit.org/_fL20FPTYJijm).
+
+See the detailed steps below.
+
+## Demonstration
+
+With the same setup, a slower recording produces a longer flash period and a faster recording produces a shorter one. Invalid results or waiting timeouts produce a cross.
+
+[See the demonstration image above](#introduction).
+
+<!-- Video placeholder: recordings at different BPM values and flash comparisons -->
 
 ## Example Program: Flash at the Recording's Average Tempo
 
@@ -140,13 +157,16 @@ Forever
 2. Play a continuous, clear beat and press A. Keep the source steady during recording.
 3. Wait for analysis and observe the flashes. Press B to stop; change the tempo and repeat.
 
-## Demonstration
+## Teaching Notes
 
-With the same setup, a slower recording produces a longer flash period and a faster recording produces a shorter one. Invalid results or waiting timeouts produce a cross.
+Use the following sections for classroom activities, discussion and further exploration.
 
-![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/sensor/planet-x-sensors/ai-lens-pro/ai-lens-pro-rhythmdetection-01.gif)
+## Detailed Learning Objectives
 
-<!-- Video placeholder: recordings at different BPM values and flash comparisons -->
+1. Understand BPM as beats per minute.
+2. Start recording and recognition, then check the result status.
+3. Convert BPM into a period in milliseconds.
+4. Handle recognition failure, timeout, and invalid values.
 
 ## Learning Connections
 

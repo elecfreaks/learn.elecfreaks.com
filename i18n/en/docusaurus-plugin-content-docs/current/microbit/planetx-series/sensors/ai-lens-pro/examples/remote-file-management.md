@@ -11,9 +11,7 @@ Export observation files over a local network and organize a project archive
 
 ## Introduction
 
-How can you save observation photos to a computer? Use AI Lens Pro Wi-Fi and Remote File Management to access the device's file interface from the same local network, download photos, and organize shooting conditions and project notes.
-
-Accessible folders, file types, and upload/download capabilities depend on your firmware's interface. First connect and export manually, then try the optional micro:bit Wi-Fi setup workflow.
+Access AI Lens Pro files over a local network, download observation photos and organize them on a computer. Available features depend on the firmware.
 
 <!-- Image placeholder: AI Lens Pro and computer transferring files over a LAN -->
 
@@ -21,8 +19,6 @@ Accessible folders, file types, and upload/download capabilities depend on your 
 
 1. Understand the role of a device address on a local network.
 2. Find the file management entry point on the device.
-3. Download files and verify their content and count.
-4. Organize originals, condition records, and project notes in a directory.
 
 ## Materials
 
@@ -32,6 +28,10 @@ Accessible folders, file types, and upload/download capabilities depend on your 
 | Computer with a browser | 1 | <!-- Image placeholder: computer --> |
 | Wi-Fi network accessible to both devices | 1 | <!-- Image placeholder: local network --> |
 | micro:bit, compatible IIC breakout board, and cables | Optional, 1 set | <!-- Image placeholder: optional controller --> |
+
+## Build the Model
+
+Use the device’s Wi-Fi and a computer directly; connect micro:bit only for the optional programming workflow.
 
 ## Hardware Connection
 
@@ -47,6 +47,18 @@ Accessible folders, file types, and upload/download capabilities depend on your 
 Open **Remote File Management** from the AI Lens Pro main menu. Follow the current interface to configure or confirm Wi-Fi. Record the actual access address it provides. If a QR code is available, follow the interface instructions to obtain the entry point.
 
 Do not assume an IP address, port, password, or photo directory. Enter the complete address currently shown by the device. Recheck connections after computer sleep or network changes.
+
+## Activity Overview
+
+Verify browser access and one download before exporting the full set. Create a project folder on the computer, retain originals, and keep the shooting record and conclusions together.
+
+See the detailed steps below.
+
+## Demonstration
+
+Access AI Lens Pro files from the computer over the local network, download the photos, and create an archive containing originals, presentation copies, and experiment records.
+
+<!-- Video placeholder: networking, file access, downloads, and local verification -->
 
 ## Example Activity: Export and Organize Observation Photos
 
@@ -98,11 +110,16 @@ On start
 2. Close the browser and confirm that local files still open, proving they were saved to the computer.
 3. Exit file management after backing up. If the interface offers an action to end the service, follow it.
 
-## Demonstration
+## Teaching Notes
 
-Access AI Lens Pro files from the computer over the local network, download the photos, and create an archive containing originals, presentation copies, and experiment records.
+Use the following sections for classroom activities, discussion and further exploration.
 
-<!-- Video placeholder: networking, file access, downloads, and local verification -->
+## Detailed Learning Objectives
+
+1. Understand the role of a device address on a local network.
+2. Find the file management entry point on the device.
+3. Download files and verify their content and count.
+4. Organize originals, condition records, and project notes in a directory.
 
 ## Learning Connections
 

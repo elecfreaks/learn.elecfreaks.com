@@ -13,18 +13,15 @@ Use learned gestures to command forward movement, turns, and stopping
 
 ## Introduction
 
-Can you command a car with your hands instead of a remote? First teach AI Lens Pro four distinct gestures named “Forward,” “Left,” “Right,” and “Stop,” then use recognition results to control a Nezha2 two-motor car.
-
-The program stores the mapping from gestures to actions. When the camera does not recognize one of the specified gestures, the car stops and waits for a valid command.
+Teach AI Lens Pro forward, left, right and stop gestures, then use them to control a car; stop for unknown gestures.
 
 <!-- Image placeholder: completed gesture command car -->
+![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/sensor/planet-x-sensors/ai-lens-pro/ai-lens-pro-gesturerecognition-01.gif)
 
 ## Learning Objectives
 
 1. Collect, name, and recognize custom gestures.
 2. Match gesture names to Nezha2 forward, combined wheel-speed, and stop blocks.
-3. Use mutually exclusive branches and stop on unrecognized input.
-4. Improve gesture samples and action settings through testing.
 
 ## Materials
 
@@ -34,6 +31,10 @@ The program stores the mapping from gestures to actions. When the camera does no
 | Nezha2 two-motor car with micro:bit, controller, motors, wheels, and chassis | 1 | <!-- Image placeholder: Nezha2 two-motor car --> |
 | IIC cable and camera mount | 1 set | <!-- Image placeholder: cable and mount --> |
 | Flat, open testing area | 1 | <!-- Image placeholder: testing area --> |
+
+## Build the Model
+
+Prepare the Nezha2 two-motor car and mount the camera at the front, facing the operator’s hand.
 
 ## Hardware Connection
 
@@ -57,6 +58,22 @@ This project uses **Microsoft MakeCode** for block-based programming.
 5. Save four distinct gestures on the device as “Forward,” “Left,” “Right,” and “Stop.” Names in the program must exactly match the saved names.
 
 <!-- Image placeholder: learning, naming, and saving four gestures -->
+
+## Program Overview
+
+Create **Enabled**. A enables gesture control; B disables it and stops the car. In the loop, check Stop, Forward, Left, and Right in order. Unknown or missing gestures always stop the car.
+
+[Open the example program](https://makecode.microbit.org/_YRDJgyTW9XLD).
+
+See the detailed steps below.
+
+## Demonstration
+
+The car moves forward or turns according to learned gestures. A Stop gesture, removing the hand, or pressing B stops the car.
+
+[See the demonstration image above](#introduction).
+
+<!-- Video placeholder: four gesture commands and stopping on gesture loss -->
 
 ## Example Program: Match Gestures to Driving Actions
 
@@ -145,13 +162,16 @@ Forever
 2. Check that the camera is powered on and gesture samples are saved, then start the car.
 3. Press A to enable control and test all four gestures. Press B to disable it.
 
-## Demonstration
+## Teaching Notes
 
-The car moves forward or turns according to learned gestures. A Stop gesture, removing the hand, or pressing B stops the car.
+Use the following sections for classroom activities, discussion and further exploration.
 
-![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/sensor/planet-x-sensors/ai-lens-pro/ai-lens-pro-gesturerecognition-01.gif)
+## Detailed Learning Objectives
 
-<!-- Video placeholder: four gesture commands and stopping on gesture loss -->
+1. Collect, name, and recognize custom gestures.
+2. Match gesture names to Nezha2 forward, combined wheel-speed, and stop blocks.
+3. Use mutually exclusive branches and stop on unrecognized input.
+4. Improve gesture samples and action settings through testing.
 
 ## Learning Connections
 

@@ -11,18 +11,15 @@ Browse your photos and choose a set that explains your experiment
 
 ## Introduction
 
-How can you turn photos into useful observation records? Use the AI Lens Pro photo album to browse the images saved in the Camera Observation Diary, compare their shooting conditions, and write short captions for a selected set.
-
-The album displays saved images. In this project, record groups and captions on paper or in a computer document; automatic classification and on-device captions are not required.
+Browse saved photos in the AI Lens Pro album, compare shooting conditions and make caption cards for selected images.
 
 <!-- Image placeholder: observation exhibition and photo caption cards -->
+![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/sensor/planet-x-sensors/ai-lens-pro/ai-lens-pro-camera-01.gif)
 
 ## Learning Objectives
 
 1. Open the album, switch between photos, and verify saved images.
 2. Match each photo to its shooting record.
-3. Explain image differences using observable details.
-4. Back up original photos before organizing them.
 
 ## Materials
 
@@ -32,6 +29,10 @@ The album displays saved images. In this project, record groups and captions on 
 | Saved observation photos | At least 4 | <!-- Image placeholder: photos --> |
 | Shooting record sheet, caption cards, and pen | 1 set | <!-- Image placeholder: caption cards --> |
 | Computer | If needed for export | <!-- Image placeholder: computer --> |
+
+## Build the Model
+
+Use the AI Lens Pro album directly; no external controller model is required.
 
 ## Hardware Connection
 
@@ -46,6 +47,20 @@ The album displays saved images. In this project, record groups and captions on 
 Open **Photo Album** from the AI Lens Pro main menu. If there are no photos yet, first complete the shooting activity in the [Camera Observation Diary](./camera.md).
 
 The list view, photo navigation, and available actions depend on your firmware. Confirm that you can open an existing photo before organizing your collection.
+
+## Activity Overview
+
+Find four photos of the same object, check their conditions, and choose images that clearly show the effects of distance, angle, and lighting. Write a caption card for each image.
+
+See the detailed steps below.
+
+## Demonstration
+
+Create a small exhibition with clear shooting conditions and observation statements. Use the photos to explain how the same object looks under different conditions.
+
+[See the demonstration image above](#introduction).
+
+<!-- Video placeholder: browsing, checking conditions, and explaining observations -->
 
 ## Example Activity: Select Four Photos for an Exhibition
 
@@ -80,13 +95,16 @@ Find four photos of the same object, check their conditions, and choose images t
 2. When exporting, verify the file count and open the images on the computer.
 3. Keep the originals and add text or crop copies so you can compare the originals again later.
 
-## Demonstration
+## Teaching Notes
 
-Create a small exhibition with clear shooting conditions and observation statements. Use the photos to explain how the same object looks under different conditions.
+Use the following sections for classroom activities, discussion and further exploration.
 
-![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/sensor/planet-x-sensors/ai-lens-pro/ai-lens-pro-camera-01.gif)
+## Detailed Learning Objectives
 
-<!-- Video placeholder: browsing, checking conditions, and explaining observations -->
+1. Open the album, switch between photos, and verify saved images.
+2. Match each photo to its shooting record.
+3. Explain image differences using observable details.
+4. Back up original photos before organizing them.
 
 ## Learning Connections
 

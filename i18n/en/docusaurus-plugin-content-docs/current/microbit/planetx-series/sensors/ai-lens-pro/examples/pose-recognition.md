@@ -13,18 +13,15 @@ Recognize raising and lowering a hand, and count completed actions
 
 ## Introduction
 
-How can a device record one complete hand-raising action during a classroom activity? Use AI Lens Pro to recognize a human pose and count once when it changes from not raised to raised. Holding a hand up does not keep increasing the count.
-
-Lowering the arm enables the next count. This helps distinguish a continuous state from an action event.
+Detect a raised hand and count each raise once, allowing the next count after the arm is lowered.
 
 <!-- Image placeholder: completed raised-hand counter -->
+![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/sensor/planet-x-sensors/ai-lens-pro/ai-lens-pro-poserecognition-01.gif)
 
 ## Learning Objectives
 
 1. Detect human poses and check for a raised hand.
 2. Use state variables to identify a change in action.
-3. Confirm results across consecutive frames to reduce unstable counts.
-4. Handle leaving the frame and resetting the counter.
 
 ## Materials
 
@@ -34,6 +31,10 @@ Lowering the arm enables the next count. This helps distinguish a continuous sta
 | micro:bit and compatible breakout board with IIC port | 1 set | <!-- Image placeholder: controller and board --> |
 | IIC cable and USB data cable | 1 each | <!-- Image placeholder: cables --> |
 | Camera stand and activity space | 1 set | <!-- Image placeholder: activity area --> |
+
+## Build the Model
+
+Mount the camera and micro:bit so the participant’s head, torso and arms are visible.
 
 ## Hardware Connection
 
@@ -52,6 +53,22 @@ This project uses **Microsoft MakeCode** for block-based programming.
 2. In **Extensions**, search for `planetX-AI` and add the AI Lens Pro extension.
 3. In the toolbox, find the **AI Lens Pro** Basic Settings and pose recognition blocks, and the micro:bit number display and variable blocks.
 4. Check the raised-hand options supported by your firmware.
+
+## Program Overview
+
+Create **Count**, **Can Count**, **Raised Frames**, and **Lowered Frames**. Three consecutive not-raised frames enable counting. Three consecutive raised frames add one and lock the action until lowering is confirmed again.
+
+[Open the example program](https://makecode.microbit.org/_XL6WXebcYeEM).
+
+See the detailed steps below.
+
+## Demonstration
+
+Each completed lower-then-raise action adds one. Holding a hand up does not add more counts. After leaving the frame, the participant must confirm the lowered state again.
+
+[See the demonstration image above](#introduction).
+
+<!-- Video placeholder: counting, holding the pose, and resetting -->
 
 ## Example Program: Count Each Raise Once
 
@@ -133,13 +150,16 @@ Forever
 2. Power on the camera and start the controller. Have the participant lower their arms first.
 3. Raise and lower a hand repeatedly and check the count. Press A to reset.
 
-## Demonstration
+## Teaching Notes
 
-Each completed lower-then-raise action adds one. Holding a hand up does not add more counts. After leaving the frame, the participant must confirm the lowered state again.
+Use the following sections for classroom activities, discussion and further exploration.
 
-![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/sensor/planet-x-sensors/ai-lens-pro/ai-lens-pro-poserecognition-01.gif)
+## Detailed Learning Objectives
 
-<!-- Video placeholder: counting, holding the pose, and resetting -->
+1. Detect human poses and check for a raised hand.
+2. Use state variables to identify a change in action.
+3. Confirm results across consecutive frames to reduce unstable counts.
+4. Handle leaving the frame and resetting the counter.
 
 ## Learning Connections
 

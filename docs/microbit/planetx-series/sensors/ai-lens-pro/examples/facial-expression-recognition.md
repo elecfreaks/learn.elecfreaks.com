@@ -11,31 +11,15 @@ slug: /microbit/planetx-series/sensors/ai-lens-pro/facial-expression-recognition
 
 ## 案例简介
 
-对着镜头微笑，micro:bit 也亮起笑脸，会不会让人忍不住再试一次？本案例使用 AI Lens Pro 识别表情，根据开心、悲伤或其他识别结果，在 micro:bit 的 LED 矩阵上显示不同图案。
-
-我们将先完成表情与图案的对应，再增加连续确认，让显示结果更加稳定。
+识别镜头中的表情，在 micro:bit 点阵上显示对应图案；未检测到时清屏。
 
 <!-- 图片占位：AI 表情互动镜成品图 -->
+![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/sensor/planet-x-sensors/ai-lens-pro/ai-lens-pro-facialexpressionrecognition-01.gif)
 
 ## 教学目标
 
 1. 学会判断是否存在可识别的表情。
 2. 使用条件分支建立表情与 LED 图案的对应关系。
-3. 比较逐帧显示与连续确认后的显示效果。
-4. 观察光照、遮挡和面部角度对识别的影响。
-
-## 教学信息
-
-| 项目 | 建议 |
-| --- | --- |
-| 适用对象 | 小学高年级及以上；低年级可观察教师演示。 |
-| 建议课时 | 1～2 课时，每课时约 40～45 分钟，可按学情调整。 |
-| 前置经验 | 认识条件判断和显示图案。 |
-| 核心问题 | 画面发生变化时，设备给出的表情分类会变化吗？ |
-| 基础成果 | 观察识别结果与显示图案的对应。 |
-| 进阶成果 | 比较遮挡或角度变化时的输出。 |
-
-<!-- 待确认和补充：当前固件支持的表情类别、返回值、示例程序与实机一致性及界面截图。 -->
 
 ## 教学准备
 
@@ -45,6 +29,10 @@ slug: /microbit/planetx-series/sensors/ai-lens-pro/facial-expression-recognition
 | micro:bit 及带 IIC 接口的兼容扩展板 | 1 套 | <!-- 图片占位：主控与扩展板 --> |
 | IIC 连接线、USB 数据线 | 各 1 | <!-- 图片占位：连接线 --> |
 | 摄像头固定支架 | 1 | <!-- 图片占位：固定支架 --> |
+
+## 搭建步骤
+
+固定摄像头与 micro:bit，使镜头和 LED 点阵朝向体验者。
 
 ## 硬件连接
 
@@ -62,6 +50,22 @@ slug: /microbit/planetx-series/sensors/ai-lens-pro/facial-expression-recognition
 1. 打开 [MakeCode 网站](https://makecode.microbit.org/)，新建“AI 表情互动镜”项目。
 2. 在 **扩展（Extensions）** 中搜索 `planetX-AI`，添加 AI Lens Pro 扩展库。
 3. 在工具栏中找到 **AI Lens Pro** 的基础设置、表情识别积木，以及 micro:bit 的显示图标和清屏积木。
+
+## 程序简介
+
+每帧先判断是否有可识别表情，再区分开心、悲伤和其他结果。没有检测到表情时清屏，避免一直显示上一张人脸的结果。
+
+[打开示例程序](https://makecode.microbit.org/_3MthYsgvR03T)。
+
+完整步骤见后文。
+
+## 效果演示
+
+体验者微笑时，LED 矩阵亮起笑脸；识别为悲伤时显示哭脸，其他结果显示菱形。镜头前无人时清屏。
+
+[查看案例简介中的演示动图](#案例简介)。
+
+<!-- 视频占位：不同表情与 LED 图案互动演示 -->
 
 ## 示例程序：表情与图案配对
 
@@ -134,13 +138,29 @@ slug: /microbit/planetx-series/sensors/ai-lens-pro/facial-expression-recognition
 2. 开启 AI Lens Pro 后运行主控程序，一人正对镜头测试。
 3. 分别做出不同表情，再离开画面，检查图案与清屏效果。
 
-## 效果演示
+## 教学参考
 
-体验者微笑时，LED 矩阵亮起笑脸；识别为悲伤时显示哭脸，其他结果显示菱形。镜头前无人时清屏。
+以下内容供课堂组织、讨论和扩展学习使用。
 
-![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/sensor/planet-x-sensors/ai-lens-pro/ai-lens-pro-facialexpressionrecognition-01.gif)
+## 完整教学目标
 
-<!-- 视频占位：不同表情与 LED 图案互动演示 -->
+1. 学会判断是否存在可识别的表情。
+2. 使用条件分支建立表情与 LED 图案的对应关系。
+3. 比较逐帧显示与连续确认后的显示效果。
+4. 观察光照、遮挡和面部角度对识别的影响。
+
+## 教学信息
+
+| 项目 | 建议 |
+| --- | --- |
+| 适用对象 | 小学高年级及以上；低年级可观察教师演示。 |
+| 建议课时 | 1～2 课时，每课时约 40～45 分钟，可按学情调整。 |
+| 前置经验 | 认识条件判断和显示图案。 |
+| 核心问题 | 画面发生变化时，设备给出的表情分类会变化吗？ |
+| 基础成果 | 观察识别结果与显示图案的对应。 |
+| 进阶成果 | 比较遮挡或角度变化时的输出。 |
+
+<!-- 待确认和补充：当前固件支持的表情类别、返回值、示例程序与实机一致性及界面截图。 -->
 
 ## 学生任务：观察、记录与改进
 

@@ -13,18 +13,15 @@ Teach the camera two models, then test whether it can tell them apart
 
 ## Introduction
 
-What if the built-in model does not recognize your own creations? Use AI Lens Pro self-learning to learn two visually different models as ID 1 and ID 2, then display the recognized category number on micro:bit.
-
-Start with front-view samples, then add side views, different distances, and backgrounds. Compare classification results to explore how training data affects performance.
+Teach AI Lens Pro two visually different objects and show the recognized category on micro:bit. Verify the program and device behavior for the installed version.
 
 <!-- Image placeholder: classification assistant with two models -->
+![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/sensor/planet-x-sensors/ai-lens-pro/ai-lens-pro-selflearningclassification-01.gif)
 
 ## Learning Objectives
 
 1. Map custom categories to IDs.
 2. Use buttons to learn the object at the image center.
-3. Read the learned object's ID and confidence.
-4. Test with samples that were not used during learning.
 
 ## Materials
 
@@ -35,6 +32,10 @@ Start with front-view samples, then add side views, different distances, and bac
 | IIC cable and USB data cable | 1 each | <!-- Image placeholder: cables --> |
 | Visually distinct models | 2 types | <!-- Image placeholder: models A and B --> |
 | Stand, background paper, and test sheet | 1 set | <!-- Image placeholder: learning area --> |
+
+## Build the Model
+
+Mount the camera and micro:bit, and prepare a display area with two different models.
 
 ## Hardware Connection
 
@@ -54,7 +55,25 @@ This project uses **Microsoft MakeCode** for block-based programming.
 3. In the toolbox, find the **AI Lens Pro** Basic Settings and self-learning blocks, and the micro:bit button event blocks.
 4. Define **ID 1 = Model A, ID 2 = Model B**.
 
+## Program Overview
+
+A learns the current model as ID 1; B learns it as ID 2. Pause recognition during learning. In the loop, display a number only when the ID is 1 or 2 and confidence reaches the threshold. Otherwise show a question mark or clear the screen.
+
+See the detailed steps below.
+
+**Before testing:** The reference program and learning behavior require verification for the installed firmware and library.
+
+## Demonstration
+
+After learning two models, the device displays 1 or 2 for results meeting the threshold. Lower-confidence results show a question mark; no valid result clears the screen.
+
+[See the demonstration image above](#introduction).
+
+<!-- Video placeholder: learning two categories, testing angles, and adding samples -->
+
 ## Example Program: Learn with Buttons and Display Categories
+
+**Before testing:** The reference program and learning behavior require verification for the installed firmware and library.
 
 ### How It Works
 
@@ -140,13 +159,16 @@ Forever
 2. Present model A and press A; change its angle and press A again. Repeat for model B using button B.
 3. Test angles, distances, and backgrounds not used for learning. Record correct, incorrect, and unrecognized results.
 
-## Demonstration
+## Teaching Notes
 
-After learning two models, the device displays 1 or 2 for results meeting the threshold. Lower-confidence results show a question mark; no valid result clears the screen.
+Use the following sections for classroom activities, discussion and further exploration.
 
-![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/sensor/planet-x-sensors/ai-lens-pro/ai-lens-pro-selflearningclassification-01.gif)
+## Detailed Learning Objectives
 
-<!-- Video placeholder: learning two categories, testing angles, and adding samples -->
+1. Map custom categories to IDs.
+2. Use buttons to learn the object at the image center.
+3. Read the learned object's ID and confidence.
+4. Test with samples that were not used during learning.
 
 ## Learning Connections
 

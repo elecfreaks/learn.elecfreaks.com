@@ -13,18 +13,15 @@ Teach your program to respond to mice and keyboards on a desk
 
 ## Introduction
 
-Can a camera tell us which category a desktop object belongs to? Use AI Lens Pro object recognition to detect model-supported items such as a mouse or keyboard, show a corresponding letter on micro:bit, and output the recognized name through serial.
-
-Object recognition uses the device's existing model. Show one item at a time first, then try several together to explore the differences between category detection, object count, and the central target's name.
+Recognize model-supported desk objects such as a mouse or keyboard, show a prompt on micro:bit, and output the name and count over serial.
 
 <!-- Image placeholder: completed desktop object inspector -->
+![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/sensor/planet-x-sensors/ai-lens-pro/ai-lens-pro-objectrecognition-01.gif)
 
 ## Learning Objectives
 
 1. Distinguish built-in object recognition from self-learning classification.
 2. Check whether a specified object is present.
-3. Read the object count and central target's name.
-4. Compare results across backgrounds, angles, and distances.
 
 ## Materials
 
@@ -35,6 +32,10 @@ Object recognition uses the device's existing model. Show one item at a time fir
 | IIC cable and USB data cable | 1 each | <!-- Image placeholder: cables --> |
 | Mouse, keyboard, and other supported objects | 1 each | <!-- Image placeholder: test objects --> |
 | Stand and plain desk mat | 1 set | <!-- Image placeholder: observation station --> |
+
+## Build the Model
+
+Mount the camera and micro:bit, aiming the lens at a desktop display area.
 
 ## Hardware Connection
 
@@ -53,6 +54,22 @@ This project uses **Microsoft MakeCode** for block-based programming.
 2. In **Extensions**, search for `planetX-AI` and add the AI Lens Pro extension.
 3. In the toolbox, find the **AI Lens Pro** Basic Settings and object recognition blocks, and the micro:bit LED display and serial blocks.
 4. After downloading and connecting the device, open MakeCode's device data viewer in a browser that supports WebUSB.
+
+## Program Overview
+
+Read the count each frame, then show a prompt in the priority order mouse, keyboard, other objects. Output the name and count through serial so you can compare them with the camera view.
+
+[Open the example program](https://makecode.microbit.org/_auEd2fihkXwk).
+
+See the detailed steps below.
+
+## Demonstration
+
+A mouse produces M, a keyboard produces K, and other supported objects produce O. Serial output shows the central target's name and count. Remove the objects to clear the screen.
+
+[See the demonstration image above](#introduction).
+
+<!-- Video placeholder: single-object and multiple-object comparisons -->
 
 ## Example Program: Display an Object Category
 
@@ -128,13 +145,16 @@ Forever
 2. Power on the camera, start the controller, and open the device data viewer.
 3. Show a mouse and keyboard separately, then together. Compare the LED prompt, name, and count.
 
-## Demonstration
+## Teaching Notes
 
-A mouse produces M, a keyboard produces K, and other supported objects produce O. Serial output shows the central target's name and count. Remove the objects to clear the screen.
+Use the following sections for classroom activities, discussion and further exploration.
 
-![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/sensor/planet-x-sensors/ai-lens-pro/ai-lens-pro-objectrecognition-01.gif)
+## Detailed Learning Objectives
 
-<!-- Video placeholder: single-object and multiple-object comparisons -->
+1. Distinguish built-in object recognition from self-learning classification.
+2. Check whether a specified object is present.
+3. Read the object count and central target's name.
+4. Compare results across backgrounds, angles, and distances.
 
 ## Learning Connections
 

@@ -13,18 +13,15 @@ Recognize colors and automatically move balls into matching bins
 
 ## Introduction
 
-How does a sorting machine separate products by color? Mount AI Lens Pro on a model sorting station, identify a red or blue ball at the loading position, and control motors to turn, release the ball, and return.
-
-This project uses **Color Recognition** to identify the ball's surface color. Load only one ball at a time and let it cover the sampling region at the image center. Wait until sorting finishes before loading the next ball.
+Identify a red or blue ball with AI Lens Pro, then drive the sorting mechanism and return it to its starting position. Load one ball at a time.
 
 <!-- Image placeholder: completed station with loading point and red/blue bins -->
+![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/sensor/planet-x-sensors/ai-lens-pro/ai-lens-pro-colorrecognition-01.gif)
 
 ## Learning Objectives
 
 1. Distinguish standard color recognition from learned color recognition.
 2. Refresh images and check for red and blue.
-3. Use fixed-angle motor movements to sort objects.
-4. Use task states to prevent repeated commands during an action.
 
 ## Materials
 
@@ -36,6 +33,10 @@ This project uses **Color Recognition** to identify the ball's surface color. Lo
 | IIC and motor cables | As required | <!-- Image placeholder: cables --> |
 | Sorting mechanism with red and blue bins | 1 set | <!-- Image placeholder: sorting structure --> |
 | Red and blue balls | Several of each | <!-- Image placeholder: balls --> |
+
+## Build the Model
+
+Build the sorting station, release mechanism and red/blue bins; aim the camera at the loading position.
 
 ## Hardware Connection
 
@@ -59,6 +60,22 @@ This project uses **Microsoft MakeCode** for block-based programming.
 4. In the toolbox, find the **AI Lens Pro** Basic Settings and Color Recognition blocks, and the Nezha Pro motor control blocks.
 
 <!-- Image placeholder: adding planetX-AI and Nezha Pro extensions -->
+
+## Program Overview
+
+Create **Task Started** and **Target Color**. Detect color while idle. Lock the task once red or blue is recognized, finish the entire motion sequence, and return to idle.
+
+[Open the example program](https://makecode.microbit.org/_ewM6y56YCb0v).
+
+See the detailed steps below.
+
+## Demonstration
+
+Red balls go to the red bin and blue balls to the blue bin. The mechanism returns to the loading position after release. Other colors do not trigger sorting.
+
+[See the demonstration image above](#introduction).
+
+<!-- Video placeholder: continuous red/blue sorting and return -->
 
 ## Example Program: Recognize a Color and Complete One Sort
 
@@ -119,13 +136,16 @@ Forever
 2. Power on AI Lens Pro before the controller program and check the mechanism without a ball.
 3. Load one red ball. After sorting and returning, test a blue ball.
 
-## Demonstration
+## Teaching Notes
 
-Red balls go to the red bin and blue balls to the blue bin. The mechanism returns to the loading position after release. Other colors do not trigger sorting.
+Use the following sections for classroom activities, discussion and further exploration.
 
-![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/sensor/planet-x-sensors/ai-lens-pro/ai-lens-pro-colorrecognition-01.gif)
+## Detailed Learning Objectives
 
-<!-- Video placeholder: continuous red/blue sorting and return -->
+1. Distinguish standard color recognition from learned color recognition.
+2. Refresh images and check for red and blue.
+3. Use fixed-angle motor movements to sort objects.
+4. Use task states to prevent repeated commands during an action.
 
 ## Learning Connections
 

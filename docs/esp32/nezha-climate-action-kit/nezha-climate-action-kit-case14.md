@@ -30,7 +30,7 @@ sidebar_position: 15
 
 另需电脑和支持数据传输的 USB 数据线，用于编写和下载程序。
 
-MicroBlocks 是一个图形化编程平台，可通过拖拽积木编写并运行程序；[访问临时平台](https://www.smartiot.space/microblocks)。
+**本案例程序通过 MicroBlocks 图形化编程平台实现，可通过拖拽积木编写并运行程序。[访问临时平台](https://www.smartiot.space/microblocks)。**
 
 ## 搭建步骤
 

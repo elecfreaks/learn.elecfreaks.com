@@ -28,7 +28,7 @@ sidebar_position: 2
 
 另需电脑和支持数据传输的 USB 数据线，用于编写和下载程序。
 
-MicroBlocks 是一个图形化编程平台，可通过拖拽积木编写并运行程序；[访问临时平台](https://www.smartiot.space/microblocks)。
+**本案例程序通过 MicroBlocks 图形化编程平台实现，可通过拖拽积木编写并运行程序。[访问临时平台](https://www.smartiot.space/microblocks)。**
 
 <!-- 图片占位符：教学准备 / 套装与主要模块合照 -->
 <!-- 建议文件名：./images/urban-light-observer-materials.png -->
@@ -80,6 +80,8 @@ MicroBlocks 是一个图形化编程平台，可通过拖拽积木编写并运�
 
 <!-- 图片占位符：案例运行效果图或演示动图 -->
 <!-- 建议文件名：./images/urban-light-observer-demo.gif -->
+
+![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-case01-001.gif)
 
 ## 详细程序设计
 

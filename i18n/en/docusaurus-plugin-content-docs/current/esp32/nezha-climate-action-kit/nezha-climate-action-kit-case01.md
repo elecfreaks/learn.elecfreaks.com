@@ -28,7 +28,7 @@ In this project, you will:
 
 Also prepare a computer and a USB data cable for programming and downloading.
 
-MicroBlocks is a visual programming platform where you can build and run programs by dragging blocks; [open the temporary platform](https://www.smartiot.space/microblocks).
+**This project uses the MicroBlocks visual programming platform to create and run its program by dragging blocks. [Open the temporary platform](https://www.smartiot.space/microblocks).**
 
 <!-- Image placeholder: preparation / kit and main modules -->
 <!-- Suggested filename: ./images/urban-light-observer-materials.png -->
@@ -80,6 +80,8 @@ When the program runs, the Urban Light Monitor can demonstrate the following res
 
 <!-- Image placeholder: project in operation or animated demonstration -->
 <!-- Suggested filename: ./images/urban-light-observer-demo.gif -->
+
+![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-case01-001.gif)
 
 ## Detailed Program Design
 

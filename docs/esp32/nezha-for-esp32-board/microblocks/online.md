@@ -12,9 +12,9 @@ sidebar_position: 2
 
 <!-- 内部测试入口：https://www.smartiot.space/microblocks/；SmartIoT 分支用于早期测试，产品正式上线后将关闭。 -->
 
-测试版网站：https://microblocks.fun/run-pilot/
+官方测试版网站：https://microblocks.fun/run-pilot/
 
-【产品正式推出后，请使用Microblocks官方平台 https://microblocksfun.cn/run/microblocks.html 】
+<!--【产品正式推出后，请使用Microblocks官方平台 https://microblocksfun.cn/run/microblocks.html 】-->
 
 ***
 

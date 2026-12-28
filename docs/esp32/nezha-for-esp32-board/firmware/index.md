@@ -29,13 +29,13 @@ __方法一：SmartoIot平台烧录(本方法仅测试版使用，推荐使用�
 
 __方法二：Microblocks平台url固件升级__
 
-- 步骤一：在Microblocks平台上选择使用url进行固件升级
+- 步骤一：在Microblocks平台(https://microblocks.fun/run-pilot/)左上角设置菜单打开高级模式，并选择使用url进行固件升级
 
 ![选择使用url进行固件升级](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/images/nezha-for-esp32-board-116.png)
 
 - 步骤二：下载想要升级的固件文件
 
-【固件版本：V0.9.3  固件更新日期：26/12/10】
+【固件版本：V1.1.7  固件更新日期：26/12/10】
 
 复制固件url：https://www.smartiot.space/static_resource/NEZHA-ESP32-S3_all.bin
 

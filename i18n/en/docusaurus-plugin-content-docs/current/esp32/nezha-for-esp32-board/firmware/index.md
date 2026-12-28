@@ -39,7 +39,7 @@ Step 5: Disconnect and restart the Nezha ESP32 Main Controller.
 
 ## Method 2:
 
-1. In MicroBlocks, select the option to update firmware from a URL.
+1. On the Microblocks platform (https://microblocks.fun/run-pilot/), go to the Settings menu in the top-left corner and turn on Advanced Mode,then select the option to update firmware from a URL.
 
 ![Select the firmware update from URL option](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/i18n/en/docusaurus-plugin-content-docs/current/esp32/images/nezha-for-esp32-board-en-116.png)
 

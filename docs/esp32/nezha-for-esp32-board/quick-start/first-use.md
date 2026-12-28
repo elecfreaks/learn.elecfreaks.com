@@ -11,7 +11,7 @@ sidebar_position: 2
 3、通过按键进入板载亮度检测程序（A键返回，B键确认，C键切换）
 4、用手按压左上角的亮度传感器，看示数是否正确变化
 
-<div style="position: relative; width: 100%; padding-top: 56.25%; overflow: hidden;"> <video controls src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/files/nezha-esp32-quick-start.mp4" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: contain;"></video> </div>
+<div style={{position: "relative", width: "100%", paddingTop: "56.25%", overflow: "hidden"}}> <video controls src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/files/nezha-esp32-quick-start.mp4" style={{position: "absolute", top: 0, left: 0, width: "100%", height: "100%", objectFit: "contain"}}></video> </div>
 
 
 ## 检查固件是否为最新版本

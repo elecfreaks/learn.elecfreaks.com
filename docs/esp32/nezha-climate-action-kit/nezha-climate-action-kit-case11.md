@@ -54,6 +54,10 @@ sidebar_position: 12
 <!-- 图片占位符：积木搭建步骤图，可按步骤 1、步骤 2……依次插入 -->
 <!-- 建议文件名：./images/urban-heat-island-rover-build-01.png 等 -->
 
+**注意:** 受限于部分配件模型暂缺，目前仅演示主要搭建过程，完整组装指南后续补充.
+
+<embed src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/files/nezha-esp32-climate-action-kit-case11-Urban-Heat-Island-Explorer.pdf" type="application/pdf" width="100%" height="600px" />
+
 ## 硬件连接
 
 关闭电源后，按照下表连接模块：
@@ -71,11 +75,11 @@ sidebar_position: 12
 
 ## 程序设计
 
+城市热岛探测车ubp文件[点击下载](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/files/nezha-esp32-climate-action-kit-case11.ubp)
+
 控制小车依次前往测量点、停车并等待稳定，再采集和记录环境数据。
 
 查看[案例 11 编程积木](./index.mdx#case-11-code)；详细步骤见后文。
-
-城市热岛探测车ubp文件[点击下载](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/files/nezha-esp32-climate-action-kit-case11.ubp)
 
 ## 案例演示
 

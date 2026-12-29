@@ -47,6 +47,8 @@ sidebar_position: 4
 <!-- 图片占位符：积木搭建步骤图，可按步骤 1、步骤 2……依次插入 -->
 <!-- 建议文件名：./images/tilt-safety-weather-tower-build-01.png 等 -->
 
+<embed src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/files/nezha-esp32-climate-action-kit-case03-Tilt-Alert-Weather-Tower.pdf" type="application/pdf" width="100%" height="600px" />
+
 ## 硬件连接
 
 关闭电源后，按照下表连接模块：
@@ -62,9 +64,9 @@ sidebar_position: 4
 
 ## 程序设计
 
-先记录模型直立时的基准姿态，再比较当前读数；偏差超过阈值时提醒。姿态输出以实际固件和积木支持为准。
-
 倾斜安全气象塔ubp文件[点击下载](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/files/nezha-esp32-climate-action-kit-case03.ubp)
+
+先记录模型直立时的基准姿态，再比较当前读数；偏差超过阈值时提醒。姿态输出以实际固件和积木支持为准。
 
 查看[案例 03 编程积木](./index.mdx#case-03-code)；详细步骤见后文。
 

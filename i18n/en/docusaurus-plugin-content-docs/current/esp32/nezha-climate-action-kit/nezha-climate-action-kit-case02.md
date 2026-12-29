@@ -48,6 +48,10 @@ Check the following as you build:
 <!-- Image placeholder: building steps; insert images for Step 1, Step 2, and so on -->
 <!-- Suggested filename: ./images/urban-sound-observer-build-01.png and so on -->
 
+<embed src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/files/nezha-esp32-climate-action-kit-case02-Urban-Noise-Monitor.pdf" type="application/pdf" width="100%" height="600px" />
+
+
+
 ## Hardware Connections
 
 Turn off the power, then connect the modules as shown below:
@@ -64,11 +68,11 @@ Onboard functions require no external wiring. For external modules, confirm comp
 
 ## Program Design
 
+Urban Noise Monitor UBP file [Download](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/files/nezha-esp32-climate-action-kit-case02.ubp)
+
 Read and display relative sound strength; show a reminder when it exceeds the threshold.
 
 See [Case 02 programming blocks](./index.mdx#case-02-code); detailed steps follow below.
-
-Urban Noise Monitor UBP file [Download](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/files/nezha-esp32-climate-action-kit-case02.ubp)
 
 ## Project Demonstration
 

@@ -47,6 +47,9 @@ Check the following as you build:
 <!-- Image placeholder: building steps; insert images for Step 1, Step 2, and so on -->
 <!-- Suggested filename: ./images/tilt-safety-weather-tower-build-01.png and so on -->
 
+<embed src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/files/nezha-esp32-climate-action-kit-case03-Tilt-Alert-Weather-Tower.pdf" type="application/pdf" width="100%" height="600px" />
+
+
 ## Hardware Connections
 
 Turn off the power, then connect the modules as shown below:
@@ -62,11 +65,11 @@ Onboard functions require no external wiring. For external modules, confirm comp
 
 ## Program Design
 
+Tilt-Alert Weather Tower UBP file [Download](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/files/nezha-esp32-climate-action-kit-case03.ubp)
+
 Record a stable upright reference, then warn when the current reading differs by more than the threshold. Available motion data depends on the firmware and blocks.
 
 See [Case 03 programming blocks](./index.mdx#case-03-code); detailed steps follow below.
-Tilt-Alert Weather Tower UBP file [Download](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/files/nezha-esp32-climate-action-kit-case03.ubp)
-
 
 ## Project Demonstration
 

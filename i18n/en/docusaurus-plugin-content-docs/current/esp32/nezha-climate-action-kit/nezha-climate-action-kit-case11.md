@@ -54,6 +54,10 @@ Check the following as you build:
 <!-- Image placeholder: building steps; insert images for Step 1, Step 2, and so on -->
 <!-- Suggested filename: ./images/urban-heat-island-rover-build-01.png and so on -->
 
+**Note:** Due to missing components, only the core assembly is demonstrated for now. The full build instructions will be added soon.
+
+<embed src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/files/nezha-esp32-climate-action-kit-case11-Urban-Heat-Island-Explorer.pdf" type="application/pdf" width="100%" height="600px" />
+
 ## Hardware Connections
 
 Turn off the power, then connect the modules as shown below:
@@ -71,11 +75,11 @@ Onboard functions require no external wiring. For external modules, confirm comp
 
 ## Program Design
 
+Urban Heat Island Explorer UBP file [Download](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/files/nezha-esp32-climate-action-kit-case11.ubp)
+
 Move to each measurement point, stop and wait for readings to stabilize, then record the environmental data.
 
 See [Case 11 programming blocks](./index.mdx#case-11-code); detailed steps follow below.
-
-Urban Heat Island Explorer UBP file [Download](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/files/nezha-esp32-climate-action-kit-case11.ubp)
 
 ## Project Demonstration
 

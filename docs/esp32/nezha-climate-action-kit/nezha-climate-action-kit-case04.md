@@ -51,6 +51,8 @@ sidebar_position: 5
 <!-- 图片占位符：积木搭建步骤图，可按步骤 1、步骤 2……依次插入 -->
 <!-- 建议文件名：./images/iot-urban-microenvironment-dashboard-build-01.png 等 -->
 
+<embed src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/files/nezha-esp32-climate-action-kit-case04-IoT-Urban-Microclimate-Dashboard.pdf" type="application/pdf" width="100%" height="600px" />
+
 ## 硬件连接
 
 关闭电源后，按照下表连接模块：
@@ -68,9 +70,9 @@ sidebar_position: 5
 
 ## 程序设计
 
-配置 Wi-Fi 和平台字段，循环显示温湿度与光照，并按设定间隔上传；断网时继续本地显示。
-
 IoT 城市微环境看板ubp文件[点击下载](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/files/nezha-esp32-climate-action-kit-case04.ubp)
+
+配置 Wi-Fi 和平台字段，循环显示温湿度与光照，并按设定间隔上传；断网时继续本地显示。
 
 查看[案例 04 编程积木](./index.mdx#case-04-code)；详细步骤见后文。
 

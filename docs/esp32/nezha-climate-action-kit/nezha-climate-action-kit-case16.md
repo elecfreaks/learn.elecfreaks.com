@@ -64,7 +64,7 @@ sidebar_position: 17
 <!-- 图片占位符：积木搭建步骤图，可按步骤 1、步骤 2……依次插入 -->
 <!-- 建议文件名：./images/urban-climate-safety-station-build-01.png 等 -->
 
-**注意:** 受限于部分配件暂缺，目前仅演示主要搭建过程，完整组装指南后续补充.
+**注意:** 受限于部分配件模型暂缺，目前仅演示主要搭建过程，完整组装指南后续补充.
 
 <embed src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/files/nezha-esp32-climate-action-kit-case16-Urban-Climate-Safety-Station.pdf" type="application/pdf" width="100%" height="600px" />
 

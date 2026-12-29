@@ -46,6 +46,10 @@ sidebar_position: 3
 <!-- 图片占位符：积木搭建步骤图，可按步骤 1、步骤 2……依次插入 -->
 <!-- 建议文件名：./images/urban-sound-observer-build-01.png 等 -->
 
+<embed src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/files/nezha-esp32-climate-action-kit-case02-Urban-Noise-Monitor.pdf" type="application/pdf" width="100%" height="600px" />
+
+
+
 ## 硬件连接
 
 关闭电源后，按照下表连接模块：
@@ -62,11 +66,11 @@ sidebar_position: 3
 
 ## 程序设计
 
+城市噪音观察器ubp文件[点击下载](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/files/nezha-esp32-climate-action-kit-case02.ubp)
+
 循环读取相对声音强度，显示读数，并在超过阈值时给出提示。
 
 查看[案例 02 编程积木](./index.mdx#case-02-code)；详细步骤见后文。
-
-城市噪音观察器ubp文件[点击下载](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/files/nezha-esp32-climate-action-kit-case02.ubp)
 
 ## 案例演示
 

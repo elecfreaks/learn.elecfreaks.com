@@ -8,7 +8,7 @@ sidebar_position: 5
 
 ## 案例简介
 
-采集温湿度和板载相对光照数据，在屏幕显示，并通过 Wi-Fi 上传到 SmartIoT。
+搭建城市花园观察台，采集温湿度和相对光照数据，在屏幕显示，并通过 Wi-Fi 将记录上传到 SmartIoT。
 
 <!-- 图片占位符：IoT 城市微环境看板成品图 -->
 <!-- 建议文件名：./images/iot-urban-microenvironment-dashboard.png -->
@@ -40,7 +40,7 @@ sidebar_position: 5
 
 ## 搭建步骤
 
-搭建IoT 城市微环境看板的底座、主控安装位和相关功能结构。
+按照搭建指南搭建城市花园观察台和主控安装位。
 
 搭建时重点检查：
 
@@ -69,6 +69,8 @@ sidebar_position: 5
 ## 程序设计
 
 配置 Wi-Fi 和平台字段，循环显示温湿度与光照，并按设定间隔上传；断网时继续本地显示。
+
+IoT 城市微环境看板ubp文件[点击下载](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/files/nezha-esp32-climate-action-kit-case04.ubp)
 
 查看[案例 04 编程积木](./index.mdx#case-04-code)；详细步骤见后文。
 
@@ -138,7 +140,7 @@ sidebar_position: 5
 | --- | ---: | --- | --- |
 | 本地采样间隔 | 按实际情况设置 | 可与上传间隔不同 | 按观察需要设置 |
 | 上传间隔 | 按实际情况设置 | 课堂可从较低频率开始 | 以平台频率限制为准 |
-| 字段与单位 | 按实际情况设置 | 记录相对光照和声音读数 | 与平台字段及单位一一对应 |
+| 字段与单位 | 按实际情况设置 | 记录相对光照读数 | 与平台字段及单位一一对应 |
 
 ### 编程思路：按步骤搭建
 

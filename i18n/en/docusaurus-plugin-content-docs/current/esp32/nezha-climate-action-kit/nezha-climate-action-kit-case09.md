@@ -71,6 +71,8 @@ Onboard functions require no external wiring. For external modules, confirm comp
 
 ## Program Design
 
+Urban Weather Trend Logger UBP file [Download](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/files/nezha-esp32-climate-action-kit-case09.ubp)
+
 Read and record pressure, temperature, humidity and UV at intervals; upload the same set of readings when connected.
 
 See [Case 09 programming blocks](./index.mdx#case-09-code); detailed steps follow below.

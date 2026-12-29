@@ -65,6 +65,8 @@ Onboard functions require no external wiring. For external modules, confirm comp
 
 ## Program Design
 
+Automatic Cooling Fan UBP file [Download](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/files/nezha-esp32-climate-action-kit-case05.ubp)
+
 Read temperature and use separate start and stop thresholds to control the fan. Stop the fan and show a message if reading fails.
 
 See [Case 05 programming blocks](./index.mdx#case-05-code); detailed steps follow below.

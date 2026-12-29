@@ -65,6 +65,8 @@ Onboard functions require no external wiring. For external modules, confirm comp
 
 ## Program Design
 
+Low-Carbon Travel Check-In Station UBP file [Download](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/files/nezha-esp32-climate-action-kit-case07.ubp)
+
 Read an RFID card and update the check-in count; require card removal before counting again. An optional gate moves within safe limits.
 
 See [Case 07 programming blocks](./index.mdx#case-07-code); detailed steps follow below.

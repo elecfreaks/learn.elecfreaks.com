@@ -65,6 +65,8 @@ sidebar_position: 6
 
 ## 程序设计
 
+自动降温风扇ubp文件[点击下载](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/files/nezha-esp32-climate-action-kit-case05.ubp)
+
 读取温度并按开启、关闭阈值控制风扇；读取失败时停止风扇并提示。
 
 查看[案例 05 编程积木](./index.mdx#case-05-code)；详细步骤见后文。

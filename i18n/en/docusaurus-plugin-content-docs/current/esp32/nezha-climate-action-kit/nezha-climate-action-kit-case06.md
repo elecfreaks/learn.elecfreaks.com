@@ -64,6 +64,8 @@ Onboard functions require no external wiring. For external modules, confirm comp
 
 ## Program Design
 
+Smart Shade Station UBP file [Download](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/files/nezha-esp32-climate-action-kit-case06.ubp)
+
 Read light and determine the target shade state; move the motor to a safe position only when the state changes.
 
 See [Case 06 programming blocks](./index.mdx#case-06-code); detailed steps follow below.

@@ -86,6 +86,8 @@ sidebar_position: 17
 
 ## 程序设计
 
+城市气候安全站ubp文件[点击下载](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/files/nezha-esp32-climate-action-kit-case16.ubp)
+
 定时读取各传感器并协调风扇、遮阳和警戒状态；共享执行器时让警戒优先，联网可用时上传数据。
 
 查看[案例 16 编程积木](./index.mdx#case-16-code)；详细步骤见后文。

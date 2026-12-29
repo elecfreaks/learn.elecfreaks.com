@@ -8,7 +8,7 @@ sidebar_position: 4
 
 ## 案例简介
 
-搭建气象塔模型，利用主控盒支持的姿态数据检测倾斜，并在超过阈值时发出提醒。
+搭建沿海海上风电平台模型，利用主控盒的姿态数据观察平台晃动和倾斜，并在倾斜超过阈值时发出提醒。
 
 <!-- 图片占位符：倾斜安全气象塔成品图 -->
 <!-- 建议文件名：./images/tilt-safety-weather-tower.png -->
@@ -36,7 +36,7 @@ sidebar_position: 4
 
 ## 搭建步骤
 
-搭建倾斜安全气象塔的底座、主控安装位和相关功能结构。
+按照搭建指南搭建海上风电平台和主控安装位。
 
 搭建时重点检查：
 
@@ -63,6 +63,8 @@ sidebar_position: 4
 ## 程序设计
 
 先记录模型直立时的基准姿态，再比较当前读数；偏差超过阈值时提醒。姿态输出以实际固件和积木支持为准。
+
+倾斜安全气象塔ubp文件[点击下载](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/files/nezha-esp32-climate-action-kit-case03.ubp)
 
 查看[案例 03 编程积木](./index.mdx#case-03-code)；详细步骤见后文。
 

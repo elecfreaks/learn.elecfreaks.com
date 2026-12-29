@@ -62,6 +62,8 @@ sidebar_position: 14
 
 ## 程序设计
 
+紫外线健康守护站ubp文件[点击下载](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/files/nezha-esp32-climate-action-kit-case13.ubp)
+
 平滑紫外线相对读数并按课堂阈值分级；等级变化时将指针移至安全位置。
 
 查看[案例 13 编程积木](./index.mdx#case-13-code)；详细步骤见后文。

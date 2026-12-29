@@ -8,7 +8,7 @@ sidebar_position: 5
 
 ## Project Introduction
 
-Measure temperature, humidity and relative light, display the readings, and upload them to SmartIoT over Wi-Fi.
+Build an urban garden observation station to collect temperature, humidity, and relative light readings, display them locally, and upload records to SmartIoT over Wi-Fi.
 
 <!-- Image placeholder: finished IoT Urban Microclimate Dashboard model -->
 <!-- Suggested filename: ./images/iot-urban-microenvironment-dashboard.png -->
@@ -40,7 +40,7 @@ Data upload also requires a compatible wireless network and a configured SmartIo
 
 ## Build the Model
 
-Follow the building instructions to construct the base, controller mount, and functional structures of the IoT Urban Microclimate Dashboard.
+Follow the building instructions to construct the urban garden observation station and controller mount.
 
 Check the following as you build:
 
@@ -68,7 +68,9 @@ Onboard functions require no external wiring. For external modules, confirm comp
 
 ## Program Design
 
-Configure Wi-Fi and platform fields, display readings, and upload them at intervals. Continue local display when offline.
+IoT Urban Microclimate Dashboard UBP file [Download](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/files/nezha-esp32-climate-action-kit-case04.ubp)
+
+Configure Wi-Fi and platform fields, display temperature, humidity and light readings, and upload them at intervals. Continue local display when offline.
 
 See [Case 04 programming blocks](./index.mdx#case-04-code); detailed steps follow below.
 
@@ -107,7 +109,7 @@ Suggested controller screen layout:
 | Screen row | Display content |
 | ---: | --- |
 | Row 1 | Environmental data |
-| Row 2 | Sampled light, sound, and orientation values |
+| Row 2 | Sampled light value |
 | Row 3 | Operating status |
 | Row 4 | Online / Offline |
 
@@ -140,7 +142,7 @@ Repeat the following tasks in the `forever` loop:
 | --- | ---: | --- | --- |
 | Local sampling interval | Set for the activity | May differ from the upload interval | Set according to observation needs |
 | Upload interval | Set for the activity | Start with a lower frequency in class | Follow the platform's rate limits |
-| Fields and units | Set for the activity | Relative light and sound readings are uncalibrated | Match each platform field and unit explicitly |
+| Fields and units | Set for the activity | Relative light readings are uncalibrated | Match each platform field and unit explicitly |
 
 ### Programming steps
 

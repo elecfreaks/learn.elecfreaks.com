@@ -57,6 +57,8 @@ sidebar_position: 13
 
 ## 程序设计
 
+城市智能节能路灯ubp文件[点击下载](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/files/nezha-esp32-climate-action-kit-case12.ubp)
+
 根据光照切换日夜状态；夜间新刷卡后临时增强模拟照明，计时结束恢复。
 
 查看[案例 12 编程积木](./index.mdx#case-12-code)；详细步骤见后文。

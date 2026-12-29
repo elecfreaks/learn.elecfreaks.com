@@ -56,6 +56,8 @@ sidebar_position: 15
 
 ## 程序设计
 
+智慧绿色建筑ubp文件[点击下载](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/files/nezha-esp32-climate-action-kit-case14.ubp)
+
 根据温度分级开窗和启动风扇，温度下降时按复位阈值依次关闭。
 
 查看[案例 14 编程积木](./index.mdx#case-14-code)；详细步骤见后文。

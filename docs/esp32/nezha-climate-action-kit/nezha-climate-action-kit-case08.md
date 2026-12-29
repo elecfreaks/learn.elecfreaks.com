@@ -72,6 +72,8 @@ sidebar_position: 9
 
 ## 程序设计
 
+积水警戒闸门ubp文件[点击下载](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/files/nezha-esp32-climate-action-kit-case08.ubp)
+
 读取水位并判断警戒状态；状态变化时移动警戒杆，屏幕显示结果。
 
 查看[案例 08 编程积木](./index.mdx#case-08-code)；详细步骤见后文。

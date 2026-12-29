@@ -45,6 +45,7 @@ Check the following as you build:
 
 <embed src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/files/nezha-esp32-climate-action-kit-case01-Urban-Light-Monitor.pdf" type="application/pdf" width="100%" height="600px" />
 
+
 ## Hardware Connections
 
 Turn off the power, then connect the modules as shown below:

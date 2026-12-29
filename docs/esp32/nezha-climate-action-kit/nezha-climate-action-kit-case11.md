@@ -75,6 +75,8 @@ sidebar_position: 12
 
 查看[案例 11 编程积木](./index.mdx#case-11-code)；详细步骤见后文。
 
+城市热岛探测车ubp文件[点击下载](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/files/nezha-esp32-climate-action-kit-case11.ubp)
+
 ## 案例演示
 
 程序运行后，城市热岛探测车可以呈现以下效果：

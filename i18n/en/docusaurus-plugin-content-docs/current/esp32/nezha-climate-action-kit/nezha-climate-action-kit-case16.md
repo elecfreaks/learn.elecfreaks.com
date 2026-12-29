@@ -86,6 +86,8 @@ Onboard functions require no external wiring. For external modules, confirm comp
 
 ## Program Design
 
+Urban Climate Safety Station UBP file [Download](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/files/nezha-esp32-climate-action-kit-case16.ubp)
+
 Sample sensors and coordinate fan, shade and warning states. Give warnings priority when an actuator is shared; upload data when connected.
 
 See [Case 16 programming blocks](./index.mdx#case-16-code); detailed steps follow below.

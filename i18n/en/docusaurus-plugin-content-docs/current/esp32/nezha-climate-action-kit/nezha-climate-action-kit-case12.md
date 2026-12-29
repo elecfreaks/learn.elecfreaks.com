@@ -52,6 +52,8 @@ Follow the [Nezha For ESP32 Board setup](../nezha-for-esp32-board/index.md) for 
 
 ## Programming
 
+Smart Energy-Saving Streetlight UBP file [Download](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/files/nezha-esp32-climate-action-kit-case12.ubp)
+
 Switch simulated lighting between day and night states; a new card event temporarily enhances lighting at night.
 
 See [Case 12 programming blocks](./index.mdx#case-12-code); detailed steps follow below.

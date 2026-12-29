@@ -8,7 +8,7 @@ sidebar_position: 4
 
 ## Project Introduction
 
-Build a weather tower and use supported onboard motion data to detect and warn about tilt.
+Build a coastal offshore wind power platform. Use the controller's onboard motion data to monitor shaking and tilt and display a warning when the tilt exceeds the threshold.
 
 <!-- Image placeholder: finished Tilt-Alert Weather Tower model -->
 <!-- Suggested filename: ./images/tilt-safety-weather-tower.png -->
@@ -36,7 +36,7 @@ Also prepare a computer and a USB data cable for programming and downloading.
 
 ## Build the Model
 
-Follow the building instructions to construct the base, controller mount, and functional structures of the Tilt-Alert Weather Tower.
+Follow the building instructions to construct the offshore wind power platform and controller mount.
 
 Check the following as you build:
 
@@ -65,6 +65,8 @@ Onboard functions require no external wiring. For external modules, confirm comp
 Record a stable upright reference, then warn when the current reading differs by more than the threshold. Available motion data depends on the firmware and blocks.
 
 See [Case 03 programming blocks](./index.mdx#case-03-code); detailed steps follow below.
+Tilt-Alert Weather Tower UBP file [Download](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/files/nezha-esp32-climate-action-kit-case03.ubp)
+
 
 ## Project Demonstration
 

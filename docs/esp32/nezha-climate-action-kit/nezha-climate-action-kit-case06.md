@@ -64,6 +64,8 @@ sidebar_position: 7
 
 ## 程序设计
 
+智能遮阳站ubp文件[点击下载](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/files/nezha-esp32-climate-action-kit-case06.ubp)
+
 读取光照并判断目标状态，仅在状态变化时驱动遮阳电机到安全位置。
 
 查看[案例 06 编程积木](./index.mdx#case-06-code)；详细步骤见后文。

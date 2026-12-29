@@ -8,7 +8,7 @@ sidebar_position: 3
 
 ## 案例简介
 
-利用板载麦克风观察相对声音强度，在声音超过设定阈值时显示提醒。
+搭建一座降噪耳机造型的静音耳机台，主控盒利用板载麦克风检测周围的相对声音强度。当噪音超过设定阈值时，屏幕显示提醒，提示人们可以戴上耳机。
 
 <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-case02-001.png" width="600"/>
 
@@ -35,7 +35,7 @@ sidebar_position: 3
 
 ## 搭建步骤
 
-搭建城市噪音观察器的底座、主控安装位和相关功能结构。
+按照搭建指南搭建耳机造型的静音耳机台和主控安装位。
 
 搭建时重点检查：
 
@@ -65,6 +65,8 @@ sidebar_position: 3
 循环读取相对声音强度，显示读数，并在超过阈值时给出提示。
 
 查看[案例 02 编程积木](./index.mdx#case-02-code)；详细步骤见后文。
+
+城市噪音观察器ubp文件[点击下载](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/files/nezha-esp32-climate-action-kit-case02.ubp)
 
 ## 案例演示
 

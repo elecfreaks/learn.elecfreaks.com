@@ -58,6 +58,8 @@ sidebar_position: 16
 
 ## 程序设计
 
+城市雨水回收站ubp文件[点击下载](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/files/nezha-esp32-climate-action-kit-case15.ubp)
+
 读取水位并识别 RFID 申请，按水位和虚拟预算决定是否分配，再用指针显示结果。
 
 查看[案例 15 编程积木](./index.mdx#case-15-code)；详细步骤见后文。

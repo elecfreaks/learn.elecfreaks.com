@@ -8,9 +8,11 @@ sidebar_position: 3
 
 ## Project Introduction
 
-Use the onboard microphone to observe relative sound levels and display a reminder when a threshold is exceeded.
+Build a quiet headphone station in the shape of noise-reducing headphones. The controller uses its onboard microphone to monitor relative sound levels and displays a reminder when noise exceeds the threshold, suggesting that users put on headphones.
 
 <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-case02-001.png" width="600"/>
+
+
 
 ## Learning Objectives
 
@@ -35,11 +37,11 @@ Also prepare a computer and a USB data cable for programming and downloading.
 
 ## Build the Model
 
-Follow the building instructions to construct the base, controller mount, and functional structures of the Urban Noise Monitor.
+Follow the building instructions to construct the headphone-shaped station and controller mount.
 
 Check the following as you build:
 
-- Build a reminder sign and keep the microphone openings unobstructed.
+- Keep the microphone openings unobstructed.
 - Place the model on a stable surface to avoid interference from rubbing against the table.
 - If using audible reminders, start at a low volume and keep the speaker away from the microphone.
 
@@ -65,6 +67,8 @@ Onboard functions require no external wiring. For external modules, confirm comp
 Read and display relative sound strength; show a reminder when it exceeds the threshold.
 
 See [Case 02 programming blocks](./index.mdx#case-02-code); detailed steps follow below.
+
+Urban Noise Monitor UBP file [Download](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/files/nezha-esp32-climate-action-kit-case02.ubp)
 
 ## Project Demonstration
 

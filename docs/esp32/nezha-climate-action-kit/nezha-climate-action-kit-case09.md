@@ -71,6 +71,8 @@ sidebar_position: 10
 
 ## 程序设计
 
+城市天气趋势记录器ubp文件[点击下载](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/files/nezha-esp32-climate-action-kit-case09.ubp)
+
 按设定间隔读取并记录气压、温湿度和紫外线；联网可用时上传同一组数据。
 
 查看[案例 09 编程积木](./index.mdx#case-09-code)；详细步骤见后文。

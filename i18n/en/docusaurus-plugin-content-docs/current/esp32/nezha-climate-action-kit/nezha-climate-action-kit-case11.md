@@ -75,6 +75,8 @@ Move to each measurement point, stop and wait for readings to stabilize, then re
 
 See [Case 11 programming blocks](./index.mdx#case-11-code); detailed steps follow below.
 
+Urban Heat Island Explorer UBP file [Download](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/files/nezha-esp32-climate-action-kit-case11.ubp)
+
 ## Project Demonstration
 
 When the program runs, the Urban Heat Island Explorer can demonstrate the following results:

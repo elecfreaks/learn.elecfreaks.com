@@ -53,6 +53,8 @@ Follow the [Nezha For ESP32 Board setup](../nezha-for-esp32-board/index.md) for 
 
 ## Programming
 
+Smart Green Building UBP file [Download](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/files/nezha-esp32-climate-action-kit-case14.ubp)
+
 Open the window and start the fan in stages as temperature rises; use reset thresholds to reverse the actions as it falls.
 
 See [Case 14 programming blocks](./index.mdx#case-14-code); detailed steps follow below.

@@ -71,6 +71,8 @@ Onboard functions require no external wiring. For external modules, confirm comp
 
 ## Program Design
 
+Flood Warning Gate UBP file [Download](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/files/nezha-esp32-climate-action-kit-case08.ubp)
+
 Read water level and determine the warning state. Move the barrier when the state changes and show the result.
 
 See [Case 08 programming blocks](./index.mdx#case-08-code); detailed steps follow below.

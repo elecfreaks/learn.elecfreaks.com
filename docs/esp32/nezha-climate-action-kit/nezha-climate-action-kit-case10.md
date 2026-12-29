@@ -71,6 +71,8 @@ RFID 接口与总线须按实际模块确认。接线时请对准接口方向，
 
 ## 程序设计
 
+智慧低碳候车站ubp文件[点击下载](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/files/nezha-esp32-climate-action-kit-case10.ubp)
+
 根据温度控制风扇，根据光照控制遮阳棚，同时检测 RFID 新刷卡并更新次数。
 
 查看[案例 10 编程积木](./index.mdx#case-10-code)；详细步骤见后文。

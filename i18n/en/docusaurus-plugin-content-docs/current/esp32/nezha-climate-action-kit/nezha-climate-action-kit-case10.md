@@ -71,6 +71,8 @@ The RFID sensor uses the IIC interface. Align connectors correctly, and do not c
 
 ## Program Design
 
+Smart Low-Carbon Bus Stop UBP file [Download](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/files/nezha-esp32-climate-action-kit-case10.ubp)
+
 Control the fan from temperature and the shade from light, while counting new RFID card events.
 
 See [Case 10 programming blocks](./index.mdx#case-10-code); detailed steps follow below.

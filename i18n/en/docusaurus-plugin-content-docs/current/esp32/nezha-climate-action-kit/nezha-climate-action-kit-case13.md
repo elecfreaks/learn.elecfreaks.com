@@ -56,6 +56,8 @@ Follow the [Nezha For ESP32 Board setup](../nezha-for-esp32-board/index.md) for 
 
 ## Programming
 
+UV Protection Station UBP file [Download](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/files/nezha-esp32-climate-action-kit-case13.ubp)
+
 Smooth relative UV readings and classify them using classroom thresholds; move the pointer safely when the level changes.
 
 See [Case 13 programming blocks](./index.mdx#case-13-code); detailed steps follow below.

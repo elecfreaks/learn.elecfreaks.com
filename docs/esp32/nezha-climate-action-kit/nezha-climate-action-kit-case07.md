@@ -65,6 +65,8 @@ sidebar_position: 8
 
 ## 程序设计
 
+低碳出行打卡站ubp文件[点击下载](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/files/nezha-esp32-climate-action-kit-case07.ubp)
+
 读取 RFID 卡并更新打卡次数；移开卡片后才允许再次计数，可选闸门按安全行程动作。
 
 查看[案例 07 编程积木](./index.mdx#case-07-code)；详细步骤见后文。

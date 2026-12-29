@@ -64,6 +64,10 @@ Check the following as you build:
 <!-- Image placeholder: building steps; insert images for Step 1, Step 2, and so on -->
 <!-- Suggested filename: ./images/urban-climate-safety-station-build-01.png and so on -->
 
+**Note:** Due to missing components, only the core assembly is demonstrated for now. The full build instructions will be added soon.
+
+<embed src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/files/nezha-esp32-climate-action-kit-case16-Urban-Climate-Safety-Station.pdf" type="application/pdf" width="100%" height="600px" />
+
 ## Hardware Connections
 
 Turn off the power, then connect the modules as shown below:

@@ -15,7 +15,7 @@ sidebar_position: 3
 
 ## Micropython固件
 
-详情可跳转[Micropython固件介绍]https://wiki.elecfreaks.com/esp32/nezha-for-esp32-board/micropython/
+详情可跳转[Micropython固件介绍](https://wiki.elecfreaks.com/esp32/nezha-for-esp32-board/micropython/)
 
 ### Micropython IDE编程
 

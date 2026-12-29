@@ -10,10 +10,13 @@ sidebar_position: 2
 </video>
 
 ## Try the Onboard Brightness Detection
-- Press the power button for 1 second to power on the board.
-- Select a language.
-- Use the buttons to enter the onboard brightness detection program (Button A: Back, Button B: Confirm, Button C: Switch).
-- Press the brightness sensor in the top-left corner with your finger and check whether the displayed value changes accordingly.
+1.Press the power button for 1 second to power on the board.
+
+2.Select a language.
+
+3.Use the buttons to enter the onboard brightness detection program (Button A: Back, Button B: Confirm, Button C: Switch).
+
+4.Press the brightness sensor in the top-left corner with your finger and check whether the displayed value changes accordingly.
 
 <div style={{position: "relative", width: "100%", paddingTop: "56.25%", overflow: "hidden"}}> <video controls src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/files/nezha-esp32-quick-start.mp4" style={{position: "absolute", top: 0, left: 0, width: "100%", height: "100%", objectFit: "contain"}}></video> </div>
 

@@ -18,7 +18,7 @@ Go to the [Microblock Platform](https://microblocks.fun/run-pilot/) . It support
 
 ## MicroPython Firmware
 
-For more information, see [Micropython Firmware]https://wiki.elecfreaks.com/esp32/nezha-for-esp32-board/micropython/.
+For more information, see [Micropython Firmware](https://wiki.elecfreaks.com/esp32/nezha-for-esp32-board/micropython/).
 
 ### Programming with a MicroPython IDE
 Download a MicroPython IDE such as Thonny. Once your program is ready, flash it to the board and run it from the file list.

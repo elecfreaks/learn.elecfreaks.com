@@ -56,7 +56,7 @@ Check the following as you build:
 
 **Note:** Due to missing components, only the core assembly is demonstrated for now. The full build instructions will be added soon.
 
-<embed src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/files/nezha-esp32-climate-action-kit-case11-Urban-Heat-Island-Explorer.pdf" type="application/pdf" width="100%" height="600px" />
+<embed src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/files/nezha-esp32-climate-action-kit-case11-urban-heat-island-explorer.pdf" type="application/pdf" width="100%" height="600px" />
 
 ## Hardware Connections
 

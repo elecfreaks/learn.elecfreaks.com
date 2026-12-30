@@ -43,7 +43,7 @@ sidebar_position: 2
 - 保留传感器周围的空隙，避免积木或线材遮挡。
 - 为每次测量确定相同的摆放高度与朝向。
 
-<embed src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/files/nezha-esp32-climate-action-kit-case01-Urban-Light-Monitor.pdf" type="application/pdf" width="100%" height="600px" />
+<embed src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/files/nezha-esp32-climate-action-kit-case01-urban-light-monitor.pdf" type="application/pdf" width="100%" height="600px" />
 
 ## 硬件连接
 

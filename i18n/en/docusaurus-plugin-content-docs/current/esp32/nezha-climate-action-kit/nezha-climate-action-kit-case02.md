@@ -48,7 +48,7 @@ Check the following as you build:
 <!-- Image placeholder: building steps; insert images for Step 1, Step 2, and so on -->
 <!-- Suggested filename: ./images/urban-sound-observer-build-01.png and so on -->
 
-<embed src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/files/nezha-esp32-climate-action-kit-case02-Urban-Noise-Monitor.pdf" type="application/pdf" width="100%" height="600px" />
+<embed src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/files/nezha-esp32-climate-action-kit-case02-urban-noise-monitor.pdf" type="application/pdf" width="100%" height="600px" />
 
 
 

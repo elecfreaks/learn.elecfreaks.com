@@ -46,7 +46,7 @@ sidebar_position: 3
 <!-- 图片占位符：积木搭建步骤图，可按步骤 1、步骤 2……依次插入 -->
 <!-- 建议文件名：./images/urban-sound-observer-build-01.png 等 -->
 
-<embed src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/files/nezha-esp32-climate-action-kit-case02-Urban-Noise-Monitor.pdf" type="application/pdf" width="100%" height="600px" />
+<embed src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/files/nezha-esp32-climate-action-kit-case02-urban-noise-monitor.pdf" type="application/pdf" width="100%" height="600px" />
 
 
 

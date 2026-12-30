@@ -53,7 +53,7 @@ sidebar_position: 9
 
 **注意:** 受限于部分配件模型暂缺，目前仅演示主要搭建过程，完整组装指南后续补充.
 
-<embed src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/files/nezha-esp32-climate-action-kit-case08-Flood-Warning-Gate.pdf" type="application/pdf" width="100%" height="600px" />
+<embed src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/files/nezha-esp32-climate-action-kit-case08-flood-warning-gate.pdf" type="application/pdf" width="100%" height="600px" />
 
 
 ## 硬件连接

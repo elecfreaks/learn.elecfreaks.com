@@ -43,7 +43,7 @@ Check the following as you build:
 - Leave space around the sensor so that blocks and cables do not obstruct it.
 - Use the same height and orientation for every measurement.
 
-<embed src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/files/nezha-esp32-climate-action-kit-case01-Urban-Light-Monitor.pdf" type="application/pdf" width="100%" height="600px" />
+<embed src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/files/nezha-esp32-climate-action-kit-case01-urban-light-monitor.pdf" type="application/pdf" width="100%" height="600px" />
 
 
 ## Hardware Connections

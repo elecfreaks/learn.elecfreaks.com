@@ -55,6 +55,8 @@ sidebar_position: 10
 <!-- 图片占位符：积木搭建步骤图，可按步骤 1、步骤 2……依次插入 -->
 <!-- 建议文件名：./images/weather-trend-recorder-build-01.png 等 -->
 
+<embed src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/files/nezha-esp32-climate-action-kit-case09-urban-weather-trend-logger.pdf" type="application/pdf" width="100%" height="600px" />
+
 ## 硬件连接
 
 关闭电源后，按照下表连接模块：

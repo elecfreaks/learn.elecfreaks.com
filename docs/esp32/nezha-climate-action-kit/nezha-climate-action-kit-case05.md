@@ -71,6 +71,8 @@ sidebar_position: 6
 
 查看[案例 05 编程积木](./index.mdx#case-05-code)；详细步骤见后文。
 
+![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-case05-003.png)
+
 ## 案例演示
 
 程序运行后，自动降温风扇可以呈现以下效果：
@@ -79,7 +81,7 @@ sidebar_position: 6
 - 风扇启动，显示状态与输出一致。
 - 记录切换情况；测试结束停止风扇。
 
-![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-case05-001.gif)
+![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-case05-004.gif)
 
 <!-- 图片占位符：案例运行效果图或演示动图 -->
 <!-- 建议文件名：./images/automatic-cooling-fan-demo.gif -->

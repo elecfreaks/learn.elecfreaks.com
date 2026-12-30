@@ -1,17 +1,19 @@
 ---
-title: IoT 城市微环境看板
-sidebar_label: 案例四：IoT 城市微环境看板
+title: 植物 IoT 环境看板
+sidebar_label: 案例四：植物 IoT 环境看板
 sidebar_position: 5
 ---
 
-# 案例四：IoT 城市微环境看板
+# 案例四：植物 IoT 环境看板
 
 ## 案例简介
 
-搭建城市花园观察台，采集温湿度和相对光照数据，在屏幕显示，并通过 Wi-Fi 将记录上传到 SmartIoT。
+搭建植物 IoT 环境看板，将模型放在植物附近，观察空气温湿度和相对光照。在主控屏幕显示读数，并配置 Wi-Fi 和 SmartIoT 看板，比较植物周围环境随时间的变化。这里的湿度是空气湿度，不是土壤含水量。
 
-<!-- 图片占位符：IoT 城市微环境看板成品图 -->
+<!-- 图片占位符：植物 IoT 环境看板成品图 -->
 <!-- 建议文件名：./images/iot-urban-microenvironment-dashboard.png -->
+
+<img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-case04-001.png" width="600"/>
 
 ## 教学目标
 
@@ -40,11 +42,11 @@ sidebar_position: 5
 
 ## 搭建步骤
 
-按照搭建指南搭建城市花园观察台和主控安装位。
+按照搭建指南搭建植物观察场景、看板和主控安装位。可在附近放置一盆植物，记录传感器与植物的相对位置。
 
 搭建时重点检查：
 
-- 搭建便于观察的固定底座，保持传感器无遮挡。
+- 搭建稳固底座，保持温湿度传感器和主控光敏位置无遮挡，避免浇水溅湿电子部件。
 - 选择网络覆盖良好且便于教师管理的位置。
 - 标记设备名称和采样地点，避免混淆不同小组的数据。
 
@@ -70,7 +72,7 @@ sidebar_position: 5
 
 ## 程序设计
 
-IoT 城市微环境看板ubp文件[点击下载](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/files/nezha-esp32-climate-action-kit-case04.ubp)
+植物 IoT 环境看板ubp文件[点击下载](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/files/nezha-esp32-climate-action-kit-case04.ubp)
 
 配置 Wi-Fi 和平台字段，循环显示温湿度与光照，并按设定间隔上传；断网时继续本地显示。
 
@@ -78,7 +80,7 @@ IoT 城市微环境看板ubp文件[点击下载](https://wiki-media-ef.oss-cn-ho
 
 ## 案例演示
 
-程序运行后， IoT 城市微环境看板可以呈现以下效果：
+程序运行后， 植物 IoT 环境看板可以呈现以下效果：
 
 - 本地数值变化，平台随后出现对应记录。
 - 名称、数据类型和含义匹配，无错位。
@@ -155,7 +157,7 @@ IoT 城市微环境看板ubp文件[点击下载](https://wiki-media-ef.oss-cn-ho
 完成程序后，按以下顺序测试：
 
 1. **启动检查**：连接设备并运行程序，确认初始化状态与屏幕标签正确。
-2. **连接成功后改变光照**：本地数值变化，平台随后出现对应记录。
+2. **连接成功后遮挡或恢复光照**：本地数值变化，平台随后出现对应记录。
 3. **比对三个字段**：名称、数据类型和含义匹配，无错位。
 4. **临时断网再恢复**：本地仍可显示，离线有提示，恢复后可继续上传。
 5. **复测与记录**：改变一个条件后重复测试，记录输入、输出与结果。
@@ -179,7 +181,7 @@ IoT 城市微环境看板ubp文件[点击下载](https://wiki-media-ef.oss-cn-ho
 
 ## 课程引入
 
-提出任务：教室里的观察器放在窗边，教师能否在电脑上查看它的变化？请学生画出从传感器到看板的数据路径，并预测网络断开时会发生什么。
+提出任务：窗边植物周围的温湿度和光照一天中会怎样变化？能否在电脑上查看这些数据？请学生画出从传感器到看板的数据路径，并预测网络断开时会发生什么。
 
 ## 学习探究
 

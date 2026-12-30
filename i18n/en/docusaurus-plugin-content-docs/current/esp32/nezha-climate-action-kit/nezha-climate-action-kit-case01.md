@@ -82,7 +82,7 @@ When the program runs, the Urban Light Monitor can demonstrate the following res
 <!-- Image placeholder: project in operation or animated demonstration -->
 <!-- Suggested filename: ./images/urban-light-observer-demo.gif -->
 
-![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-case01-001.gif)
+![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-case01-004.gif)
 
 ## Detailed Program Design
 

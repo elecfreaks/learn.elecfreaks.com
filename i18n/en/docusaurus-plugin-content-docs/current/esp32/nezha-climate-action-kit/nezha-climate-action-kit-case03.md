@@ -1,17 +1,19 @@
 ---
-title: Tilt-Alert Weather Tower
-sidebar_label: "Case 03: Tilt-Alert Weather Tower"
+title: Offshore Wind Platform Tilt Monitor
+sidebar_label: "Case 03: Offshore Wind Platform Tilt Monitor"
 sidebar_position: 4
 ---
 
-# Case 03: Tilt-Alert Weather Tower
+# Case 03: Offshore Wind Platform Tilt Monitor
 
 ## Project Introduction
 
-Build a coastal offshore wind power platform. Use the controller's onboard motion data to monitor shaking and tilt and display a warning when the tilt exceeds the threshold.
+Build an offshore wind power platform and simulate how waves might tilt it. Compare supported orientation data with a level reference and display a warning when the deviation exceeds a threshold. The turbine is a model: this project does not generate electricity or measure wind speed.
 
-<!-- Image placeholder: finished Tilt-Alert Weather Tower model -->
+<!-- Image placeholder: finished Offshore Wind Platform Tilt Monitor model -->
 <!-- Suggested filename: ./images/tilt-safety-weather-tower.png -->
+
+<img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-case03-001.png" width="600"/>
 
 ## Learning Objectives
 
@@ -40,7 +42,7 @@ Follow the building instructions to construct the offshore wind power platform a
 
 Check the following as you build:
 
-- Build a tower with a low center of gravity and a wide base, and secure the controller firmly.
+- Assemble and secure the platform, turbine model, and controller according to the guide.
 - Mark the controller's front and axis directions so its mounting direction is not repeatedly changed during debugging.
 - Support the model by hand during small-angle tests and leave space to prevent falls.
 
@@ -65,7 +67,7 @@ Onboard functions require no external wiring. For external modules, confirm comp
 
 ## Program Design
 
-Tilt-Alert Weather Tower UBP file [Download](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/files/nezha-esp32-climate-action-kit-case03.ubp)
+Offshore Wind Platform Tilt Monitor UBP file [Download](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/files/nezha-esp32-climate-action-kit-case03.ubp)
 
 Record a stable upright reference, then warn when the current reading differs by more than the threshold. Available motion data depends on the firmware and blocks.
 
@@ -73,9 +75,9 @@ See [Case 03 programming blocks](./index.mdx#case-03-code); detailed steps follo
 
 ## Project Demonstration
 
-When the program runs, the Tilt-Alert Weather Tower can demonstrate the following results:
+When the program runs, the Offshore Wind Platform Tilt Monitor can demonstrate the following results:
 
-- The tower shows a normal status while upright, with readings close to the saved reference.
+- The platform shows a normal status at its reference position, with readings close to the saved reference.
 - Tilting in the selected direction beyond the threshold produces a warning; returning upright clears it.
 - Tests in another direction reveal which tilts the current program can detect.
 
@@ -135,11 +137,11 @@ Repeat the following tasks in the `forever` loop:
 | Tilt threshold | Set for the activity | An angle-based method requires confirming that the block outputs an angle | Set through model and classroom testing |
 | Reference orientation | Set for the activity | Reset after changing the controller's mounting position | Record while upright and still |
 
-Support the model by hand during testing and tilt it slowly through small angles to prevent falls. Do not use this classroom model to assess the safety of real buildings.
+Support the model by hand during testing and tilt it slowly through small angles to prevent falls. Do not use the classroom model to assess the safety of real offshore installations.
 
 ### Programming steps
 
-1. With the tower upright and still, save a baseline from an available orientation output. Create variables for the current reading, deviation, and threshold.
+1. With the platform level and still, save a baseline from an available orientation output. Create variables for the current reading, deviation, and threshold.
 2. Repeatedly calculate the absolute difference between the current reading and baseline. Display a tilt warning above the threshold and stable otherwise; reset the baseline if the controller is remounted.
 
 ## Test and Troubleshoot
@@ -162,7 +164,7 @@ Use the following material for classroom discussion and extension activities.
 
 ## Detailed Learning Objectives
 
-**Reference value:** a reading saved while the tower is upright. Compare new readings with this starting value to detect a change.
+**Reference value:** a reading saved while the platform is level. Compare new readings with this starting value to detect a change.
 
 After completing this project, students will be able to:
 
@@ -173,9 +175,9 @@ After completing this project, students will be able to:
 
 ## Lesson Starter
 
-Show a block tower with a narrow base and ask students to predict which direction it is most likely to fall. Discuss whether orientation changes can reveal a problem before the tower falls.
+Show the offshore wind platform and discuss how waves might affect its orientation. Can a sensor detect a departure from its reference position and display a warning?
 
-In this lesson, we will act as urban environment designers, build the Tilt-Alert Weather Tower, and test our design through real observations.
+In this lesson, we will act as urban environment designers, build the Offshore Wind Platform Tilt Monitor, and test our design through real observations.
 
 **Project connection:** Extend the threshold decisions from [Case 02](./nezha-climate-action-kit-case02.md) by comparing a reading with an upright reference. Reuse the tilt warning in [the final safety station](./nezha-climate-action-kit-case16.md).
 
@@ -207,7 +209,7 @@ Add a duration condition so that a reminder appears only after tilt persists for
 
 ### Challenge 2: Compare Different Bases
 
-Keep the tower body unchanged and vary the base width. Support the model by hand during small-angle tests and compare structural stability.
+Keep the turbine structure the same and change the width of the platform base. Support the model by hand during small-angle tests and compare structural stability.
 
 ### Challenge 3: Record Maximum Deviation
 
@@ -231,13 +233,13 @@ Angle describes orientation or the amount of tilt, while angular velocity descri
 
 The controller's mounting direction affects orientation readings. Recording the upright value first and then comparing deviations helps distinguish mounting differences from actual tilt.
 
-### What Affects Tower Stability?
+### What Affects Platform Stability?
 
 Base width, center of gravity, and connection strength all affect stability. Change one structural condition at a time and use small-angle tests to compare improvements.
 
 ## FAQ
 
-### What Should I Do If the Tower Reports a Tilt While Upright?
+### What Should I Do If the Platform Reports a Tilt While Level?
 
 Place the model on a level surface, keep it still, and record the upright reference value again. Also check that the controller is firmly mounted and that the program uses the orientation axis that matches its mounting direction.
 

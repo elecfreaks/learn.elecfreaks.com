@@ -81,6 +81,8 @@ Move to each measurement point, stop and wait for readings to stabilize, then re
 
 See [Case 11 programming blocks](./index.mdx#case-11-code); detailed steps follow below.
 
+![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/i18n/en/docusaurus-plugin-content-docs/current/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-en-case11-003.png)
+
 ## Project Demonstration
 
 When the program runs, the Urban Heat Island Explorer can demonstrate the following results:
@@ -89,7 +91,7 @@ When the program runs, the Urban Heat Island Explorer can demonstrate the follow
 - At each sampling stop, students wait for stable readings before recording the location, time, temperature, humidity, and light.
 - Repeated measurements let the group compare nearby air conditions while explaining sunlight, sensor placement, and other influences.
 
-![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-case11-001.gif)
+![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-case11-004.gif)
 
 <!-- Image placeholder: project in operation or animated demonstration -->
 <!-- Suggested filename: ./images/urban-heat-island-rover-demo.gif -->

@@ -1,14 +1,14 @@
 ---
-title: Urban Noise Monitor
-sidebar_label: "Case 02: Urban Noise Monitor"
+title: Quiet Headphone Station
+sidebar_label: "Case 02: Quiet Headphone Station"
 sidebar_position: 3
 ---
 
-# Case 02: Urban Noise Monitor
+# Case 02: Quiet Headphone Station
 
 ## Project Introduction
 
-Build a quiet headphone station in the shape of noise-reducing headphones. The controller uses its onboard microphone to monitor relative sound levels and displays a reminder when noise exceeds the threshold, suggesting that users put on headphones.
+Build a headphone-shaped quiet station. Its onboard microphone observes relative sound levels, and the screen shows a reminder to speak softly or choose a quieter activity when the reading exceeds a threshold. The brick headphones are a model; they do not play audio or actively cancel noise.
 
 <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-case02-001.png" width="600"/>
 
@@ -18,7 +18,7 @@ Build a quiet headphone station in the shape of noise-reducing headphones. The c
 
 In this project, you will:
 
-1. Read sound-level data and understand the datasheet-based method used to estimate noise.
+1. Read relative sound levels and compare different environments.
 2. Use conditional logic to classify readings into different states.
 
 ## Materials and Preparation
@@ -41,7 +41,7 @@ Follow the building instructions to construct the headphone-shaped station and c
 
 Check the following as you build:
 
-- Keep the microphone openings unobstructed.
+- Secure the headphone-shaped structure and controller; leave the microphone openings and screen unobstructed.
 - Place the model on a stable surface to avoid interference from rubbing against the table.
 - If using audible reminders, start at a low volume and keep the speaker away from the microphone.
 
@@ -68,17 +68,19 @@ Onboard functions require no external wiring. For external modules, confirm comp
 
 ## Program Design
 
-Urban Noise Monitor UBP file [Download](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/files/nezha-esp32-climate-action-kit-case02.ubp)
+Quiet Headphone Station UBP file [Download](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/files/nezha-esp32-climate-action-kit-case02.ubp)
 
 Read and display relative sound strength; show a reminder when it exceeds the threshold.
 
 See [Case 02 programming blocks](./index.mdx#case-02-code); detailed steps follow below.
 
+![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/i18n/en/docusaurus-plugin-content-docs/current/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-en-case02-003.png)
+
 ## Project Demonstration
 
-When the program runs, the Urban Noise Monitor can demonstrate the following results:
+When the program runs, the Quiet Headphone Station can demonstrate the following results:
 
-- The screen shows an estimated noise level and a normal or reminder status.
+- The screen shows a relative sound reading and a normal or reminder status.
 - Changing the distance to the same sound source produces readings that students can compare.
 - When the room becomes quiet again, the reminder clears without the device triggering itself.
 
@@ -132,7 +134,7 @@ Repeat the following tasks in the `forever` loop:
 
 | Parameter | Example value | Meaning | Adjustment guidance |
 | --- | ---: | --- | --- |
-| Sound threshold | Set for the activity | Estimated noise varies with the environment, distance, and installation | Measure before choosing a threshold |
+| Sound threshold | Set for the activity | Relative sound readings vary with the environment, distance, and installation | Measure before choosing a threshold |
 | Reminder interval | Set for the activity | Add a cooldown for audible reminders to reduce self-triggering | Adjust based on classroom results |
 
 ### Programming steps
@@ -164,25 +166,25 @@ Use the following material for classroom discussion and extension activities.
 
 After completing this project, students will be able to:
 
-1. Read sound-level data and understand the datasheet-based method used to estimate noise.
+1. Read relative sound levels and compare different environments.
 2. Use conditional logic to classify readings into different states.
 3. Select an appropriate reminder method and assess its impact on the surroundings.
 4. Use test results to improve the design through a cycle of designing, programming, testing, and improving.
 
 ## Lesson Starter
 
-Ask students to recall how sounds differ between a library and a playground. Which settings need quiet? Could they design a sign that reminds people to speak softly? Discuss reminder methods first, then use measurements to determine a threshold.
+Ask students to recall how sounds differ between a library and a playground. Which settings need quiet? Could a headphone-shaped station help people notice when it is time to speak softly? Discuss reminder methods first, then use measurements to determine a threshold.
 
-In this lesson, we will act as urban environment designers, build the Urban Noise Monitor, and test our design through real observations.
+In this lesson, we will act as urban environment designers, build the Quiet Headphone Station, and test our design through real observations.
 
-**Project connection:** Use the same read–compare–display pattern from [Case 01](./nezha-climate-action-kit-case01.md). Later, send your sound readings to the [IoT dashboard](./nezha-climate-action-kit-case04.md).
+**Project connection:** Use the same read–compare–display pattern from [Case 01](./nezha-climate-action-kit-case01.md). As an extension, adapt the upload pattern in the [plant IoT dashboard](./nezha-climate-action-kit-case04.md) to send sound readings.
 
 ## Explore and Discuss
 
 Before building, discuss the following questions in groups:
 
 1. Will the same sound produce identical readings at near and far distances?
-2. Which factors affect the estimated noise value?
+2. Which factors affect the relative sound reading?
 3. Could the microphone detect the speaker's own reminder sound?
 4. What conditions and results will you record to check whether your design works as expected?
 5. What else would need to be tested before a design like this could be used outside the classroom?
@@ -225,7 +227,7 @@ Compare icons, lights, and audible reminders. Observe how effectively each metho
 
 Vibrating objects can produce sound. The microphone converts sound changes into electrical signals, and the program reads sound level data provided by the extension library.
 
-### Why Can the Estimated Noise Level Change?
+### Why Can the Sound Reading Change?
 
 The onboard microphone provides relative sound readings for comparison and threshold prompts.
 

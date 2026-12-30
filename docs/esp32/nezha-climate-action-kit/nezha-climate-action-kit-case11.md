@@ -81,6 +81,8 @@ sidebar_position: 12
 
 查看[案例 11 编程积木](./index.mdx#case-11-code)；详细步骤见后文。
 
+![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-case11-003.png)
+
 ## 案例演示
 
 程序运行后，城市热岛探测车可以呈现以下效果：
@@ -89,7 +91,8 @@ sidebar_position: 12
 - 读数趋稳后再记录，说明波动范围。
 - 使用相同方法，记录影响因素，不只比较单个数字。
 
-![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-case11-001.gif)
+![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-case11-004.gif)
+
 <!-- 图片占位符：案例运行效果图或演示动图 -->
 <!-- 建议文件名：./images/urban-heat-island-rover-demo.gif -->
 

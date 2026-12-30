@@ -1,16 +1,17 @@
 ---
-title: 城市噪音观察器
-sidebar_label: 案例二：城市噪音观察器
+title: 静音耳机台
+sidebar_label: 案例二：静音耳机台
 sidebar_position: 3
 ---
 
-# 案例二：城市噪音观察器
+# 案例二：静音耳机台
 
 ## 案例简介
 
-搭建一座降噪耳机造型的静音耳机台，主控盒利用板载麦克风检测周围的相对声音强度。当噪音超过设定阈值时，屏幕显示提醒，提示人们可以戴上耳机。
+搭建耳机造型的静音耳机台，利用主控盒的板载麦克风观察周围的相对声音强度。当声音超过设定阈值时，屏幕显示提醒，引导人们轻声交谈或选择安静的学习方式。积木耳机是模型，不具备实际播放或主动降噪功能。
 
 <img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-case02-001.png" width="600"/>
+
 
 ## 教学目标
 
@@ -39,7 +40,7 @@ sidebar_position: 3
 
 搭建时重点检查：
 
-- 搭建提示牌，保持麦克风开孔无遮挡。
+- 固定耳机造型结构和主控，保持麦克风开孔与屏幕无遮挡。
 - 将模型放在稳固位置，避免摩擦桌面带来的干扰。
 - 若使用提示音，先降低音量并保持与麦克风的距离。
 
@@ -66,15 +67,17 @@ sidebar_position: 3
 
 ## 程序设计
 
-城市噪音观察器ubp文件[点击下载](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/files/nezha-esp32-climate-action-kit-case02.ubp)
+静音耳机台ubp文件[点击下载](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/files/nezha-esp32-climate-action-kit-case02.ubp)
 
 循环读取相对声音强度，显示读数，并在超过阈值时给出提示。
 
 查看[案例 02 编程积木](./index.mdx#case-02-code)；详细步骤见后文。
 
+![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/i18n/en/docusaurus-plugin-content-docs/current/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-en-case02-003.png)
+
 ## 案例演示
 
-程序运行后，城市噪音观察器可以呈现以下效果：
+程序运行后，静音耳机台可以呈现以下效果：
 
 - 读数有变化，阈值设置合理时状态随之改变。
 - 记录距离变化对读数的影响。
@@ -166,7 +169,7 @@ sidebar_position: 3
 
 ## 课程引入
 
-请学生回想图书馆与操场的声音差异：什么场景需要安静？能否设计一块会提醒大家轻声说话的提示牌？先讨论提醒方式，再通过测量确定阈值。
+请学生回想图书馆与操场的声音差异：什么场景需要安静？耳机造型的提示台能否帮助大家留意周围声音？先讨论提醒方式，再通过测量确定阈值。
 
 ## 学习探究
 

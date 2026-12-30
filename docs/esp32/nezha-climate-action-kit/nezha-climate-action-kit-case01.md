@@ -81,7 +81,7 @@ sidebar_position: 2
 <!-- 图片占位符：案例运行效果图或演示动图 -->
 <!-- 建议文件名：./images/urban-light-observer-demo.gif -->
 
-![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-case01-001.gif)
+![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-case01-004.gif)
 
 ## 详细程序设计
 

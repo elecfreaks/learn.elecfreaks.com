@@ -71,6 +71,8 @@ Read temperature and use separate start and stop thresholds to control the fan. 
 
 See [Case 05 programming blocks](./index.mdx#case-05-code); detailed steps follow below.
 
+![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/i18n/en/docusaurus-plugin-content-docs/current/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-en-case05-003.png)
+
 ## Project Demonstration
 
 When the program runs, the Automatic Cooling Fan can demonstrate the following results:
@@ -79,7 +81,7 @@ When the program runs, the Automatic Cooling Fan can demonstrate the following r
 - The fan starts when the temperature rises above the threshold, and the screen shows the matching status.
 - Students can compare switching behavior with different thresholds and stop the fan after the demonstration.
 
-![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-case05-001.gif)
+![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-case05-004.gif)
 
 <!-- Image placeholder: project in operation or animated demonstration -->
 <!-- Suggested filename: ./images/automatic-cooling-fan-demo.gif -->

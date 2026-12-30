@@ -78,6 +78,8 @@ sidebar_position: 9
 
 查看[案例 08 编程积木](./index.mdx#case-08-code)；详细步骤见后文。
 
+![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-case08-003.png)
+
 ## 案例演示
 
 程序运行后，积水警戒闸门可以呈现以下效果：
@@ -86,7 +88,7 @@ sidebar_position: 9
 - 达到警戒条件后动作并提醒。
 - 记录复位行为，测试结束断电清洁。
 
-  ![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-case08-001.gif)
+  ![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-case08-004.gif)
 
 <!-- 图片占位符：案例运行效果图或演示动图 -->
 <!-- 建议文件名：./images/flood-warning-gate-demo.gif -->

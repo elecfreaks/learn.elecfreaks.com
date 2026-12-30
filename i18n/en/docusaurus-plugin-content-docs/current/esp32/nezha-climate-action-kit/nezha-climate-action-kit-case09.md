@@ -1,16 +1,16 @@
 ---
-title: Urban Weather Trend Logger
-sidebar_label: "Case 09: Urban Weather Trend Logger"
+title: Portable Weather Toolbox
+sidebar_label: "Case 09: Portable Weather Toolbox"
 sidebar_position: 10
 ---
 
-# Case 09: Urban Weather Trend Logger
+# Case 09: Portable Weather Toolbox
 
 ## Project Introduction
 
-Record pressure, temperature, humidity and relative UV readings over time, with optional upload to SmartIoT.
+Build a portable weather toolbox to observe pressure, temperature, humidity, and relative UV at different locations. Record time, location, and weather conditions; observe trends at a fixed location or optionally configure uploads to SmartIoT. For mobile use, provide a compatible power supply and confirm that the UV sensor and its blocks are available.
 
-<!-- Image placeholder: finished Urban Weather Trend Logger model -->
+<!-- Image placeholder: finished Portable Weather Toolbox model -->
 <!-- Suggested filename: ./images/weather-trend-recorder.png -->
 
 ## Learning Objectives
@@ -44,13 +44,13 @@ Confirm whether the UV sensor is included in the kit and whether its interface a
 
 ## Build the Model
 
-Follow the building instructions to construct the base, controller mount, and functional structures of the Urban Weather Trend Logger.
+Follow the guide to build the toolbox, controller mount, and sensor supports. Secure the controller, sensors, and cables before moving it, and check that the power supply is compatible.
 
 Check the following as you build:
 
 - Mount the sensor in a fixed position and keep its sensing opening unobstructed.
-- Avoid additional effects from direct sunlight, air vents, local heat sources, and movement.
-- Record the location and height, keeping them unchanged as far as possible during continuous observation.
+- Keep temperature, humidity, and pressure measurements away from local heat sources and vents. Leave the UV sensor exposed to light and record shade and weather conditions.
+- Let the device settle at each location and record the time, location, and height. Keep location and height consistent when comparing a trend over time.
 
 <!-- Image placeholder: building steps; insert images for Step 1, Step 2, and so on -->
 <!-- Suggested filename: ./images/weather-trend-recorder-build-01.png and so on -->
@@ -73,15 +73,15 @@ Onboard functions require no external wiring. For external modules, confirm comp
 
 ## Program Design
 
-Urban Weather Trend Logger UBP file [Download](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/files/nezha-esp32-climate-action-kit-case09.ubp)
+Portable Weather Toolbox UBP file [Download](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/files/nezha-esp32-climate-action-kit-case09.ubp)
 
-Read and record pressure, temperature, humidity and UV at intervals; upload the same set of readings when connected.
+Read pressure, temperature, humidity, and relative UV at intervals and record time and location. Record manually or configure the program to upload the same readings when connected. Verify storage, offline feedback, and upload behavior against the actual program and platform configuration.
 
 See [Case 09 programming blocks](./index.mdx#case-09-code); detailed steps follow below.
 
 ## Project Demonstration
 
-When the program runs, the Urban Weather Trend Logger can demonstrate the following results:
+When the program runs, the Portable Weather Toolbox can demonstrate the following results:
 
 - The controller and dashboard show air pressure in the same units.
 - Time-labeled records show changes over time, with missing readings identified rather than replaced by zero.
@@ -127,7 +127,7 @@ Repeat the following tasks in the `forever` loop:
 
 #### Record at Regular Intervals
 
-- Read pressure at fixed intervals, display it locally, and upload it.
+- Read and display pressure, temperature, humidity, and relative UV at fixed intervals; record manually or upload after configuring the network.
 
 #### Compare Changes
 
@@ -139,12 +139,12 @@ Repeat the following tasks in the `forever` loop:
 | --- | ---: | --- | --- |
 | Pressure unit | Set for the activity | Confirm the original unit before any conversion | Pa or hPa, depending on the actual output |
 | Recording interval | Set for the activity | Short classroom tests and long-term observations may use different intervals | Set according to platform limits and observation duration |
-| Observation location | Set for the activity | Annotate changes after moving the device | Keep location and height fixed |
+| Observation location | Set for the activity | Record location and height after moving | Keep them fixed when observing a time trend |
 
 ### Programming steps
 
 1. Create variables for pressure, temperature, humidity, UV, and the last recording time. Check the pressure unit and configure platform fields if uploading.
-2. At each recording interval, record time, location, and readings together; upload the same set when connected. Compare measurements at the same location and in the same units; divide Pa by 100 to obtain hPa.
+2. At each recording interval, record time, location, and readings manually, or configure the program and platform to upload them. Compare measurements at the same location and in the same units; divide Pa by 100 to obtain hPa.
 
 ## Test and Troubleshoot
 
@@ -153,8 +153,8 @@ After completing the program, test it in the following order:
 1. **Startup check**: Connect the device and run the program. Check that the initial state and screen labels are correct.
 2. **Read and verify units**: The local display and platform fields use consistent units.
 3. **Record several consecutive time points**: The graph contains continuous time information, and missing readings are marked as missing rather than replaced with zero.
-4. **Analyze alongside the day's observations**: Describe rising, falling, or stable pressure without making definite weather predictions.
-5. **Retest and record**: Change one condition, repeat the test, and record the inputs, outputs, and results.
+4. **Move to another observation point**: Secure the toolbox, let readings settle, and record the new location, height, and time. Note the conditions when comparing a trend at the same location.
+5. **Analyze alongside the day's observations**: Compare readings at the same location and in the same units; describe rising, falling, or stable pressure without making definite weather predictions.
 
 If values differ by approximately a factor of 100, check whether Pa and hPa have been mixed.
 
@@ -177,9 +177,9 @@ After completing this project, students will be able to:
 
 ## Lesson Starter
 
-Ask students to record today's cloud cover, rainfall, and wind, then ask: can one pressure reading tell us whether it will rain tomorrow? Continuous recording shows that trends offer more information than single points, but still cannot replace professional weather forecasts.
+Take the toolbox to different observation points and record cloud cover, wind, time, and location. Ask whether a single pressure reading can tell us if it will rain tomorrow. Compare continuous readings at one location alongside other observations; they cannot replace professional forecasts.
 
-In this lesson, we will act as urban environment designers, build the Urban Weather Trend Logger, and test our design through real observations.
+In this lesson, we will act as urban environment designers, build the Portable Weather Toolbox, and test our design through real observations.
 
 **Project connection:** Reuse the upload process from [Case 04](./nezha-climate-action-kit-case04.md), then study how readings change over time. You can add these records to [the final safety station](./nezha-climate-action-kit-case16.md).
 

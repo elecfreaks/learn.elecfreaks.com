@@ -32,9 +32,9 @@ Students experience the full project-based learning process: identifying problem
 ### Level 1 — Sense the City
 
 - [01 Urban Light Monitor](./nezha-climate-action-kit-case01.md) — Compare relative light (1/5)
-- [02 Urban Noise Monitor](./nezha-climate-action-kit-case02.md) — Compare relative sound levels (1/5)
-- [03 Tilt-Alert Weather Tower](./nezha-climate-action-kit-case03.md) — Model tilt warning (2/5)
-- [04 IoT Urban Microclimate Dashboard](./nezha-climate-action-kit-case04.md) — Log temperature, humidity and light (2/5)
+- [02 Quiet Headphone Station](./nezha-climate-action-kit-case02.md) — Compare relative sound levels (1/5)
+- [03 Offshore Wind Platform Tilt Monitor](./nezha-climate-action-kit-case03.md) — Model tilt warning (2/5)
+- [04 Plant IoT Environment Dashboard](./nezha-climate-action-kit-case04.md) — Log temperature, humidity and light (2/5)
 
 ### Level 2 — Smart Responses
 
@@ -47,7 +47,7 @@ Students experience the full project-based learning process: identifying problem
 
 ### Level 3 — Smart City Solutions
 
-- [09 Urban Weather Trend Logger](./nezha-climate-action-kit-case09.md) — Log pressure, temperature, humidity and UV (3/5)
+- [09 Portable Weather Toolbox](./nezha-climate-action-kit-case09.md) — Log pressure, temperature, humidity and UV (3/5)
 - [10 Smart Low-Carbon Bus Stop](./nezha-climate-action-kit-case10.md) — Shade, ventilation and check-ins (4/5)
 - [11 Urban Heat Island Explorer](./nezha-climate-action-kit-case11.md) — Sample at stops (4/5)
 - [14 Smart Green Building](./nezha-climate-action-kit-case14.md) — Staged window and fan control (4/5)
@@ -67,14 +67,14 @@ The table summarizes the blocks used in each project. Follow the [Nezha ESP32 se
 | Project | Block functions | Module information |
 | --- | --- | --- |
 | <a id="case-01-code"></a>01 Urban Light Monitor | Read the onboard light level | — |
-| <a id="case-02-code"></a>02 Urban Noise Monitor | Read the onboard sound level | — |
-| <a id="case-03-code"></a>03 Tilt-Alert Weather Tower | Read an orientation angle to check for tilt | — |
-| <a id="case-04-code"></a>04 IoT Urban Microclimate Dashboard | Read temperature, humidity, and light; upload the data to Smart IoT | [temperature and humidity sensor](https://wiki.elecfreaks.com/microbit/planetx-series/sensors/Plant_X_EF05004) |
+| <a id="case-02-code"></a>02 Quiet Headphone Station | Read the onboard sound level | — |
+| <a id="case-03-code"></a>03 Offshore Wind Platform Tilt Monitor | Read an orientation angle to check for tilt | — |
+| <a id="case-04-code"></a>04 Plant IoT Environment Dashboard | Read temperature, humidity, and light; upload the data to Smart IoT | [temperature and humidity sensor](https://wiki.elecfreaks.com/microbit/planetx-series/sensors/Plant_X_EF05004) |
 | <a id="case-05-code"></a>05 Automatic Cooling Fan | Read temperature and control the fan and its speed | [temperature and humidity sensor](https://wiki.elecfreaks.com/microbit/planetx-series/sensors/Plant_X_EF05004), [fan module](https://wiki.elecfreaks.com/microbit/planetx-series/sensors/Plant_X_EF05014) |
 | <a id="case-06-code"></a>06 Smart Shade Station | Read light and control the shade motor angle | [smart motor](https://wiki.elecfreaks.com/microbit/planetx-series/sensors/Plant_X_EF05071) |
 | <a id="case-07-code"></a>07 Low-Carbon Travel Check-In Station | Detect and read an RFID card | [RFID module](https://wiki.elecfreaks.com/microbit/planetx-series/sensors/Plant_X_EF05047), [smart motor (optional)](https://wiki.elecfreaks.com/microbit/planetx-series/sensors/Plant_X_EF05071) |
 | <a id="case-08-code"></a>08 Flood Warning Gate | Read the water level and control the gate motor angle | [water level sensor](https://wiki.elecfreaks.com/microbit/planetx-series/sensors/Plant_X_EF05023), [smart motor](https://wiki.elecfreaks.com/microbit/planetx-series/sensors/Plant_X_EF05071) |
-| <a id="case-09-code"></a>09 Urban Weather Trend Logger | Read air pressure, temperature, humidity, and UV; upload the data | [BME280](https://wiki.elecfreaks.com/microbit/planetx-series/sensors/Plant_X_EF05022), [UV sensor](https://wiki.elecfreaks.com/microbit/planetx-series/sensors/Plant_X_EF05021) |
+| <a id="case-09-code"></a>09 Portable Weather Toolbox | Read air pressure, temperature, humidity, and UV; upload the data | [BME280](https://wiki.elecfreaks.com/microbit/planetx-series/sensors/Plant_X_EF05022), [UV sensor](https://wiki.elecfreaks.com/microbit/planetx-series/sensors/Plant_X_EF05021) |
 | <a id="case-10-code"></a>10 Smart Low-Carbon Bus Stop | Read temperature, humidity, and light; identify RFID cards; control the fan and shade motor | [smart motor](https://wiki.elecfreaks.com/microbit/planetx-series/sensors/Plant_X_EF05071) |
 | <a id="case-11-code"></a>11 Urban Heat Island Explorer | Read temperature, humidity, and UV; drive and stop the vehicle | [temperature and humidity sensor](https://wiki.elecfreaks.com/microbit/planetx-series/sensors/Plant_X_EF05004), [UV sensor](https://wiki.elecfreaks.com/microbit/planetx-series/sensors/Plant_X_EF05021), [smart motor](https://wiki.elecfreaks.com/microbit/planetx-series/sensors/Plant_X_EF05071) |
 | <a id="case-12-code"></a>12 Smart Energy-Saving Streetlight | Read light, detect and read RFID cards, and control the RGB LEDs | [RFID module](https://wiki.elecfreaks.com/microbit/planetx-series/sensors/Plant_X_EF05047) |
@@ -153,11 +153,11 @@ The kit's projects include:
 
 - Urban Light Monitor;
 
-- Urban Noise Monitor;
+- Quiet Headphone Station;
 
-- Tilt-Alert Weather Tower;
+- Offshore Wind Platform Tilt Monitor;
 
-- IoT Urban Microclimate Dashboard;
+- Plant IoT Environment Dashboard;
 
 - Automatic Cooling Fan;
 
@@ -169,7 +169,7 @@ The kit's projects include:
 
 - Flood Warning Gate;
 
-- Urban Weather Trend Logger;
+- Portable Weather Toolbox;
 
 - Urban Heat Island Explorer;
 
@@ -227,13 +227,13 @@ Motors drive shades, gates, drainage models, and mobile exploration vehicles, al
 
 |Sensor|Description|Supported projects|
 |---|---|---|
-|Onboard light sensor|Detects basic changes in light, enabling light observation and shade control without an external sensor|Urban Light Monitor, Smart Shade Station, IoT Urban Microclimate Dashboard, Smart Low-Carbon Bus Stop|
-|Onboard dual noise-reducing microphones|Detect sound levels for urban noise observation and quiet-space reminders|Urban Noise Monitor, IoT Urban Microclimate Dashboard|
-|Onboard gyroscope / supported orientation outputs|Provides motion-related data; check the library for suitable angle or tilt outputs. Angular velocity alone cannot detect a stationary tilt|Tilt-Alert Weather Tower, Urban Climate Safety Station|
+|Onboard light sensor|Detects basic changes in light, enabling light observation and shade control without an external sensor|Urban Light Monitor, Smart Shade Station, Plant IoT Environment Dashboard, Smart Low-Carbon Bus Stop|
+|Onboard dual noise-reducing microphones|Detect sound levels for sound observation and quiet-space reminders|Quiet Headphone Station|
+|Onboard gyroscope / supported orientation outputs|Provides motion-related data; check the library for suitable angle or tilt outputs. Angular velocity alone cannot detect a stationary tilt|Offshore Wind Platform Tilt Monitor, Urban Climate Safety Station|
 |Temperature and humidity sensor|Measures ambient temperature and humidity for high-temperature warnings and heat island observation|Automatic Cooling Fan, Smart Low-Carbon Bus Stop, Urban Heat Island Explorer, Urban Climate Safety Station|
 |Water level sensor|Detects water height or flooding|Flood Warning Gate, Urban Climate Safety Station|
 |RFID sensor and custom cards|Read card identification information for green travel check-ins, identity verification, and task triggers|Low-Carbon Travel Check-In Station, Smart Low-Carbon Bus Stop, Urban Climate Safety Station|
-|Air pressure sensor|Records air pressure changes to help observe weather trends|Urban Weather Trend Logger, IoT Urban Microclimate Dashboard|
+|Air pressure sensor|Records air pressure changes to help observe weather trends|Portable Weather Toolbox|
 
 ## **Project Knowledge Framework**
 

@@ -1,17 +1,19 @@
 ---
-title: IoT Urban Microclimate Dashboard
-sidebar_label: "Case 04: IoT Urban Microclimate Dashboard"
+title: Plant IoT Environment Dashboard
+sidebar_label: "Case 04: Plant IoT Environment Dashboard"
 sidebar_position: 5
 ---
 
-# Case 04: IoT Urban Microclimate Dashboard
+# Case 04: Plant IoT Environment Dashboard
 
 ## Project Introduction
 
-Build an urban garden observation station to collect temperature, humidity, and relative light readings, display them locally, and upload records to SmartIoT over Wi-Fi.
+Build a plant IoT environment dashboard and place it near a plant. Display air temperature, humidity, and relative light readings on the controller, then configure Wi-Fi and SmartIoT to observe changes over time. The humidity reading describes the air, not soil moisture.
 
-<!-- Image placeholder: finished IoT Urban Microclimate Dashboard model -->
+<!-- Image placeholder: finished Plant IoT Environment Dashboard model -->
 <!-- Suggested filename: ./images/iot-urban-microenvironment-dashboard.png -->
+
+<img src="https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-case04-001.png" width="600"/>
 
 ## Learning Objectives
 
@@ -40,11 +42,11 @@ Data upload also requires a compatible wireless network and a configured SmartIo
 
 ## Build the Model
 
-Follow the building instructions to construct the urban garden observation station and controller mount.
+Follow the guide to build the plant observation scene, dashboard, and controller mount. Place a plant nearby if available and record its position relative to the sensors.
 
 Check the following as you build:
 
-- Build a fixed base that is easy to observe, keeping sensors unobstructed.
+- Build a stable base, leave the temperature/humidity sensor and onboard light sensor unobstructed, and protect electronics from watering.
 - Choose a location with good network coverage that the teacher can manage easily.
 - Label the device name and sampling location to avoid mixing up groups' data.
 
@@ -70,7 +72,7 @@ Onboard functions require no external wiring. For external modules, confirm comp
 
 ## Program Design
 
-IoT Urban Microclimate Dashboard UBP file [Download](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/files/nezha-esp32-climate-action-kit-case04.ubp)
+Plant IoT Environment Dashboard UBP file [Download](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/files/nezha-esp32-climate-action-kit-case04.ubp)
 
 Configure Wi-Fi and platform fields, display temperature, humidity and light readings, and upload them at intervals. Continue local display when offline.
 
@@ -78,7 +80,7 @@ See [Case 04 programming blocks](./index.mdx#case-04-code); detailed steps follo
 
 ## Project Demonstration
 
-When the program runs, the IoT Urban Microclimate Dashboard can demonstrate the following results:
+When the program runs, the Plant IoT Environment Dashboard can demonstrate the following results:
 
 - Changing the light produces a local reading followed by a corresponding record on the dashboard.
 - Each dashboard field shows the correct sensor value and label.
@@ -182,9 +184,9 @@ After completing this project, students will be able to:
 
 ## Lesson Starter
 
-Present this task: if a classroom monitor is placed by the window, can the teacher view its changes on a computer? Ask students to draw the data path from sensor to dashboard and predict what happens if the network disconnects.
+Present this task: how do air temperature, humidity, and light around a plant by the window change during the day, and can those readings be viewed on a computer? Ask students to draw the data path from sensor to dashboard and predict what happens if the network disconnects.
 
-In this lesson, we will act as urban environment designers, build the IoT Urban Microclimate Dashboard, and test our design through real observations.
+In this lesson, we will act as urban environment designers, build the Plant IoT Environment Dashboard, and test our design through real observations.
 
 **Project connection:** Build on the relative-light observations in [Case 01](./nezha-climate-action-kit-case01.md) and reuse the upload workflow in [the weather logger](./nezha-climate-action-kit-case09.md).
 

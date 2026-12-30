@@ -77,6 +77,8 @@ Read water level and determine the warning state. Move the barrier when the stat
 
 See [Case 08 programming blocks](./index.mdx#case-08-code); detailed steps follow below.
 
+![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/i18n/en/docusaurus-plugin-content-docs/current/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-en-case08-003.png)
+
 ## Project Demonstration
 
 When the program runs, the Flood Warning Gate can demonstrate the following results:
@@ -85,7 +87,7 @@ When the program runs, the Flood Warning Gate can demonstrate the following resu
 - When water contact produces a reading above the threshold, the barrier moves to its warning position and the model displays a warning.
 - After the sensor is dried, students can check the agreed reset behavior, then switch off and clean up.
 
-![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-case08-001.gif)
+![](https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/esp32/climate-action-kit/images/nezha-esp32-climate-action-kit-case08-004.gif)
 
 <!-- Image placeholder: project in operation or animated demonstration -->
 <!-- Suggested filename: ./images/flood-warning-gate-demo.gif -->
